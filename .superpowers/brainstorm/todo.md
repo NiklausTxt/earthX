@@ -1,0 +1,45 @@
+# Bird Guide Implementation Tasks
+
+## Task 1: Create Bird type definitions
+- [x] Create src/types/bird.ts
+- [x] Commit
+
+## Task 2: Create birdsToMarkers utility
+- [x] Create src/utils/birdsToMarkers.ts
+- [x] Commit
+
+## Task 3: Create local bird data
+- [x] Create public/data/birds.json
+- [x] Create public/images/bird-icon.svg
+- [x] Commit
+
+## Task 4: Create birdService
+- [x] Create src/services/birdService.ts
+- [x] Commit
+
+## Task 5: Create BirdAudioPlayer component
+- [x] Create src/components/BirdGuide/BirdAudioPlayer.tsx
+- [x] Create src/components/BirdGuide/BirdGuide.module.css
+- [x] Commit
+
+## Task 6: Create BirdDetailPanel component
+- [x] Create src/components/BirdGuide/BirdDetailPanel.tsx
+- [x] Update src/components/BirdGuide/BirdGuide.module.css
+- [x] Commit
+
+## Task 7: Create BirdGuide container component
+- [ ] Create src/components/BirdGuide/BirdGuide.tsx
+- [ ] Create src/components/BirdGuide/index.ts
+- [ ] Commit
+
+## Task 8: Integrate bird loading into App
+- [ ] Modify src/App.tsx
+- [ ] Commit
+
+## Task 9: Render markers in Globe
+- [ ] Modify src/core/globe/Globe.tsx
+- [ ] Commit
+
+## Task 10: Verification
+- [ ] Run dev server
+- [ ] Manual verification
