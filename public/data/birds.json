@@ -1,0 +1,33 @@
+[
+  {
+    "id": "sparrow-cn",
+    "name": "麻雀",
+    "englishName": "Eurasian Tree Sparrow",
+    "scientificName": "Passer montanus",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/House_Sparrow_-_Brisbane_Queensland_Australia.jpg/400px-House_Sparrow_-_Brisbane_Queensland_Australia.jpg",
+    "audioUrlLocal": "",
+    "description": "常见于城乡各地，群居性鸟类。",
+    "conservationStatus": "LC",
+    "positions": [
+      { "lat": 39.9, "lng": 116.4 },
+      { "lat": 31.2, "lng": 121.5 },
+      { "lat": 23.1, "lng": 113.3 }
+    ],
+    "minZoomLevel": "city"
+  },
+  {
+    "id": "swallow-cn",
+    "name": "家燕",
+    "englishName": "Barn Swallow",
+    "scientificName": "Hirundo rustica",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Hirundo_rustica_-_Porto_Pelosi.jpg/400px-Hirundo_rustica_-_Porto_Pelosi.jpg",
+    "audioUrlLocal": "",
+    "description": "候鸟，春夏在北方繁殖，秋冬南迁。",
+    "conservationStatus": "LC",
+    "positions": [
+      { "lat": 40.0, "lng": 116.4 },
+      { "lat": 39.1, "lng": 117.2 }
+    ],
+    "minZoomLevel": "country"
+  }
+]
