@@ -37,8 +37,8 @@
 - [x] Commit
 
 ## Task 9: Render markers in Globe
-- [ ] Modify src/core/globe/Globe.tsx
-- [ ] Commit
+- [x] Modify src/core/globe/Globe.tsx
+- [x] Commit
 
 ## Task 10: Verification
 - [ ] Run dev server

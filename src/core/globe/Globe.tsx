@@ -2,7 +2,8 @@ import { useRef, useEffect, useCallback } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls, Html } from '@react-three/drei';
 import * as THREE from 'three';
-import { useGlobeStore } from '../../stores';
+import { useGlobeStore, useMarkerStore } from '../../stores';
+import { Marker } from '../../features/markers/Marker';
 import type { GlobeConfig } from '../../types';
 
 // 单独的地标标记组件
@@ -143,7 +144,10 @@ export function Globe({ config, textureUrl, children, onMouseMove }: GlobeProps)
     autoRotateEnabled,
     setLandmarkPosition,
     setAutoRotateEnabled,
+    zoomLevel,
   } = useGlobeStore();
+
+  const { visibleMarkers, updateVisibleMarkers } = useMarkerStore();
 
   const targetCameraPos = useRef<THREE.Vector3 | null>(null);
   const animationStartTime = useRef<number>(0);
@@ -179,6 +183,9 @@ export function Globe({ config, textureUrl, children, onMouseMove }: GlobeProps)
 
     const distance = camera.position.length();
     setCurrentZoom(distance);
+
+    // Update visible markers based on zoom level
+    updateVisibleMarkers(zoomLevel);
 
     // 初始化飞行动画
     if (targetPosition && !targetCameraPos.current) {
@@ -284,6 +291,11 @@ export function Globe({ config, textureUrl, children, onMouseMove }: GlobeProps)
       )}
 
       {landmarkPosition && <LandmarkMarker position={latLngToVector3(landmarkPosition.lat, landmarkPosition.lng, mergedConfig.radius)} />}
+
+      {/* Render bird/plant markers */}
+      {visibleMarkers.map((marker) => (
+        <Marker key={marker.id} marker={marker} />
+      ))}
 
       <OrbitControls
         enablePan={cameraConfig.enablePan && !isAnimating}
