@@ -33,8 +33,8 @@
 - [x] Commit
 
 ## Task 8: Integrate bird loading into App
-- [ ] Modify src/App.tsx
-- [ ] Commit
+- [x] Modify src/App.tsx
+- [x] Commit
 
 ## Task 9: Render markers in Globe
 - [ ] Modify src/core/globe/Globe.tsx

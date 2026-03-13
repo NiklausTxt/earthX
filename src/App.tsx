@@ -1,6 +1,7 @@
 import { Canvas } from '@react-three/fiber';
 import { Globe } from './core/globe';
 import { SearchPanel } from './components/SearchPanel';
+import { BirdGuide } from './components/BirdGuide';
 import { useSkinStore, useGlobeStore, useMarkerStore } from './stores';
 import { allSkins } from './config/skins';
 import { useEffect, useState, useCallback } from 'react';
@@ -82,6 +83,7 @@ function App() {
       </div>
 
       <SearchPanel />
+      <BirdGuide />
 
       <div style={{
         position: 'absolute',
