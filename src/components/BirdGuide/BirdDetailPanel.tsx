@@ -1,6 +1,7 @@
-import { Bird } from '../../types/bird';
+import type { Bird } from '../../types/bird';
 import { BirdAudioPlayer } from './BirdAudioPlayer';
-import { CONSERVATION_STATUS, ConservationStatus } from '../../types/bird';
+import { CONSERVATION_STATUS } from '../../types/bird';
+import type { ConservationStatus } from '../../types/bird';
 import styles from './BirdGuide.module.css';
 
 interface BirdDetailPanelProps {

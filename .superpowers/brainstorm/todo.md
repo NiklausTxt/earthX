@@ -41,5 +41,5 @@
 - [x] Commit
 
 ## Task 10: Verification
-- [ ] Run dev server
+- [x] Run dev server (已启动: http://localhost:5173/)
 - [ ] Manual verification

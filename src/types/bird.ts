@@ -2,6 +2,11 @@
 
 export type ZoomLevel = 'continent' | 'country' | 'region' | 'city';
 
+export interface GeoPosition {
+  lat: number;
+  lng: number;
+}
+
 export interface Bird {
   id: string;
   name: string;
@@ -17,7 +22,7 @@ export interface Bird {
 
 export type ConservationStatus = 'LC' | 'NT' | 'VU' | 'EN' | 'CR';
 
-export const CONSERVATION_STATUS = {
+export const CONSERVATION_STATUS: Record<ConservationStatus, { label: string; color: string }> = {
   LC: { label: '无危', color: '#4ecdc4' },
   NT: { label: '近危', color: '#ffd93d' },
   VU: { label: '易危', color: '#ff9f43' },

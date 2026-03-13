@@ -98,9 +98,9 @@ function App() {
         backdropFilter: 'blur(10px)',
         minWidth: 180,
       }}>
-        <div style={{ 
-          fontSize: 12, 
-          opacity: 0.6, 
+        <div style={{
+          fontSize: 12,
+          opacity: 0.6,
           marginBottom: 8,
           textTransform: 'uppercase',
           letterSpacing: 1,
