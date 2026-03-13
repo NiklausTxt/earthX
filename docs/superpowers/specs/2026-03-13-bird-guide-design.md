@@ -59,6 +59,23 @@ App
 | audioStore | currentAudioUrl, isPlaying, volume, currentTime | 复用 |
 | birdStore | birds, currentBird, isPanelOpen | 新增 |
 
+**birdStore API 定义:**
+
+```typescript
+interface BirdState {
+  // 状态
+  birds: Bird[];              // 所有鸟类数据
+  currentBird: Bird | null;   // 当前查看的鸟类
+  isPanelOpen: boolean;       // 面板是否打开
+
+  // Actions
+  setBirds: (birds: Bird[]) => void;
+  setCurrentBird: (bird: Bird | null) => void;
+  openPanel: (bird: Bird) => void;        // 打开面板并设置当前鸟类
+  closePanel: () => void;
+}
+```
+
 ### 3.3 新增文件结构
 
 ```
@@ -88,6 +105,9 @@ src/
 ### 4.1 Bird 类型
 
 ```typescript
+// ZoomLevel 类型来自 src/types/marker.ts
+export type ZoomLevel = 'continent' | 'country' | 'region' | 'city';
+
 export interface Bird {
   id: string;
   name: string;                  // 中文名称
@@ -100,6 +120,8 @@ export interface Bird {
   positions: GeoPosition[];      // 分布位置
   minZoomLevel: ZoomLevel;       // 显示缩放级别
 }
+
+// 无音频状态：当 audioUrlLocal 为 null/undefined 时表示该鸟类无叫声录音
 
 export type ConservationStatus = 'LC' | 'NT' | 'VU' | 'EN' | 'CR';
 
@@ -139,12 +161,18 @@ export const CONSERVATION_STATUS = {
 
 ```typescript
 // 职责: 管理覆盖层显示逻辑
+// 状态管理: 使用 birdStore (currentBird, isPanelOpen)
+// 组件内部调用 useBirdStore() 获取状态，通过 prop 传递给子组件
+
 interface BirdGuideProps {
-  isOpen: boolean;
-  bird: Bird | null;
-  onClose: () => void;
+  // 无 props，状态来自 birdStore
 }
 ```
+
+**状态管理策略:**
+- `currentBird` 和 `isPanelOpen` 存储在 birdStore 中
+- BirdGuide 组件通过 `useBirdStore()` 钩子获取状态
+- Marker 组件点击时调用 `birdStore.openPanel(bird)` 设置状态
 
 ### 5.2 BirdDetailPanel 详情面板
 
@@ -153,8 +181,12 @@ interface BirdGuideProps {
 interface BirdDetailPanelProps {
   bird: Bird;
   onClose: () => void;
-  position?: { x: number; y: number };
+  position?: { x: number; y: number };  // 点击位置，用于定位面板（未来扩展）
 }
+
+// 面板定位策略:
+// - MVP: 固定居中显示在屏幕中央
+// - 未来: 根据 position prop 在点击位置附近显示
 
 // 结构:
 // ├── 关闭按钮
@@ -169,12 +201,21 @@ interface BirdDetailPanelProps {
 interface BirdAudioPlayerProps {
   audioUrl: string | null;
   isPlaying: boolean;
-  currentTime: number;
-  duration: number;
+  currentTime: number;        // 当前时间（秒）
+  duration: number;            // 总时长（秒）
   onPlay: () => void;
   onPause: () => void;
-  onSeek: (time: number) => void;
+  onSeek: (time: number) => void;  // 跳转到指定时间（秒）
 }
+
+// 进度条交互:
+// - 点击进度条任意位置调用 onSeek(targetTime)
+// - 拖拽进度条时实时调用 onSeek
+// - time 单位为秒，范围 [0, duration]
+
+// 无音频状态:
+// - 当 audioUrl 为 null 时显示 "暂无录音"
+// - 播放按钮禁用
 ```
 
 ---
@@ -190,9 +231,43 @@ useEffect → birdService.loadLocalBirds()
   ↓
 birdStore.setBirds(loadedBirds)
   ↓
-转换为 Marker[] → markerStore.setMarkers()
+转换为 Marker[] (见下方映射规则)
+  ↓
+markerStore.setMarkers()
   ↓
 Globe 渲染标注
+```
+
+**Bird → Marker 映射规则:**
+每个 Bird 的每个 position 对应一个 Marker:
+
+```typescript
+birdsToMarkers(birds: Bird[]): Marker[] {
+  const markers: Marker[] = [];
+
+  birds.forEach(bird => {
+    bird.positions.forEach((pos, index) => {
+      markers.push({
+        id: `${bird.id}-${index}`,
+        position: pos,
+        type: 'bird',
+        visible: true,
+        minZoomLevel: bird.minZoomLevel,
+        data: {
+          name: bird.name,
+          scientificName: bird.scientificName,
+          image: bird.image,
+          audioUrl: bird.audioUrlLocal || '',
+          description: bird.description || '',
+          region: '', // 可从 position 反推
+          conservationStatus: bird.conservationStatus
+        }
+      });
+    });
+  });
+
+  return markers;
+}
 ```
 
 ### 6.2 交互流程
@@ -216,15 +291,34 @@ BirdDetailPanel 显示
 - 无需 API 密钥
 
 ### 7.2 阶段二：eBird API（可选）
+
 ```
-GET /v2/data/obs/geo/recent?lat={lat}&lng={lng}&dist={dist}
-GET /v2/ref/taxonomy/ebird?species={speciesCode}
+GET https://api.ebird.org/v2/data/obs/geo/recent
+  ?lat={latitude}
+  &lng={longitude}
+  &dist={distanceKm}
+  Headers: X-eBirdApiToken: {apiKey}
+
+GET https://api.ebird.org/v2/ref/taxonomy/ebird?species={speciesCode}
+  Headers: X-eBirdApiToken: {apiKey}
 ```
 
+**认证策略:**
+- API Key 存储在环境变量: `VITE_EBIRD_API_KEY`
+- Key 在应用启动时加载到 birdService
+- 认证失败时回退到本地数据
+- 显示提示: "API 认证失败，使用本地数据"
+
 ### 7.3 阶段三：Xeno-Canto API（可选）
+
 ```
-GET /api/2/recordings?query={birdName}
+GET https://xeno-canto.org/api/2/recordings?query={birdName}
 ```
+
+**认证策略:**
+- Xeno-Canto API 无需认证
+- 请求失败时回退到本地音频
+- 显示提示: "无法获取音频，使用本地录音"
 
 ---
 
@@ -232,10 +326,12 @@ GET /api/2/recordings?query={birdName}
 
 | 场景 | 处理方式 |
 |------|----------|
-| 数据加载失败 | 显示友好提示，不影响应用运行 |
-| 音频加载失败 | 显示提示，禁用播放按钮 |
-| 图片加载失败 | 显示占位符 |
-| API 请求失败 | 回退到本地数据，显示提示 |
+| 数据加载失败 | 显示友好提示 "鸟类数据加载失败，请刷新页面重试"，不影响应用运行 |
+| 音频加载失败 | 显示提示 "音频加载失败"，禁用播放按钮 |
+| 图片加载失败 | 显示默认鸟类占位符图标 |
+| API 请求失败 | 回退到本地数据，显示提示 "API 请求失败，使用本地数据" |
+| API 认证失败 | 回退到本地数据，显示提示 "API 认证失败，使用本地数据" |
+| 无音频数据 | 在播放器区域显示 "暂无录音"，播放按钮禁用 |
 
 ---
 
