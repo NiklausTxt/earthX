@@ -57,24 +57,13 @@ App
 |-------|------|-----------|
 | markerStore | markers, visibleMarkers, selectedMarker | 复用 |
 | audioStore | currentAudioUrl, isPlaying, volume, currentTime | 复用 |
-| birdStore | birds, currentBird, isPanelOpen | 新增 |
 
-**birdStore API 定义:**
+**状态管理决策:**
+- 不创建新的 `birdStore`
+- 复用现有的 `markerStore.selectedMarker` 来表示当前查看的鸟类
+- 面板开关状态作为 `BirdGuide` 组件的内部状态
 
-```typescript
-interface BirdState {
-  // 状态
-  birds: Bird[];              // 所有鸟类数据
-  currentBird: Bird | null;   // 当前查看的鸟类
-  isPanelOpen: boolean;       // 面板是否打开
-
-  // Actions
-  setBirds: (birds: Bird[]) => void;
-  setCurrentBird: (bird: Bird | null) => void;
-  openPanel: (bird: Bird) => void;        // 打开面板并设置当前鸟类
-  closePanel: () => void;
-}
-```
+**理由:** markerStore 的 selectedMarker 已经持有完整的 BirdData，新增 birdStore 会造成状态重复和同步问题。
 
 ### 3.3 新增文件结构
 
@@ -86,16 +75,14 @@ src/
 │       ├── BirdDetailPanel.tsx    # 详情覆盖层面板
 │       ├── BirdAudioPlayer.tsx    # 音频播放器组件
 │       └── BirdGuide.css         # 样式文件
-├── stores/
-│   └── birdStore.ts             # 鸟类数据状态管理
 ├── services/
 │   └── birdService.ts           # 鸟类数据服务
 ├── data/
 │   └── birds.json               # 本地初始鸟类数据
 ├── types/
 │   └── bird.ts                 # 鸟类相关类型定义
-└── config/
-    └── birds.ts                # 鸟类配置
+└── utils/
+    └── birdsToMarkers.ts       # Bird → Marker 转换工具
 ```
 
 ---
@@ -161,18 +148,25 @@ export const CONSERVATION_STATUS = {
 
 ```typescript
 // 职责: 管理覆盖层显示逻辑
-// 状态管理: 使用 birdStore (currentBird, isPanelOpen)
-// 组件内部调用 useBirdStore() 获取状态，通过 prop 传递给子组件
+// 状态管理: 使用 markerStore.selectedMarker + 内部 isOpen 状态
 
 interface BirdGuideProps {
-  // 无 props，状态来自 birdStore
+  // 无 props
 }
+
+// 内部状态:
+const [isOpen, setIsOpen] = useState(false);
+
+// 集成方式:
+// - 监听 markerStore.selectedMarker 变化
+// - 当 selectedMarker 变化且为 BirdMarker 类型时，打开面板
+// - App.tsx 中使用 <BirdGuide />，不传递任何 props
 ```
 
-**状态管理策略:**
-- `currentBird` 和 `isPanelOpen` 存储在 birdStore 中
-- BirdGuide 组件通过 `useBirdStore()` 钩子获取状态
-- Marker 组件点击时调用 `birdStore.openPanel(bird)` 设置状态
+**与现有 Marker 组件的集成:**
+- Marker 组件现有的 `onClick` 回调保持不变
+- 在 App.tsx 中，监听 markerStore.selectedMarker
+- 当 selectedMarker 为 BirdMarker 且发生变化时，自动打开 BirdDetailPanel
 
 ### 5.2 BirdDetailPanel 详情面板
 
@@ -201,12 +195,18 @@ interface BirdDetailPanelProps {
 interface BirdAudioPlayerProps {
   audioUrl: string | null;
   isPlaying: boolean;
-  currentTime: number;        // 当前时间（秒）
-  duration: number;            // 总时长（秒）
+  currentTime: number;        // 当前时间（秒），从 audioStore 读取
+  duration: number;            // 总时长（秒），从 audioStore 读取
+  isLoading: boolean;          // 音频加载状态
   onPlay: () => void;
   onPause: () => void;
   onSeek: (time: number) => void;  // 跳转到指定时间（秒）
 }
+
+// 状态来源:
+// - 所有状态从 audioStore 读取: useAudioStore()
+// - 组件通过 props 回调触发 store actions
+// - audioStore 内部使用 Howler.js 管理音频实例
 
 // 进度条交互:
 // - 点击进度条任意位置调用 onSeek(targetTime)
@@ -216,6 +216,7 @@ interface BirdAudioPlayerProps {
 // 无音频状态:
 // - 当 audioUrl 为 null 时显示 "暂无录音"
 // - 播放按钮禁用
+// - 进度条隐藏或显示 "N/A"
 ```
 
 ---
@@ -242,8 +243,13 @@ Globe 渲染标注
 每个 Bird 的每个 position 对应一个 Marker:
 
 ```typescript
-birdsToMarkers(birds: Bird[]): Marker[] {
-  const markers: Marker[] = [];
+// src/utils/birdsToMarkers.ts
+
+import type { Bird } from '../types/bird';
+import type { BirdMarker, BirdData } from '../types/marker';
+
+export function birdsToMarkers(birds: Bird[]): BirdMarker[] {
+  const markers: BirdMarker[] = [];
 
   birds.forEach(bird => {
     bird.positions.forEach((pos, index) => {
@@ -259,7 +265,7 @@ birdsToMarkers(birds: Bird[]): Marker[] {
           image: bird.image,
           audioUrl: bird.audioUrlLocal || '',
           description: bird.description || '',
-          region: '', // 可从 position 反推
+          region: inferRegionFromCoordinates(pos.lat, pos.lng),
           conservationStatus: bird.conservationStatus
         }
       });
@@ -268,6 +274,13 @@ birdsToMarkers(birds: Bird[]): Marker[] {
 
   return markers;
 }
+
+// 简单的区域推断（可扩展）
+function inferRegionFromCoordinates(lat: number, lng: number): string {
+  if (lng >= 73 && lng <= 135 && lat >= 18 && lat <= 54) return '中国';
+  if (lng >= 0 && lng <= 180 && lat >= 0 && lat <= 90) return '北半球';
+  return '全球';
+}
 ```
 
 ### 6.2 交互流程
@@ -275,12 +288,19 @@ birdsToMarkers(birds: Bird[]): Marker[] {
 ```
 用户点击标注
   ↓
-Marker onClick → markerStore.selectMarker(bird)
+Marker onClick → markerStore.selectMarker(birdMarker)
   ↓
-birdStore.setCurrentBird(bird)
+BirdGuide 组件通过 useMarkerStore() 监听 selectedMarker 变化
   ↓
-BirdDetailPanel 显示
+检测到 selectedMarker 为 BirdMarker 且发生变化
+  ↓
+setIsOpen(true) → BirdDetailPanel 显示
 ```
+
+**状态流转:**
+- 用户点击不同标注时，面板内容自动更新（selectedMarker 变化）
+- 用户点击面板外区域时，setIsOpen(false) 且 markerStore.selectMarker(null)
+- 面板关闭不重置 selectedMarker，下次点击相同标注时状态保持
 
 ---
 
@@ -291,6 +311,78 @@ BirdDetailPanel 显示
 - 无需 API 密钥
 
 ### 7.2 阶段二：eBird API（可选）
+
+**birdService 接口定义:**
+
+```typescript
+// src/services/birdService.ts
+
+import type { Bird } from '../types/bird';
+
+class BirdService {
+  private ebirdApiKey: string | null = null;
+
+  // 从本地加载初始数据
+  async loadLocalBirds(): Promise<Bird[]> {
+    const response = await fetch('/data/birds.json');
+    if (!response.ok) throw new Error('Failed to load bird data');
+    return response.json();
+  }
+
+  // 从 eBird API 获取鸟类观测数据
+  async fetchBirdsFromAPI(
+    lat: number,
+    lng: number,
+    distanceKm: number = 50
+  ): Promise<Bird[]> {
+    if (!this.ebirdApiKey) throw new Error('eBird API key not set');
+
+    const url = `https://api.ebird.org/v2/data/obs/geo/recent?lat=${lat}&lng=${lng}&dist=${distanceKm}`;
+    const response = await fetch(url, {
+      headers: { 'X-eBirdApiToken': this.ebirdApiKey }
+    });
+    if (!response.ok) throw new Error('eBird API request failed');
+    return this.parseEbirdResponse(await response.json());
+  }
+
+  // 从 Xeno-Canto 搜索音频
+  async fetchBirdAudio(birdName: string): Promise<string | null> {
+    const url = `https://xeno-canto.org/api/2/recordings?query=${encodeURIComponent(birdName)}`;
+    const response = await fetch(url);
+    if (!response.ok) return null;
+
+    const data = await response.json();
+    if (data.recordings && data.recordings.length > 0) {
+      return data.recordings[0].file; // 返回第一个录音 URL
+    }
+    return null;
+  }
+
+  // 设置 eBird API Key
+  setEbirdApiKey(key: string): void {
+    this.ebirdApiKey = key;
+  }
+
+  // 解析 eBird 响应为 Bird 对象
+  private parseEbirdResponse(data: any[]): Bird[] {
+    // 实现数据转换逻辑
+    return [];
+  }
+}
+
+export const birdService = new BirdService();
+```
+
+```
+GET https://api.ebird.org/v2/data/obs/geo/recent
+  ?lat={latitude}
+  &lng={longitude}
+  &dist={distanceKm}
+  Headers: X-eBirdApiToken: {apiKey}
+
+GET https://api.ebird.org/v2/ref/taxonomy/ebird?species={speciesCode}
+  Headers: X-eBirdApiToken: {apiKey}
+```
 
 ```
 GET https://api.ebird.org/v2/data/obs/geo/recent
@@ -337,11 +429,35 @@ GET https://xeno-canto.org/api/2/recordings?query={birdName}
 
 ## 9. 样式规范
 
+### 9.1 面板样式
 - 面板背景: `rgba(10, 10, 20, 0.92)` + `backdrop-filter: blur(16px)`
 - 边框: `1px solid rgba(255, 255, 255, 0.1)`
 - 圆角: `16px`
-- 动画: `fadeIn 0.2s ease-out`
 - 主色调: `#4ecdc4` (Teal)
+
+### 9.2 动画定义
+```css
+/* 面板淡入动画 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.bird-detail-panel {
+  animation: fadeIn 0.2s ease-out;
+}
+```
+
+### 9.3 关闭面板实现
+- 使用 Portal 渲染到 document.body
+- 在面板外添加 backdrop overlay，点击时关闭面板
+- ESC 键关闭面板
 
 ---
 
