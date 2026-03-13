@@ -120,7 +120,7 @@ export interface Bird {
   englishName: string;           // 英文名称
   scientificName: string;        // 学名
   image: string;                // 图片 URL
-  audioUrlLocal?: string;        // 本地音频文件路径
+  audioUrlLocal?: string;        // 本地音频文件路径（可选）
   description?: string;          // 简短描述
   conservationStatus: ConservationStatus;
   positions: GeoPosition[];      // 分布位置
@@ -203,12 +203,12 @@ interface BirdDetailPanelProps {
 
 // 面板定位:
 // - 固定居中显示在屏幕中央
-// - 使用 Portal 渲染到 document.body
+// - 使用 Portal + backdrop overlay
 
 // 结构:
 // ├── 关闭按钮
 // ├── 图片 + 基本信息
-// └── BirdAudioPlayer
+// └── BirdAudioPlayer (处理无音频状态)
 ```
 
 **类型 narrowing 示例:**
@@ -224,12 +224,17 @@ if (selectedMarker?.type === 'bird') {
 return null;
 ```
 
+**注意:**
+- `BirdData` 类型来自 `src/types/marker.ts`，包含 `name`, `scientificName`, `image`, `audioUrl` 等字段
+- `Bird` 类型（API 数据模型）包含 `englishName`, `positions`, `minZoomLevel` 等额外字段
+- 转换时 `BirdData.audioUrl = bird.audioUrlLocal || ''`，空字符串表示无音频
+
 ### 5.3 BirdAudioPlayer 播放器
 
 ```typescript
 // 职责: 音频播放控制
 interface BirdAudioPlayerProps {
-  audioUrl: string | null;
+  audioUrl: string | null;  // 空字符串或 null 都表示无音频
   isPlaying: boolean;
   currentTime: number;        // 当前时间（秒），从 audioStore 读取
   duration: number;            // 总时长（秒），从 audioStore 读取
@@ -241,8 +246,8 @@ interface BirdAudioPlayerProps {
 
 // 状态来源:
 // - 所有状态从 audioStore 读取: useAudioStore()
-// - 组件通过 props 回调触发 store actions
-// - audioStore 内部使用 Howler.js 管理音频实例
+// - 组件内部管理 Howler.js 实例
+// - 通过 store action 更新播放状态
 
 // 进度条交互:
 // - 点击进度条任意位置调用 onSeek(targetTime)
@@ -250,75 +255,92 @@ interface BirdAudioPlayerProps {
 // - time 单位为秒，范围 [0, duration]
 
 // 无音频状态:
-// - 当 audioUrl 为 null 时显示 "暂无录音"
-// - 播放按钮禁用
-// - 进度条隐藏或显示 "N/A"
+// - 当 audioUrl 为空字符串或 null 时，显示 "暂无录音"
+// - 播放按钮禁用（不显示）
+// - 进度条区域显示灰色占位符或完全不显示
 ```
 
 **音频进度同步机制:**
 
-需要在 audioStore 中添加进度更新逻辑：
+**设计决策:**
+- audioStore 保持现有接口不变
+- BirdAudioPlayer 组件内部管理 Howler.js 实例
+- audioStore 仅负责存储播放状态
 
+**AudioPlayer 组件实现:**
 ```typescript
-// src/stores/audioStore.ts 扩展
+// src/components/BirdGuide/BirdAudioPlayer.tsx
 
+import { useRef, useEffect } from 'react';
 import { Howl } from 'howler';
+import { useAudioStore } from '../../stores';
 
-interface AudioState {
-  // ... 现有状态
-  updateInterval: number | null;  // 新增：进度更新定时器引用
-}
+export function BirdAudioPlayer({ audioUrl }: { audioUrl: string | null }) {
+  const { setDuration, setCurrentTime } = useAudioStore();
+  const soundRef = useRef<Howl | null>(null);
+  const intervalRef = useRef<number | null>(null);
 
-const useAudioStore = create<AudioState>((set) => ({
-  // ... 现有状态
-  updateInterval: null,
+  // 无音频状态
+  if (!audioUrl) {
+    return (
+      <div className="audio-player--no-audio">
+        <span>暂无录音</span>
+      </div>
+    );
+  }
 
-  // 扩展 play 方法
-  play: (url: string) => {
-    set({ currentAudioUrl: url, isPlaying: true, isLoading: true });
-
-    const sound = new Howl({ src: url, html5: true });
+  useEffect(() => {
+    const sound = new Howl({ src: audioUrl, html5: true });
+    soundRef.current = sound;
 
     sound.on('load', () => {
-      set({ duration: sound.duration(), isLoading: false });
+      setDuration(sound.duration() || 0);
     });
 
     sound.on('play', () => {
-      // 使用 store 中的 updateInterval
-      const updateInterval = window.setInterval(() => {
-        set({ currentTime: sound.seek() as number });
+      intervalRef.current = window.setInterval(() => {
+        const seek = sound.seek();
+        setCurrentTime(typeof seek === 'number' ? seek : 0);
       }, 100);
-      set({ updateInterval });
     });
 
     sound.on('pause', () => {
-      const state = useAudioStore.getState();
-      if (state.updateInterval) {
-        clearInterval(state.updateInterval);
-        set({ updateInterval: null });
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+        intervalRef.current = null;
       }
     });
 
     sound.on('end', () => {
-      const state = useAudioStore.getState();
-      if (state.updateInterval) {
-        clearInterval(state.updateInterval);
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
       }
-      set({ isPlaying: false, currentTime: 0, updateInterval: null });
+      setCurrentTime(0);
     });
 
-    sound.play();
-  },
+    sound.on('loaderror', () => {
+      console.error('Audio load error:', audioUrl);
+    });
 
-  // 扩展 stop 方法，确保清理定时器
-  stop: () => {
-    const state = useAudioStore.getState();
-    if (state.updateInterval) {
-      clearInterval(state.updateInterval);
+    return () => {
+      sound.unload();
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+      }
+    };
+  }, [audioUrl, setDuration, setCurrentTime]);
+
+  // 播放控制方法
+  const handlePlay = () => soundRef.current?.play();
+  const handlePause = () => soundRef.current?.pause();
+  const handleSeek = (time: number) => {
+    if (soundRef.current) {
+      soundRef.current.seek(time);
     }
-    set({ currentAudioUrl: null, isPlaying: false, currentTime: 0, updateInterval: null });
-  },
-}));
+  };
+
+  // ... 渲染播放器 UI
+}
 ```
 
 ---
@@ -340,9 +362,14 @@ Globe 渲染标注
 ```
 
 **数据加载位置:**
-- 在 `App.tsx` 顶层添加 `useEffect`
-- 组件挂载后立即加载
-- 失败时显示提示但不阻塞应用
+- 在 `App.tsx` 中添加独立的 `useEffect`，位于皮肤注册之后
+- 组件挂载后立即加载，非阻塞
+- 失败时显示 toast 提示但不阻塞应用
+
+**MarkersContainer 集成:**
+- 在 `Globe.tsx` 中，在 `<mesh>` 组件之后添加 `MarkersContainer`
+- `MarkersContainer` 遍历 `visibleMarkers` 并渲染 `Marker` 组件
+- 坐标转换逻辑由 `Marker` 组件内部处理（复用现有实现）
 
 **Bird → Marker 映射规则:**
 每个 Bird 的每个 position 对应一个 Marker:
@@ -406,8 +433,27 @@ setIsOpen(true) → BirdDetailPanel 显示
 
 **状态流转:**
 - 用户点击不同标注时，面板内容自动更新（selectedMarker 变化）
-- 用户点击面板外区域时，setIsOpen(false) 且 markerStore.selectMarker(null)
-- 面板关闭不重置 selectedMarker，下次点击相同标注时状态保持
+- 用户点击面板外区域时，`setIsOpen(false)` 且 `markerStore.selectMarker(null)`
+- 再次点击相同标注时，面板重新打开（selectedMarker 未变化）
+- 用户按 ESC 键时，行为与点击面板外相同
+
+**非鸟类标注处理:**
+- 当 `selectedMarker.type !== 'bird'` 时，BirdGuide 不渲染任何内容
+- 点击植物标注不显示面板（植物图鉴是后续功能）
+
+**关闭面板实现细节:**
+- 使用 `ReactDOM.createPortal` 渲染到 `document.body`
+- backdrop overlay 是独立的半透明层，点击时触发关闭
+- 键盘事件监听：在组件挂载时添加，卸载时移除
+```typescript
+useEffect(() => {
+  const handleEsc = (e: KeyboardEvent) => {
+    if (e.key === 'Escape') onClose();
+  };
+  document.addEventListener('keydown', handleEsc);
+  return () => document.removeEventListener('keydown', handleEsc);
+}, [onClose]);
+```
 
 ---
 
@@ -624,14 +670,15 @@ GET https://xeno-canto.org/api/2/recordings?query={birdName}
 - 格式: JPG 或 PNG
 - 建议尺寸: 400x400 像素（正方形）
 - 文件大小: < 100KB
-- 备用: 当图片加载失败时，显示鸟类图标 SVG
+- 备用: 当图片加载失败时，显示 SVG 鸟类图标
+- 备用路径: `public/images/bird-icon.svg`（需创建）
 
 **音频:**
 - 格式: MP3
 - 采样率: 44.1kHz 或 48kHz
 - 比特率: 128-192kbps
 - 文件大小: < 1MB
-- 备用: 当音频加载失败时，显示"暂无录音"
+- 备用: 空字符串，由 BirdAudioPlayer 显示"暂无录音"
 
 ### 11.3 非鸟类标注处理
 
