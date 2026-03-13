@@ -1,5 +1,6 @@
 import { Canvas } from '@react-three/fiber';
 import { Globe } from './core/globe';
+import { SearchPanel } from './components/SearchPanel';
 import { useSkinStore, useGlobeStore, useMarkerStore } from './stores';
 import { allSkins } from './config/skins';
 import { useEffect, useState, useCallback } from 'react';
@@ -79,6 +80,8 @@ function App() {
           全球生物图鉴平台
         </p>
       </div>
+
+      <SearchPanel />
 
       <div style={{
         position: 'absolute',

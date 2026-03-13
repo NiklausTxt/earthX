@@ -242,7 +242,7 @@ git commit -m "feat: add birdService with loadLocalBirds"
 - Create: `src/components/BirdGuide/BirdAudioPlayer.tsx`
 - Create: `src/components/BirdGuide/BirdGuide.module.css`
 
-- [ ] **Step 1: Create component with internal Howler management**
+- [x] **Step 1: Create component with internal Howler management**
 
 ```typescript
 // src/components/BirdGuide/BirdAudioPlayer.tsx
@@ -327,7 +327,7 @@ function formatTime(seconds: number): string {
 }
 ```
 
-- [ ] **Step 2: Add styles**
+- [x] **Step 2: Add styles**
 
 ```css
 /* src/components/BirdGuide/BirdGuide.module.css */
@@ -385,7 +385,7 @@ function formatTime(seconds: number): string {
 }
 ```
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/components/BirdGuide/BirdAudioPlayer.tsx src/components/BirdGuide/BirdGuide.module.css

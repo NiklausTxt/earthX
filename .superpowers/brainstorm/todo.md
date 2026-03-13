@@ -28,9 +28,9 @@
 - [x] Commit
 
 ## Task 7: Create BirdGuide container component
-- [ ] Create src/components/BirdGuide/BirdGuide.tsx
-- [ ] Create src/components/BirdGuide/index.ts
-- [ ] Commit
+- [x] Create src/components/BirdGuide/BirdGuide.tsx
+- [x] Create src/components/BirdGuide/index.ts
+- [x] Commit
 
 ## Task 8: Integrate bird loading into App
 - [ ] Modify src/App.tsx

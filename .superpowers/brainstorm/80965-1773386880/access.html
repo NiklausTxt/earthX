@@ -1,0 +1,46 @@
+<h2>用户如何访问鸟类图鉴？</h2>
+<p class="subtitle">考虑用户的发现和浏览流程</p>
+
+<div class="mockup" style="margin: 20px 0;">
+  <div class="mockup-header">当前界面状态</div>
+  <div class="mockup-body" style="display: flex; gap: 16px; padding: 16px; background: rgba(15,15,25,0.95); border-radius: 8px;">
+    <div style="flex: 1; background: rgba(255,255,255,0.05); padding: 12px; border-radius: 6px;">
+      <div style="font-size: 11px; color: rgba(255,255,255,0.5); margin-bottom: 8px;">当前界面</div>
+      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+        <div style="font-size: 14px;">🌍 EarthX</div>
+        <div style="font-size: 12px; color: rgba(255,255,255,0.6);">全球生物图鉴平台</div>
+      </div>
+      <div style="font-size: 11px; color: rgba(255,255,255,0.5);">当前位置: <span style="color: #4ecdc4;">已启用鸟类标注</span></div>
+    </div>
+    <div style="width: 1px; background: rgba(255,255,255,0.1);"></div>
+    <div style="flex: 1; background: rgba(255,255,255,0.05); padding: 12px; border-radius: 6px;">
+      <div style="font-size: 11px; color: rgba(255,255,255,0.5); margin-bottom: 8px;">可用的访问点</div>
+      <div style="font-size: 12px; color: rgba(255,255,255,0.8);">• 地球上的红色标注点 (鸟类)</div>
+      <div style="font-size: 12px; color: rgba(255,255,255,0.5);">• ???</div>
+    </div>
+  </div>
+</div>
+
+<div class="options">
+  <div class="option" data-choice="markers" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>仅通过地球标注</h3>
+      <p>用户直接点击地球上的鸟类标注来查看详情。最简洁，但需要用户在地球上找到标注</p>
+    </div>
+  </div>
+  <div class="option" data-choice="menu" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>顶部菜单 + 标注</h3>
+      <p>顶部有"鸟类图鉴"按钮，打开后可选择分类浏览。既可以直接浏览，也可以点击标注查看</p>
+    </div>
+  </div>
+  <div class="option" data-choice="quick-list" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>快捷列表 + 标注</h3>
+      <p>屏幕左上角有个小的"🦜 鸟类"按钮，点击展开当前视野内的鸟类列表</p>
+    </div>
+  </div>
+</div>

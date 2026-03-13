@@ -1,0 +1,59 @@
+<h2>鸟类详情面板应包含哪些信息？</h2>
+<p class="subtitle">考虑用户浏览和学习的需求</p>
+
+<div class="mockup" style="margin: 20px 0;">
+  <div class="mockup-header">基础信息（必选）</div>
+  <div class="mockup-body">
+    <div style="display: flex; gap: 12px; background: rgba(0,0,0,0.85); border-radius: 12px; padding: 16px;">
+      <div style="width: 100px; height: 100px; background: linear-gradient(135deg, #ff6b6b, #ee5a6f); border-radius: 8px;"></div>
+      <div style="flex: 1;">
+        <h3 style="margin: 0 0 4px; color: white;">麻雀</h3>
+        <p style="margin: 0 0 8px; font-size: 12px; color: rgba(255,255,255,0.7);">Passer montanus</p>
+        <div style="display: flex; gap: 8px;">
+          <span style="padding: 2px 8px; background: rgba(78,205,196,0.2); color: #4ecdc4; font-size: 10px; border-radius: 4px;">LC - 无危</span>
+          <span style="padding: 2px 8px; background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8); font-size: 10px; border-radius: 4px;">全球分布</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h3 style="margin: 20px 0 12px;">可选的额外信息（可多选）</h3>
+
+<div class="options" data-multiselect style="margin-top: 16px;">
+  <div class="option" data-choice="audio" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>🔊 鸟类叫声播放器</h3>
+      <p>播放/暂停按钮、进度条、音量控制</p>
+    </div>
+  </div>
+  <div class="option" data-choice="distribution" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>🗺️ 分布地图</h3>
+      <p>显示该鸟类的地理分布范围</p>
+    </div>
+  </div>
+  <div class="option" data-choice="habitat" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>🌲 栖息地信息</h3>
+      <p>森林、草原、城市等栖息类型</p>
+    </div>
+  </div>
+  <div class="option" data-choice="description" onclick="toggleSelect(this)">
+    <div class="letter">D</div>
+    <div class="content">
+      <h3>📝 详细描述</h3>
+      <p>外形特征、生活习性、繁殖行为等</p>
+    </div>
+  </div>
+  <div class="option" data-choice="similar" onclick="toggleSelect(this)">
+    <div class="letter">E</div>
+    <div class="content">
+      <h3>👀 相似鸟类</h3>
+      <p>容易混淆的相似鸟类对比</p>
+    </div>
+  </div>
+</div>
