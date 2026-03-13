@@ -87,16 +87,22 @@ src/
 │       ├── BirdGuide.tsx          # 图鉴入口容器
 │       ├── BirdDetailPanel.tsx    # 详情覆盖层面板
 │       ├── BirdAudioPlayer.tsx    # 音频播放器组件
-│       └── BirdGuide.css         # 样式文件
+│       └── BirdGuide.module.css   # 样式文件（CSS Modules）
 ├── services/
 │   └── birdService.ts           # 鸟类数据服务
-├── data/
-│   └── birds.json               # 本地初始鸟类数据
 ├── types/
 │   └── bird.ts                 # 鸟类相关类型定义
 └── utils/
     └── birdsToMarkers.ts       # Bird → Marker 转换工具
+
+public/
+└── data/
+    └── birds.json               # 本地初始鸟类数据
 ```
+
+**样式约定:**
+- 使用 CSS Modules 与现有 SearchPanel 保持一致
+- 样式文件名: `BirdGuide.module.css`
 
 ---
 
@@ -258,37 +264,61 @@ interface BirdAudioPlayerProps {
 
 import { Howl } from 'howler';
 
-let updateInterval: number | null = null;
-
-// 在 play 方法中启动进度更新
-play: (url: string) => {
-  set({ currentAudioUrl: url, isPlaying: true, isLoading: true });
-
-  const sound = new Howl({ src: url, html5: true });
-
-  sound.on('load', () => {
-    set({ duration: sound.duration(), isLoading: false });
-  });
-
-  sound.on('play', () => {
-    // 启动定时器更新进度
-    updateInterval = window.setInterval(() => {
-      set({ currentTime: sound.seek() as number });
-    }, 100);
-  });
-
-  sound.on('pause', () => {
-    // 暂停时停止更新
-    if (updateInterval) clearInterval(updateInterval);
-  });
-
-  sound.on('end', () => {
-    if (updateInterval) clearInterval(updateInterval);
-    set({ isPlaying: false, currentTime: 0 });
-  });
-
-  sound.play();
+interface AudioState {
+  // ... 现有状态
+  updateInterval: number | null;  // 新增：进度更新定时器引用
 }
+
+const useAudioStore = create<AudioState>((set) => ({
+  // ... 现有状态
+  updateInterval: null,
+
+  // 扩展 play 方法
+  play: (url: string) => {
+    set({ currentAudioUrl: url, isPlaying: true, isLoading: true });
+
+    const sound = new Howl({ src: url, html5: true });
+
+    sound.on('load', () => {
+      set({ duration: sound.duration(), isLoading: false });
+    });
+
+    sound.on('play', () => {
+      // 使用 store 中的 updateInterval
+      const updateInterval = window.setInterval(() => {
+        set({ currentTime: sound.seek() as number });
+      }, 100);
+      set({ updateInterval });
+    });
+
+    sound.on('pause', () => {
+      const state = useAudioStore.getState();
+      if (state.updateInterval) {
+        clearInterval(state.updateInterval);
+        set({ updateInterval: null });
+      }
+    });
+
+    sound.on('end', () => {
+      const state = useAudioStore.getState();
+      if (state.updateInterval) {
+        clearInterval(state.updateInterval);
+      }
+      set({ isPlaying: false, currentTime: 0, updateInterval: null });
+    });
+
+    sound.play();
+  },
+
+  // 扩展 stop 方法，确保清理定时器
+  stop: () => {
+    const state = useAudioStore.getState();
+    if (state.updateInterval) {
+      clearInterval(state.updateInterval);
+    }
+    set({ currentAudioUrl: null, isPlaying: false, currentTime: 0, updateInterval: null });
+  },
+}));
 ```
 
 ---
@@ -350,7 +380,9 @@ export function birdsToMarkers(birds: Bird[]): BirdMarker[] {
   return markers;
 }
 
-// 简单的区域推断（可扩展）
+// 简单的区域推断（MVP 限制）
+// 注意: 这是 MVP 简化实现，边界是硬编码的
+// 后续可通过 geocoding API 或更精确的地理边界数据库改进
 function inferRegionFromCoordinates(lat: number, lng: number): string {
   if (lng >= 73 && lng <= 135 && lat >= 18 && lat <= 54) return '中国';
   if (lng >= 0 && lng <= 180 && lat >= 0 && lat <= 90) return '北半球';
@@ -382,10 +414,37 @@ setIsOpen(true) → BirdDetailPanel 显示
 ## 7. API 集成策略
 
 ### 7.1 阶段一：本地数据（MVP）
-- 使用 `src/data/birds.json`
+- 使用 `public/data/birds.json`（通过 fetch 读取）
 - 无需 API 密钥
 
+**数据路径说明:**
+- `public/data/birds.json` - 通过 HTTP fetch 读取
+- Vite 会将 `public/` 目录映射到根路径 `/data/`
+- 前端代码中通过 `/data/birds.json` 访问
+
 ### 7.2 阶段二：eBird API（可选）
+
+**parseEbirdResponse 映射说明（后续扩展）:**
+
+```typescript
+// eBird API 返回的数据格式
+interface EbirdObservation {
+  speciesCode: string;
+  comName: string;         // 通用名
+  sciName: string;         // 学名
+  lat: number;
+  lng: number;
+  obsDt: string;          // 观测日期
+  locationPrivate: boolean;
+}
+
+// 需要将 eBird 数据映射到 Bird 类型
+// - speciesCode → id
+// - comName → englishName
+// - sciName → scientificName
+// - lat, lng → positions
+// - 需要额外获取图片和音频（通过其他 API）
+```
 
 **birdService 接口定义:**
 
@@ -550,3 +609,33 @@ GET https://xeno-canto.org/api/2/recordings?query={birdName}
 - 支持鸟类分类浏览
 - 添加收藏功能
 - 支持相似鸟类对比
+
+### 11.1 从本地数据迁移到 API 数据
+
+**迁移策略:**
+- API 数据返回后，与本地数据合并（基于 speciesCode 或 id）
+- 新的 API 数据补充到现有 Marker 列表，不替换
+- Marker ID 生成保持一致：`${bird.id}-${index}`
+- 如果 API 返回的鸟类已存在本地数据中，使用本地数据的图片和音频（更稳定）
+
+### 11.2 媒体资源要求
+
+**图片:**
+- 格式: JPG 或 PNG
+- 建议尺寸: 400x400 像素（正方形）
+- 文件大小: < 100KB
+- 备用: 当图片加载失败时，显示鸟类图标 SVG
+
+**音频:**
+- 格式: MP3
+- 采样率: 44.1kHz 或 48kHz
+- 比特率: 128-192kbps
+- 文件大小: < 1MB
+- 备用: 当音频加载失败时，显示"暂无录音"
+
+### 11.3 非鸟类标注处理
+
+**当前设计仅处理鸟类标注：**
+- 当 `selectedMarker.type !== 'bird'` 时，BirdGuide 不渲染任何内容
+- 植物标注（PlantMarker）暂不显示详情面板
+- 后续扩展：可添加通用的 MarkerDetailPanel 支持所有类型
