@@ -44,12 +44,25 @@
 ```
 App
 ├── Globe (已有)
-│   └── Marker (已有)
+│   └── MarkersContainer (新增)
+│       └── Marker (已有，复用)
 ├── SearchPanel (已有)
 └── BirdGuide (新增)
     └── BirdDetailPanel (新增)
         └── BirdAudioPlayer (新增)
 ```
+
+**Marker 渲染系统:**
+- 在 Globe 组件内添加 `MarkersContainer`
+- `MarkersContainer` 从 markerStore 读取 `visibleMarkers`
+- 对每个可见的 Marker 实例化 `Marker` 组件
+- `Marker` 组件已有的 `onClick` 回调调用 `markerStore.selectMarker()`
+
+**Marker 组件集成:**
+- `MarkersContainer` 遍历 `visibleMarkers`
+- 每个 Marker 传递 `marker` 数据和 `onClick` 回调
+- `onClick` 调用 `markerStore.selectMarker(marker)`
+- `BirdGuide` 监听 `selectedMarker` 变化来打开面板
 
 ### 3.2 状态管理
 
@@ -140,6 +153,11 @@ export const CONSERVATION_STATUS = {
 ]
 ```
 
+**媒体资源路径:**
+- 图片路径: `public/images/birds/`
+- 音频路径: `public/audio/birds/`
+- Vite 会自动将 `public/` 目录的内容映射到根路径 `/`
+
 ---
 
 ## 5. 组件设计
@@ -173,19 +191,31 @@ const [isOpen, setIsOpen] = useState(false);
 ```typescript
 // 职责: 展示鸟类信息和嵌入播放器
 interface BirdDetailPanelProps {
-  bird: Bird;
+  birdData: BirdData;  // 来自 markerStore.selectedMarker.data
   onClose: () => void;
-  position?: { x: number; y: number };  // 点击位置，用于定位面板（未来扩展）
 }
 
-// 面板定位策略:
-// - MVP: 固定居中显示在屏幕中央
-// - 未来: 根据 position prop 在点击位置附近显示
+// 面板定位:
+// - 固定居中显示在屏幕中央
+// - 使用 Portal 渲染到 document.body
 
 // 结构:
 // ├── 关闭按钮
 // ├── 图片 + 基本信息
 // └── BirdAudioPlayer
+```
+
+**类型 narrowing 示例:**
+
+```typescript
+// 在 BirdGuide 组件中
+const selectedMarker = useMarkerStore(state => state.selectedMarker);
+
+if (selectedMarker?.type === 'bird') {
+  // TypeScript 推断 selectedMarker.data 为 BirdData
+  return <BirdDetailPanel birdData={selectedMarker.data} onClose={handleClose} />;
+}
+return null;
 ```
 
 ### 5.3 BirdAudioPlayer 播放器
@@ -219,6 +249,48 @@ interface BirdAudioPlayerProps {
 // - 进度条隐藏或显示 "N/A"
 ```
 
+**音频进度同步机制:**
+
+需要在 audioStore 中添加进度更新逻辑：
+
+```typescript
+// src/stores/audioStore.ts 扩展
+
+import { Howl } from 'howler';
+
+let updateInterval: number | null = null;
+
+// 在 play 方法中启动进度更新
+play: (url: string) => {
+  set({ currentAudioUrl: url, isPlaying: true, isLoading: true });
+
+  const sound = new Howl({ src: url, html5: true });
+
+  sound.on('load', () => {
+    set({ duration: sound.duration(), isLoading: false });
+  });
+
+  sound.on('play', () => {
+    // 启动定时器更新进度
+    updateInterval = window.setInterval(() => {
+      set({ currentTime: sound.seek() as number });
+    }, 100);
+  });
+
+  sound.on('pause', () => {
+    // 暂停时停止更新
+    if (updateInterval) clearInterval(updateInterval);
+  });
+
+  sound.on('end', () => {
+    if (updateInterval) clearInterval(updateInterval);
+    set({ isPlaying: false, currentTime: 0 });
+  });
+
+  sound.play();
+}
+```
+
 ---
 
 ## 6. 数据流
@@ -228,9 +300,7 @@ interface BirdAudioPlayerProps {
 ```
 App 启动
   ↓
-useEffect → birdService.loadLocalBirds()
-  ↓
-birdStore.setBirds(loadedBirds)
+useEffect (在 App.tsx 中) → birdService.loadLocalBirds()
   ↓
 转换为 Marker[] (见下方映射规则)
   ↓
@@ -238,6 +308,11 @@ markerStore.setMarkers()
   ↓
 Globe 渲染标注
 ```
+
+**数据加载位置:**
+- 在 `App.tsx` 顶层添加 `useEffect`
+- 组件挂载后立即加载
+- 失败时显示提示但不阻塞应用
 
 **Bird → Marker 映射规则:**
 每个 Bird 的每个 position 对应一个 Marker:
@@ -345,19 +420,6 @@ class BirdService {
     return this.parseEbirdResponse(await response.json());
   }
 
-  // 从 Xeno-Canto 搜索音频
-  async fetchBirdAudio(birdName: string): Promise<string | null> {
-    const url = `https://xeno-canto.org/api/2/recordings?query=${encodeURIComponent(birdName)}`;
-    const response = await fetch(url);
-    if (!response.ok) return null;
-
-    const data = await response.json();
-    if (data.recordings && data.recordings.length > 0) {
-      return data.recordings[0].file; // 返回第一个录音 URL
-    }
-    return null;
-  }
-
   // 设置 eBird API Key
   setEbirdApiKey(key: string): void {
     this.ebirdApiKey = key;
@@ -373,17 +435,7 @@ class BirdService {
 export const birdService = new BirdService();
 ```
 
-```
-GET https://api.ebird.org/v2/data/obs/geo/recent
-  ?lat={latitude}
-  &lng={longitude}
-  &dist={distanceKm}
-  Headers: X-eBirdApiToken: {apiKey}
-
-GET https://api.ebird.org/v2/ref/taxonomy/ebird?species={speciesCode}
-  Headers: X-eBirdApiToken: {apiKey}
-```
-
+**API 端点:**
 ```
 GET https://api.ebird.org/v2/data/obs/geo/recent
   ?lat={latitude}
@@ -403,6 +455,24 @@ GET https://api.ebird.org/v2/ref/taxonomy/ebird?species={speciesCode}
 
 ### 7.3 阶段三：Xeno-Canto API（可选）
 
+**birdService 扩展方法:**
+
+```typescript
+// 从 Xeno-Canto 搜索音频
+async fetchBirdAudio(birdName: string): Promise<string | null> {
+  const url = `https://xeno-canto.org/api/2/recordings?query=${encodeURIComponent(birdName)}`;
+  const response = await fetch(url);
+  if (!response.ok) return null;
+
+  const data = await response.json();
+  if (data.recordings && data.recordings.length > 0) {
+    return data.recordings[0].file;
+  }
+  return null;
+}
+```
+
+**API 端点:**
 ```
 GET https://xeno-canto.org/api/2/recordings?query={birdName}
 ```
