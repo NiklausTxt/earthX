@@ -1,4 +1,4 @@
-import { useEffect, useRef, useCallback } from 'react';
+import { useEffect, useRef, useCallback, useState } from 'react';
 import { audioService } from './AudioService.ts';
 import { useAudioStore } from '../../foundation/store/index.ts';
 import { useTranslation } from '../../foundation/i18n/index.ts';
@@ -20,7 +20,7 @@ export function AudioPlayer({ audioUrl, title }: AudioPlayerProps) {
   const isPlaying = useAudioStore((s) => s.isPlaying);
   const volume = useAudioStore((s) => s.volume);
   const progressRef = useRef(0);
-  const durationRef = useRef(0);
+  const [duration, setDuration] = useState(1);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   // Play when audioUrl changes
@@ -45,7 +45,8 @@ export function AudioPlayer({ audioUrl, title }: AudioPlayerProps) {
       },
       () => {
         // onPlay
-        durationRef.current = audioService.getDuration();
+        const dur = audioService.getDuration();
+        if (dur > 0) setDuration(dur);
       },
     );
 
@@ -59,7 +60,7 @@ export function AudioPlayer({ audioUrl, title }: AudioPlayerProps) {
         progressBar.value = String(progressRef.current);
         const display = document.getElementById('audio-time-display');
         if (display) {
-          display.textContent = `${formatTime(progressRef.current)} / ${formatTime(durationRef.current)}`;
+          display.textContent = `${formatTime(progressRef.current)} / ${formatTime(audioService.getDuration())}`;
         }
       }
     }, 100);
@@ -124,7 +125,7 @@ export function AudioPlayer({ audioUrl, title }: AudioPlayerProps) {
           type="range"
           className={styles.progressBar}
           min={0}
-          max={durationRef.current || 1}
+          max={duration}
           step={0.1}
           defaultValue={0}
           onChange={handleSeek}

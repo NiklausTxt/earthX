@@ -1,3 +1,4 @@
+import { useEffect, useMemo } from 'react';
 import { useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 
@@ -14,8 +15,21 @@ interface GlobeSphereProps {
  * Uses Suspense internally to handle texture loading.
  */
 export function GlobeSphere({ textureUrl }: GlobeSphereProps) {
-  const texture = useTexture(textureUrl ?? DEFAULT_TEXTURE);
-  texture.colorSpace = THREE.SRGBColorSpace;
+  const rawTexture = useTexture(textureUrl ?? DEFAULT_TEXTURE);
+
+  const texture = useMemo(() => {
+    const cloned = rawTexture.clone();
+    cloned.colorSpace = THREE.SRGBColorSpace;
+    cloned.needsUpdate = true;
+    return cloned;
+  }, [rawTexture]);
+
+  // Dispose cloned texture on unmount or change
+  useEffect(() => {
+    return () => {
+      texture.dispose();
+    };
+  }, [texture]);
 
   return (
     <mesh>

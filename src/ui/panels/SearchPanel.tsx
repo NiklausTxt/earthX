@@ -9,9 +9,8 @@ type CityResult = { type: 'city'; city: City };
 type SpeciesResult = { type: 'species'; id: string; name: string; sub: string };
 type SearchResult = CityResult | SpeciesResult;
 
-export function SearchPanel() {
+function SearchPanelInner() {
   const { t, locale } = useTranslation();
-  const searchOpen = useUiStore((s) => s.searchOpen);
   const toggleSearch = useUiStore((s) => s.toggleSearch);
   const flyTo = useGlobeStore((s) => s.flyTo);
   const selectSpecies = useSpeciesStore((s) => s.selectSpecies);
@@ -57,6 +56,7 @@ export function SearchPanel() {
         selectSpecies(item.id);
       }
       setQuery('');
+      setFocusedIndex(-1);
       toggleSearch();
     },
     [flyTo, selectSpecies, toggleSearch],
@@ -66,6 +66,7 @@ export function SearchPanel() {
     (e: React.KeyboardEvent) => {
       if (e.key === 'Escape') {
         setQuery('');
+        setFocusedIndex(-1);
         toggleSearch();
         return;
       }
@@ -86,33 +87,32 @@ export function SearchPanel() {
     [flatResults, focusedIndex, handleSelect, toggleSearch],
   );
 
-  useEffect(() => {
-    setFocusedIndex(-1);
-  }, [query]);
+  const handleInputChange = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      setQuery(e.target.value);
+      setFocusedIndex(-1);
+    },
+    [],
+  );
 
+  // Focus input on mount
   useEffect(() => {
-    if (searchOpen) {
-      inputRef.current?.focus();
-    } else {
-      setQuery('');
-    }
-  }, [searchOpen]);
+    inputRef.current?.focus();
+  }, []);
 
   return (
-    <div className={`${styles.panel} ${!searchOpen ? styles.panelHidden : ''}`}>
-      <div className={styles.searchBox}>
-        <div className={styles.inputWrapper}>
-          <span className={styles.searchIcon}>&#x1F50D;</span>
-          <input
-            ref={inputRef}
-            className={styles.input}
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={handleKeyDown}
-            placeholder={t('search.placeholder')}
-          />
-        </div>
+    <div className={styles.searchBox}>
+      <div className={styles.inputWrapper}>
+        <span className={styles.searchIcon}>&#x1F50D;</span>
+        <input
+          ref={inputRef}
+          className={styles.input}
+          type="text"
+          value={query}
+          onChange={handleInputChange}
+          onKeyDown={handleKeyDown}
+          placeholder={t('search.placeholder')}
+        />
       </div>
 
       <div className={styles.results}>
@@ -162,6 +162,16 @@ export function SearchPanel() {
           </>
         )}
       </div>
+    </div>
+  );
+}
+
+export function SearchPanel() {
+  const searchOpen = useUiStore((s) => s.searchOpen);
+
+  return (
+    <div className={`${styles.panel} ${!searchOpen ? styles.panelHidden : ''}`}>
+      {searchOpen && <SearchPanelInner />}
     </div>
   );
 }

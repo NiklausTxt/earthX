@@ -1,55 +1,7 @@
-import {
-  createContext,
-  useContext,
-  useRef,
-  useCallback,
-  useState,
-  type ReactNode,
-} from 'react';
+import { useRef, useCallback, useState, type ReactNode } from 'react';
 import type { Scene, Camera } from 'three';
-
-// ---------------------------------------------------------------------------
-// Types
-// ---------------------------------------------------------------------------
-
-export interface GlobePlugin {
-  id: string;
-  /** React element(s) to render inside the plugin group */
-  component: ReactNode;
-  /** Optional lifecycle hook called when the plugin is added */
-  onMount?: () => void;
-  /** Optional lifecycle hook called when the plugin is removed */
-  onUnmount?: () => void;
-}
-
-interface PluginHostContextValue {
-  registerPlugin: (plugin: GlobePlugin) => void;
-  unregisterPlugin: (pluginId: string) => void;
-  getScene: () => Scene | null;
-  getCamera: () => Camera | null;
-}
-
-// ---------------------------------------------------------------------------
-// Context
-// ---------------------------------------------------------------------------
-
-const PluginHostContext = createContext<PluginHostContextValue | null>(null);
-
-// ---------------------------------------------------------------------------
-// Hook
-// ---------------------------------------------------------------------------
-
-export function usePluginHost(): PluginHostContextValue {
-  const ctx = useContext(PluginHostContext);
-  if (!ctx) {
-    throw new Error('usePluginHost must be used within a <PluginHost>');
-  }
-  return ctx;
-}
-
-// ---------------------------------------------------------------------------
-// Component
-// ---------------------------------------------------------------------------
+import { PluginHostContext } from './pluginHostContext.ts';
+import type { GlobePlugin } from './usePluginHost.ts';
 
 interface PluginHostProps {
   children?: ReactNode;
@@ -101,7 +53,7 @@ export function PluginHost({ children }: PluginHostProps) {
   const getScene = useCallback(() => sceneRef.current, []);
   const getCamera = useCallback(() => cameraRef.current, []);
 
-  const contextValue: PluginHostContextValue = {
+  const contextValue = {
     registerPlugin,
     unregisterPlugin,
     getScene,

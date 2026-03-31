@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { ThemeContext } from './ThemeProvider.tsx';
+import { ThemeContext } from './themeContext.ts';
 import type { Theme } from '../foundation/types/index.ts';
 
 export interface ThemeContextValue {

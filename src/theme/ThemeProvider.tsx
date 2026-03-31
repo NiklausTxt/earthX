@@ -1,14 +1,13 @@
-import { createContext, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useMemo, type ReactNode } from 'react';
 import { useThemeStore } from '../foundation/store/themeStore.ts';
 import type { Theme } from '../foundation/types/index.ts';
 import type { ThemeContextValue } from './useTheme.ts';
+import { ThemeContext } from './themeContext.ts';
 
 interface ThemeProviderProps {
   children: ReactNode;
   themes: Record<string, Theme>;
 }
-
-export const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 function applyCssVariables(theme: Theme): void {
   const root = document.documentElement.style;
@@ -35,29 +34,28 @@ export function ThemeProvider({ children, themes }: ThemeProviderProps) {
   const setTransitioning = useThemeStore((s) => s.setTransitioning);
   const isTransitioning = useThemeStore((s) => s.isTransitioning);
   const transitionTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [theme, setThemeState] = useState<Theme>(() => themes[currentThemeId]);
+  const prevThemeIdRef = useRef(currentThemeId);
 
-  // Resolve theme from store id
-  const resolvedTheme = themes[currentThemeId];
+  const theme = useMemo(() => themes[currentThemeId] ?? themes[Object.keys(themes)[0]], [themes, currentThemeId]);
 
+  // Apply CSS variables when theme changes
   useEffect(() => {
-    if (resolvedTheme && resolvedTheme !== theme) {
+    if (prevThemeIdRef.current !== currentThemeId) {
       setTransitioning(true);
-      setThemeState(resolvedTheme);
-      applyCssVariables(resolvedTheme);
+      applyCssVariables(theme);
 
       if (transitionTimer.current) clearTimeout(transitionTimer.current);
       transitionTimer.current = setTimeout(() => {
         setTransitioning(false);
         transitionTimer.current = null;
       }, 300);
-    }
-  }, [currentThemeId, resolvedTheme, setTransitioning, theme]);
 
-  // Apply CSS variables on mount
-  useEffect(() => {
-    applyCssVariables(theme);
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+      prevThemeIdRef.current = currentThemeId;
+    } else {
+      // Apply on initial mount
+      applyCssVariables(theme);
+    }
+  }, [currentThemeId, theme, setTransitioning]);
 
   const setTheme = useCallback(
     (id: string) => {
