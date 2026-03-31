@@ -33,7 +33,7 @@ export const useUiStore = create<UiState>()((set) => {
 
   return {
     isMobile: false,
-    leftPanelOpen: false,
+    leftPanelOpen: true,
     rightPanelOpen: false,
     searchOpen: false,
     error: null,

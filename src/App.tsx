@@ -16,6 +16,7 @@ import { BottomBar } from './ui/layout/BottomBar';
 import { SearchPanel } from './ui/panels/SearchPanel';
 import { BirdDetailPanel } from './features/species/bird/BirdDetailPanel';
 import { BirdListPanel } from './features/species/bird/BirdListPanel';
+import { BirdMarkersContainer } from './features/species/bird/BirdMarkersContainer';
 import { LoadingOverlay } from './ui/overlays/LoadingOverlay';
 import { ZoomControls } from './ui/controls/ZoomControls';
 import type { SpeciesDetail, Species } from './foundation/types/species';
@@ -108,7 +109,9 @@ export function App() {
               ) : null
             }
           >
-            <GlobeScene />
+            <GlobeScene>
+              <BirdMarkersContainer />
+            </GlobeScene>
             <LoadingOverlay visible={isLoading} />
             <TopBar />
             <BottomBar />
