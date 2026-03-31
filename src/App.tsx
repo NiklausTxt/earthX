@@ -1,135 +1,122 @@
-import { Canvas } from '@react-three/fiber';
-import { Globe } from './core/globe';
-import { SearchPanel } from './components/SearchPanel';
-import { BirdGuide } from './components/BirdGuide';
-import { useSkinStore, useGlobeStore, useMarkerStore } from './stores';
-import { allSkins } from './config/skins';
-import { useEffect, useState, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { ThemeProvider } from './theme/ThemeProvider';
+import { scientificTheme } from './theme/themes/scientific';
+import { I18nProvider } from './foundation/i18n/i18n';
+import { dataAdapterManager } from './foundation/api/DataAdapterManager';
+import { gbifAdapter } from './features/species/adapters/gbifAdapter';
+import { fallbackAdapter } from './features/species/adapters/fallbackAdapter';
+import { eventBus } from './foundation/events/EventBus';
+import { useSpeciesStore } from './foundation/store/speciesStore';
+import { useUiStore } from './foundation/store/uiStore';
+import { GlobeScene } from './core/GlobeScene';
+import { AppLayout } from './ui/layout/AppLayout';
+import { TopBar } from './ui/layout/TopBar';
+import { BottomBar } from './ui/layout/BottomBar';
+import { SearchPanel } from './ui/panels/SearchPanel';
+import { BirdDetailPanel } from './features/species/bird/BirdDetailPanel';
+import { BirdListPanel } from './features/species/bird/BirdListPanel';
+import { LoadingOverlay } from './ui/overlays/LoadingOverlay';
+import { ZoomControls } from './ui/controls/ZoomControls';
+import type { SpeciesDetail, Species } from './foundation/types/species';
 
-function Scene({ onMouseMove }: { onMouseMove?: (lat: number, lng: number) => void }) {
-  const { currentSkin, setSkin } = useSkinStore();
-  const { zoomLevel } = useGlobeStore();
-  const { updateVisibleMarkers } = useMarkerStore();
+// Register data adapters
+dataAdapterManager.registerAdapter(gbifAdapter);
+dataAdapterManager.registerAdapter(fallbackAdapter);
 
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: 2,
+      staleTime: 5 * 60 * 1000,
+      refetchOnWindowFocus: false,
+    },
+  },
+});
+
+export function App() {
+  const [selectedSpecies, setSelectedSpecies] = useState<SpeciesDetail | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const { selectedSpeciesId, speciesList, selectSpecies, setSpeciesList } = useSpeciesStore();
+  const { rightPanelOpen, toggleRightPanel, leftPanelOpen } = useUiStore();
+
+  // Load initial species data
   useEffect(() => {
-    allSkins.forEach(skin => {
-      useSkinStore.getState().registerSkin(skin);
-    });
-    setSkin('default');
-  }, [setSkin]);
+    dataAdapterManager
+      .searchSpecies('')
+      .then((res) => {
+        setSpeciesList(res.data);
+      })
+      .catch(console.error)
+      .finally(() => setIsLoading(false));
+  }, [setSpeciesList]);
 
+  // Handle species selection from marker clicks
   useEffect(() => {
-    updateVisibleMarkers(zoomLevel);
-  }, [zoomLevel, updateVisibleMarkers]);
+    const handler = (data: { species: Species | null }) => {
+      if (!data.species) return;
+      const species = data.species;
+      selectSpecies(species.id);
+      toggleRightPanel();
+      dataAdapterManager
+        .getSpeciesDetail(species.id)
+        .then((res) => setSelectedSpecies(res.data))
+        .catch(console.error);
+    };
+
+    eventBus.on('species:select', handler);
+    return () => eventBus.off('species:select', handler);
+  }, [selectSpecies, toggleRightPanel]);
+
+  const handleSelectBird = useCallback(
+    (id: string) => {
+      selectSpecies(id);
+      dataAdapterManager
+        .getSpeciesDetail(id)
+        .then((res) => {
+          setSelectedSpecies(res.data);
+          toggleRightPanel();
+        })
+        .catch(console.error);
+    },
+    [selectSpecies, toggleRightPanel],
+  );
+
+  const handleCloseDetail = useCallback(() => {
+    toggleRightPanel();
+    setSelectedSpecies(null);
+    selectSpecies(undefined);
+  }, [toggleRightPanel, selectSpecies]);
 
   return (
-    <Globe 
-      textureUrl="/textures/earth-day.jpg"
-      config={currentSkin ? {
-        atmosphere: currentSkin.atmosphere,
-      } : undefined}
-      onMouseMove={onMouseMove}
-    >
-    </Globe>
+    <QueryClientProvider client={queryClient}>
+      <I18nProvider>
+        <ThemeProvider themes={{ scientific: scientificTheme }}>
+          <AppLayout
+            leftPanel={
+              leftPanelOpen ? (
+                <BirdListPanel
+                  species={speciesList}
+                  selectedId={selectedSpeciesId ?? undefined}
+                  onSelect={handleSelectBird}
+                />
+              ) : null
+            }
+            rightPanel={
+              rightPanelOpen ? (
+                <BirdDetailPanel species={selectedSpecies} onClose={handleCloseDetail} />
+              ) : null
+            }
+          >
+            <GlobeScene />
+            <LoadingOverlay visible={isLoading} />
+            <TopBar />
+            <BottomBar />
+            <ZoomControls />
+            {leftPanelOpen && <SearchPanel />}
+          </AppLayout>
+        </ThemeProvider>
+      </I18nProvider>
+    </QueryClientProvider>
   );
 }
-
-function formatCoordinate(value: number, isLat: boolean): string {
-  const abs = Math.abs(value);
-  const degrees = Math.floor(abs);
-  const minutes = Math.floor((abs - degrees) * 60);
-  const seconds = ((abs - degrees - minutes / 60) * 3600).toFixed(1);
-  
-  let direction: string;
-  if (isLat) {
-    direction = value >= 0 ? 'N' : 'S';
-  } else {
-    direction = value >= 0 ? 'E' : 'W';
-  }
-  
-  return `${degrees}°${minutes}'${seconds}"${direction}`;
-}
-
-function App() {
-  const [cursorPosition, setCursorPosition] = useState<{ lat: number; lng: number } | null>(null);
-
-  const handleMouseMove = useCallback((lat: number, lng: number) => {
-    setCursorPosition({ lat, lng });
-  }, []);
-
-  return (
-    <div style={{ width: '100vw', height: '100vh', background: '#0a0a1a' }}>
-      <Canvas
-        camera={{ position: [0, 0, 5], fov: 45 }}
-        gl={{ antialias: true, alpha: false }}
-      >
-        <ambientLight intensity={0.3} />
-        <directionalLight position={[5, 3, 5]} intensity={1.5} />
-        <pointLight position={[-10, -10, -10]} intensity={0.5} />
-        <Scene onMouseMove={handleMouseMove} />
-      </Canvas>
-      
-      <div style={{
-        position: 'absolute',
-        top: 20,
-        left: 20,
-        color: 'white',
-        fontFamily: 'system-ui, sans-serif',
-      }}>
-        <h1 style={{ margin: 0, fontSize: 24 }}>🌍 EarthX</h1>
-        <p style={{ margin: '8px 0 0', fontSize: 14, opacity: 0.7 }}>
-          全球生物图鉴平台
-        </p>
-      </div>
-
-      <SearchPanel />
-      <BirdGuide />
-
-      <div style={{
-        position: 'absolute',
-        top: 20,
-        right: 20,
-        color: 'white',
-        fontFamily: 'monospace',
-        fontSize: 14,
-        background: 'rgba(0, 0, 0, 0.6)',
-        padding: '12px 16px',
-        borderRadius: 8,
-        backdropFilter: 'blur(10px)',
-        minWidth: 180,
-      }}>
-        <div style={{
-          fontSize: 12,
-          opacity: 0.6,
-          marginBottom: 8,
-          textTransform: 'uppercase',
-          letterSpacing: 1,
-        }}>
-          鼠标位置
-        </div>
-        {cursorPosition ? (
-          <>
-            <div style={{ marginBottom: 4 }}>
-              <span style={{ opacity: 0.6, marginRight: 8 }}>纬度</span>
-              <span style={{ fontWeight: 'bold' }}>
-                {formatCoordinate(cursorPosition.lat, true)}
-              </span>
-            </div>
-            <div>
-              <span style={{ opacity: 0.6, marginRight: 8 }}>经度</span>
-              <span style={{ fontWeight: 'bold' }}>
-                {formatCoordinate(cursorPosition.lng, false)}
-              </span>
-            </div>
-          </>
-        ) : (
-          <div style={{ opacity: 0.5 }}>
-            将鼠标移到地球上
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
-export default App;

@@ -42,5 +42,15 @@
     "loading": "加载中...",
     "close": "关闭",
     "clickForDetail": "点击查看详情"
+  },
+  "zoom": {
+    "continent": "洲级",
+    "country": "国家级",
+    "region": "区域级",
+    "city": "城市级"
+  },
+  "about": {
+    "title": "关于 EarthX",
+    "description": "3D 全球生物多样性可视化平台"
   }
 }

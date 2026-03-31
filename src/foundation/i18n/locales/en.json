@@ -42,5 +42,15 @@
     "loading": "Loading...",
     "close": "Close",
     "clickForDetail": "Click for details"
+  },
+  "zoom": {
+    "continent": "Continent",
+    "country": "Country",
+    "region": "Region",
+    "city": "City"
+  },
+  "about": {
+    "title": "About EarthX",
+    "description": "3D Global Biodiversity Visualization Platform"
   }
 }

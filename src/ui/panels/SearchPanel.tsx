@@ -1,8 +1,8 @@
 import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from '../../foundation/i18n/index.ts';
 import { useUiStore, useGlobeStore, useSpeciesStore } from '../../foundation/store/index.ts';
-import { searchCities } from '../../config/cities.ts';
-import type { City } from '../../config/cities.ts';
+import { searchCities } from '../../foundation/config/cities';
+import type { City } from '../../foundation/config/cities';
 import styles from './SearchPanel.module.css';
 
 type CityResult = { type: 'city'; city: City };
