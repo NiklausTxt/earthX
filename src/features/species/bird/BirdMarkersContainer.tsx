@@ -40,6 +40,7 @@ export function BirdMarkersContainer() {
   const [loading, setLoading] = useState(true);
   const setSpeciesList = useSpeciesStore((s) => s.setSpeciesList);
   const zoomLevel = useGlobeStore((s) => s.zoomLevel);
+  const selectedSpeciesId = useSpeciesStore((s) => s.selectedSpeciesId);
 
   useEffect(() => {
     let cancelled = false;
@@ -108,12 +109,13 @@ export function BirdMarkersContainer() {
     };
   }, [setSpeciesList]);
 
-  // Filter markers based on zoom level
   const visibleMarkers = useCallback(() => {
+    if (selectedSpeciesId) {
+      return markers.filter((m) => m.speciesId === selectedSpeciesId);
+    }
+
     if (!ZOOM_VISIBILITY[zoomLevel]) return [];
-    // At continent zoom, show fewer markers; at city zoom, show more
     if (zoomLevel === 'continent') {
-      // Show one marker per species (first position)
       const seen = new Set<string>();
       return markers.filter((m) => {
         if (seen.has(m.speciesId)) return false;
@@ -122,7 +124,7 @@ export function BirdMarkersContainer() {
       });
     }
     return markers;
-  }, [markers, zoomLevel]);
+  }, [markers, zoomLevel, selectedSpeciesId]);
 
   if (loading) return null;
 
