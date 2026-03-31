@@ -231,12 +231,15 @@ export function App() {
           <AppLayout
             leftPanel={
               leftPanelOpen ? (
-                <BirdListPanel
-                  species={speciesList}
-                  selectedId={selectedSpeciesId ?? undefined}
-                  onSelect={handleSelectBird}
-                  onSearch={handleSearch}
-                />
+                <>
+                  <SearchPanel onSelectSpecies={handleSearchSelectSpecies} />
+                  <BirdListPanel
+                    species={speciesList}
+                    selectedId={selectedSpeciesId ?? undefined}
+                    onSelect={handleSelectBird}
+                    onSearch={handleSearch}
+                  />
+                </>
               ) : null
             }
           >
@@ -247,7 +250,6 @@ export function App() {
             <TopBar />
             <BottomBar />
             <ZoomControls />
-            {leftPanelOpen && <SearchPanel onSelectSpecies={handleSearchSelectSpecies} />}
           </AppLayout>
 
           {rightPanelOpen && selectedSpecies && (

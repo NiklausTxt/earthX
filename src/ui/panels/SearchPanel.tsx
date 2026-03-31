@@ -1,19 +1,18 @@
 import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from '../../foundation/i18n/index.ts';
-import { useUiStore, useGlobeStore } from '../../foundation/store/index.ts';
+import { useGlobeStore } from '../../foundation/store/index.ts';
 import { searchCities } from '../../foundation/config/cities';
 import { fallbackAdapter } from '../../features/species/adapters/fallbackAdapter.ts';
 import type { City } from '../../foundation/config/cities';
 import type { Species } from '../../foundation/types/species.ts';
 import styles from './SearchPanel.module.css';
 
-interface SearchPanelInnerProps {
+export interface SearchPanelProps {
   onSelectSpecies?: (speciesId: string) => void;
 }
 
-function SearchPanelInner({ onSelectSpecies }: SearchPanelInnerProps) {
+export function SearchPanel({ onSelectSpecies }: SearchPanelProps) {
   const { t, locale } = useTranslation();
-  const toggleSearch = useUiStore((s) => s.toggleSearch);
   const flyTo = useGlobeStore((s) => s.flyTo);
 
   const [query, setQuery] = useState('');
@@ -41,9 +40,8 @@ function SearchPanelInner({ onSelectSpecies }: SearchPanelInnerProps) {
       flyTo(city.lat, city.lng, 3);
       setQuery('');
       setFocusedIndex(-1);
-      toggleSearch();
     },
-    [flyTo, toggleSearch],
+    [flyTo],
   );
 
   const handleSelectSpecies = useCallback(
@@ -51,9 +49,8 @@ function SearchPanelInner({ onSelectSpecies }: SearchPanelInnerProps) {
       onSelectSpecies?.(species.id);
       setQuery('');
       setFocusedIndex(-1);
-      toggleSearch();
     },
-    [onSelectSpecies, toggleSearch],
+    [onSelectSpecies],
   );
 
   const handleKeyDown = useCallback(
@@ -61,7 +58,6 @@ function SearchPanelInner({ onSelectSpecies }: SearchPanelInnerProps) {
       if (e.key === 'Escape') {
         setQuery('');
         setFocusedIndex(-1);
-        toggleSearch();
         return;
       }
       if (e.key === 'ArrowDown') {
@@ -85,7 +81,7 @@ function SearchPanelInner({ onSelectSpecies }: SearchPanelInnerProps) {
         }
       }
     },
-    [cityResults, speciesResults, focusedIndex, totalCount, handleSelectCity, handleSelectSpecies, toggleSearch],
+    [cityResults, speciesResults, focusedIndex, totalCount, handleSelectCity, handleSelectSpecies],
   );
 
   const handleInputChange = useCallback(
@@ -159,20 +155,6 @@ function SearchPanelInner({ onSelectSpecies }: SearchPanelInnerProps) {
           </>
         )}
       </div>
-    </div>
-  );
-}
-
-export interface SearchPanelProps {
-  onSelectSpecies?: (speciesId: string) => void;
-}
-
-export function SearchPanel({ onSelectSpecies }: SearchPanelProps) {
-  const searchOpen = useUiStore((s) => s.searchOpen);
-
-  return (
-    <div className={`${styles.panel} ${!searchOpen ? styles.panelHidden : ''}`}>
-      {searchOpen && <SearchPanelInner onSelectSpecies={onSelectSpecies} />}
     </div>
   );
 }
