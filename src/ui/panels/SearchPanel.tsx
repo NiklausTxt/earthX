@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, useRef } from 'react';
+import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from '../../foundation/i18n/index.ts';
 import { useUiStore, useGlobeStore } from '../../foundation/store/index.ts';
 import { searchCities } from '../../foundation/config/cities';
@@ -17,23 +17,17 @@ function SearchPanelInner({ onSelectSpecies }: SearchPanelInnerProps) {
   const flyTo = useGlobeStore((s) => s.flyTo);
 
   const [query, setQuery] = useState('');
-  const [cityResults, setCityResults] = useState<City[]>([]);
   const [speciesResults, setSpeciesResults] = useState<Species[]>([]);
   const [focusedIndex, setFocusedIndex] = useState(-1);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  const cityResults = useMemo(() => searchCities(query), [query]);
   const totalCount = cityResults.length + speciesResults.length;
 
   useEffect(() => {
-    if (!query.trim()) {
-      setCityResults([]);
-      setSpeciesResults([]);
-      return;
-    }
+    if (!query.trim()) return;
 
     let cancelled = false;
-
-    setCityResults(searchCities(query));
 
     fallbackAdapter.searchSpecies(query).then((res) => {
       if (!cancelled) setSpeciesResults(res.data.slice(0, 10));
