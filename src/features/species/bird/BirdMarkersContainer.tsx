@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import type { Occurrence } from '../../../foundation/types/index.ts';
 import { useSpeciesStore, useGlobeStore } from '../../../foundation/store/index.ts';
-import { dataAdapterManager } from '../../../foundation/api/index.ts';
+import { fallbackAdapter } from '../adapters/fallbackAdapter.ts';
 import { BirdMarker } from './BirdMarker.tsx';
 
 interface MarkerEntry {
@@ -47,7 +47,7 @@ export function BirdMarkersContainer() {
     async function load() {
       try {
         setLoading(true);
-        const response = await dataAdapterManager.searchSpecies('', {});
+        const response = await fallbackAdapter.searchSpecies('', {});
         if (cancelled) return;
 
         const speciesList = response.data;
@@ -58,7 +58,7 @@ export function BirdMarkersContainer() {
 
         // Batch load occurrences
         const occurrenceResults = await Promise.allSettled(
-          speciesList.map((s) => dataAdapterManager.getOccurrences(s.id)),
+          speciesList.map((s) => fallbackAdapter.getOccurrences(s.id)),
         );
 
         speciesList.forEach((species, idx) => {

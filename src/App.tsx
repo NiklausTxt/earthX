@@ -41,9 +41,9 @@ export function App() {
   const { selectedSpeciesId, speciesList, selectSpecies, setSpeciesList } = useSpeciesStore();
   const { rightPanelOpen, toggleRightPanel, leftPanelOpen } = useUiStore();
 
-  // Load initial species data
+  // Load initial species data from local fallback (fast, no network)
   useEffect(() => {
-    dataAdapterManager
+    fallbackAdapter
       .searchSpecies('')
       .then((res) => {
         setSpeciesList(res.data);
@@ -59,7 +59,7 @@ export function App() {
       const species = data.species;
       selectSpecies(species.id);
       toggleRightPanel();
-      dataAdapterManager
+      fallbackAdapter
         .getSpeciesDetail(species.id)
         .then((res) => setSelectedSpecies(res.data))
         .catch(console.error);
@@ -72,7 +72,7 @@ export function App() {
   const handleSelectBird = useCallback(
     (id: string) => {
       selectSpecies(id);
-      dataAdapterManager
+      fallbackAdapter
         .getSpeciesDetail(id)
         .then((res) => {
           setSelectedSpecies(res.data);
