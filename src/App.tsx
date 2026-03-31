@@ -116,11 +116,6 @@ export function App() {
                 />
               ) : null
             }
-            rightPanel={
-              rightPanelOpen ? (
-                <BirdDetailPanel species={selectedSpecies} onClose={handleCloseDetail} />
-              ) : null
-            }
           >
             <GlobeScene>
               <BirdMarkersContainer />
@@ -131,6 +126,11 @@ export function App() {
             <ZoomControls />
             {leftPanelOpen && <SearchPanel />}
           </AppLayout>
+
+          {/* Detail panel rendered as a fixed overlay, NOT inside AppLayout */}
+          {rightPanelOpen && selectedSpecies && (
+            <BirdDetailPanel species={selectedSpecies} onClose={handleCloseDetail} />
+          )}
         </ThemeProvider>
       </I18nProvider>
     </QueryClientProvider>

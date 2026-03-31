@@ -26,24 +26,8 @@
   transform: translateX(-100%);
 }
 
-.rightPanel {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 360px;
-  z-index: 10;
-  transform: translateX(0);
-  transition: transform 0.3s ease;
-}
-
-.rightPanelHidden {
-  transform: translateX(100%);
-}
-
 @media (max-width: 768px) {
-  .leftPanel,
-  .rightPanel {
+  .leftPanel {
     width: 100%;
   }
 }
