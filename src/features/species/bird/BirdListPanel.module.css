@@ -1,8 +1,8 @@
 .panel {
   position: fixed;
-  top: 0;
+  top: 56px;
   left: 0;
-  height: 100vh;
+  height: calc(100vh - 56px);
   width: var(--panel-width, 300px);
   background: var(--color-surface, rgba(18, 18, 28, 0.92));
   backdrop-filter: blur(16px);

@@ -26,8 +26,8 @@ const fragmentShader = /* glsl */ `
   void main() {
     vec3 viewDir = normalize(-vPosition);
     float fresnel = 1.0 - dot(viewDir, vNormal);
-    fresnel = pow(fresnel, 3.0) * intensity;
-    gl_FragColor = vec4(glowColor, fresnel);
+    fresnel = pow(fresnel, 4.0) * intensity;
+    gl_FragColor = vec4(glowColor, fresnel * 0.6);
   }
 `;
 
@@ -39,7 +39,7 @@ const fragmentShader = /* glsl */ `
  */
 export function Atmosphere({
   color = '#4fc3f7',
-  intensity = 1.5,
+  intensity = 0.8,
 }: AtmosphereProps) {
   const uniforms = useMemo(
     () => ({
@@ -50,7 +50,7 @@ export function Atmosphere({
   );
 
   return (
-    <mesh scale={1.15}>
+    <mesh scale={1.06}>
       <sphereGeometry args={[1, 64, 64]} />
       <shaderMaterial
         vertexShader={vertexShader}

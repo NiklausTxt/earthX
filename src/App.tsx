@@ -9,6 +9,7 @@ import { fallbackAdapter } from './features/species/adapters/fallbackAdapter';
 import { eventBus } from './foundation/events/EventBus';
 import { useSpeciesStore } from './foundation/store/speciesStore';
 import { useUiStore } from './foundation/store/uiStore';
+import { useGlobeStore } from './foundation/store/globeStore';
 import { GlobeScene } from './core/GlobeScene';
 import { AppLayout } from './ui/layout/AppLayout';
 import { TopBar } from './ui/layout/TopBar';
@@ -40,6 +41,7 @@ export function App() {
   const [isLoading, setIsLoading] = useState(true);
   const { selectedSpeciesId, speciesList, selectSpecies, setSpeciesList } = useSpeciesStore();
   const { rightPanelOpen, toggleRightPanel, leftPanelOpen } = useUiStore();
+  const flyTo = useGlobeStore((s) => s.flyTo);
 
   // Load initial species data from local fallback (fast, no network)
   useEffect(() => {
@@ -73,6 +75,16 @@ export function App() {
     (id: string) => {
       selectSpecies(id);
       fallbackAdapter
+        .getOccurrences(id)
+        .then((occRes) => {
+          // Fly to the first occurrence position
+          if (occRes.data.length > 0) {
+            const pos = occRes.data[0].position;
+            flyTo(pos.lat, pos.lng, 2.5);
+          }
+        })
+        .catch(() => {});
+      fallbackAdapter
         .getSpeciesDetail(id)
         .then((res) => {
           setSelectedSpecies(res.data);
@@ -80,13 +92,14 @@ export function App() {
         })
         .catch(console.error);
     },
-    [selectSpecies, toggleRightPanel],
+    [selectSpecies, toggleRightPanel, flyTo],
   );
 
   const handleCloseDetail = useCallback(() => {
     toggleRightPanel();
     setSelectedSpecies(null);
     selectSpecies(undefined);
+    useGlobeStore.getState().resetToDefault();
   }, [toggleRightPanel, selectSpecies]);
 
   return (
