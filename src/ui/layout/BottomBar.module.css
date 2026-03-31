@@ -1,0 +1,30 @@
+.bottomBar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--spacing-md, 16px);
+  background: rgba(10, 10, 26, 0.7);
+  backdrop-filter: blur(8px);
+  z-index: 15;
+  font-family: var(--font-body, Inter, system-ui, sans-serif);
+  font-size: 12px;
+  color: var(--color-text, #e0e0e0);
+  opacity: 0.7;
+  box-sizing: border-box;
+}
+
+.coord {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.5px;
+}
+
+.zoomLabel {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 11px;
+}

@@ -1,0 +1,47 @@
+.topBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--spacing-md, 16px);
+  background: rgba(10, 10, 26, 0.8);
+  backdrop-filter: blur(10px);
+  z-index: 20;
+  box-sizing: border-box;
+}
+
+.logo {
+  font-family: var(--font-heading, Inter, system-ui, sans-serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-primary, #4fc3f7);
+  letter-spacing: 1px;
+  user-select: none;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm, 8px);
+}
+
+.aboutBtn {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--color-text, #e0e0e0);
+  font-family: var(--font-body, Inter, system-ui, sans-serif);
+  font-size: 13px;
+  padding: 4px 12px;
+  border-radius: var(--radius-button, 8px);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.aboutBtn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.3);
+}

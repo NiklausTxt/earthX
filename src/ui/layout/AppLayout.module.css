@@ -1,0 +1,49 @@
+.layout {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.globeArea {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.leftPanel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 280px;
+  z-index: 10;
+  transform: translateX(0);
+  transition: transform 0.3s ease;
+}
+
+.leftPanelHidden {
+  transform: translateX(-100%);
+}
+
+.rightPanel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 360px;
+  z-index: 10;
+  transform: translateX(0);
+  transition: transform 0.3s ease;
+}
+
+.rightPanelHidden {
+  transform: translateX(100%);
+}
+
+@media (max-width: 768px) {
+  .leftPanel,
+  .rightPanel {
+    width: 100%;
+  }
+}
