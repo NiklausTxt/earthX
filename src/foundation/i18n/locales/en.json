@@ -1,0 +1,46 @@
+{
+  "nav": {
+    "search": "Search",
+    "theme": "Theme",
+    "language": "Language",
+    "about": "About"
+  },
+  "search": {
+    "placeholder": "Search cities or species...",
+    "noResults": "No results found",
+    "cities": "Cities",
+    "species": "Species"
+  },
+  "species": {
+    "title": "Species Guide",
+    "detail": "Species Detail",
+    "conservation": "Conservation Status",
+    "distribution": "Distribution",
+    "audio": "Calls",
+    "gallery": "Gallery",
+    "filters": "Filters",
+    "noData": "No data available"
+  },
+  "theme": {
+    "switch": "Switch Theme",
+    "scientific": "Scientific",
+    "minimal": "Minimal",
+    "vintage": "Vintage"
+  },
+  "audio": {
+    "play": "Play",
+    "pause": "Pause",
+    "volume": "Volume"
+  },
+  "errors": {
+    "retry": "Retry",
+    "networkError": "Network error, please check your connection",
+    "loadFailed": "Load failed",
+    "globeError": "Globe rendering error, click to restart"
+  },
+  "common": {
+    "loading": "Loading...",
+    "close": "Close",
+    "clickForDetail": "Click for details"
+  }
+}

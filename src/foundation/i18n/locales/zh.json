@@ -1,0 +1,46 @@
+{
+  "nav": {
+    "search": "搜索",
+    "theme": "主题",
+    "language": "语言",
+    "about": "关于"
+  },
+  "search": {
+    "placeholder": "搜索城市或物种...",
+    "noResults": "未找到结果",
+    "cities": "城市",
+    "species": "物种"
+  },
+  "species": {
+    "title": "物种图鉴",
+    "detail": "物种详情",
+    "conservation": "保护状态",
+    "distribution": "分布范围",
+    "audio": "鸣声",
+    "gallery": "图库",
+    "filters": "筛选",
+    "noData": "暂无数据"
+  },
+  "theme": {
+    "switch": "切换主题",
+    "scientific": "写实科技",
+    "minimal": "简约",
+    "vintage": "复古"
+  },
+  "audio": {
+    "play": "播放",
+    "pause": "暂停",
+    "volume": "音量"
+  },
+  "errors": {
+    "retry": "重试",
+    "networkError": "网络错误，请检查连接",
+    "loadFailed": "加载失败",
+    "globeError": "地球渲染出错，点击重启"
+  },
+  "common": {
+    "loading": "加载中...",
+    "close": "关闭",
+    "clickForDetail": "点击查看详情"
+  }
+}
