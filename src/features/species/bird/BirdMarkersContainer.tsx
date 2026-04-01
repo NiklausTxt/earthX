@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import type { Occurrence } from '../../../foundation/types/index.ts';
 import { useSpeciesStore, useGlobeStore } from '../../../foundation/store/index.ts';
+import { dataAdapterManager } from '../../../foundation/api/DataAdapterManager.ts';
 import { fallbackAdapter } from '../adapters/fallbackAdapter.ts';
 import { BirdMarker } from './BirdMarker.tsx';
 
@@ -37,11 +38,14 @@ const ZOOM_VISIBILITY: Record<string, boolean> = {
 
 export function BirdMarkersContainer() {
   const [markers, setMarkers] = useState<MarkerEntry[]>([]);
+  const [dynamicMarkers, setDynamicMarkers] = useState<MarkerEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const setSpeciesList = useSpeciesStore((s) => s.setSpeciesList);
+  const speciesList = useSpeciesStore((s) => s.speciesList);
   const zoomLevel = useGlobeStore((s) => s.zoomLevel);
   const selectedSpeciesId = useSpeciesStore((s) => s.selectedSpeciesId);
 
+  // Load local species markers on mount
   useEffect(() => {
     let cancelled = false;
 
@@ -51,18 +55,16 @@ export function BirdMarkersContainer() {
         const response = await fallbackAdapter.searchSpecies('', {});
         if (cancelled) return;
 
-        const speciesList = response.data;
-        setSpeciesList(speciesList);
+        const localSpecies = response.data;
+        setSpeciesList(localSpecies);
 
-        // Load occurrences for each species to get positions
         const allMarkers: MarkerEntry[] = [];
 
-        // Batch load occurrences
         const occurrenceResults = await Promise.allSettled(
-          speciesList.map((s) => fallbackAdapter.getOccurrences(s.id)),
+          localSpecies.map((s) => fallbackAdapter.getOccurrences(s.id)),
         );
 
-        speciesList.forEach((species, idx) => {
+        localSpecies.forEach((species, idx) => {
           const result = occurrenceResults[idx];
           const occurrences: Occurrence[] =
             result.status === 'fulfilled' ? result.value.data : [];
@@ -70,11 +72,9 @@ export function BirdMarkersContainer() {
           const positions =
             occurrences.length > 0
               ? occurrences.map((o) => o.position)
-              : [{ lat: 0, lng: 0 }]; // fallback if no occurrences
+              : [{ lat: 0, lng: 0 }];
 
           const color = MARKER_COLORS[idx % MARKER_COLORS.length];
-
-          // Limit markers per species to avoid too many on globe
           const maxPositions = positions.slice(0, 10);
 
           maxPositions.forEach((pos, posIdx) => {
@@ -109,9 +109,50 @@ export function BirdMarkersContainer() {
     };
   }, [setSpeciesList]);
 
+  // Fetch occurrences for non-local (GBIF) species
+  useEffect(() => {
+    if (!selectedSpeciesId) {
+      setDynamicMarkers([]);
+      return;
+    }
+
+    const hasLocalMarkers = markers.some((m) => m.speciesId === selectedSpeciesId);
+    if (hasLocalMarkers) {
+      setDynamicMarkers([]);
+      return;
+    }
+
+    let cancelled = false;
+
+    dataAdapterManager
+      .getOccurrences(selectedSpeciesId)
+      .then((res) => {
+        if (cancelled) return;
+        const species = speciesList.find((s) => s.id === selectedSpeciesId);
+        const newMarkers: MarkerEntry[] = res.data.slice(0, 20).map((occ, i) => ({
+          key: `${selectedSpeciesId}-dyn-${i}`,
+          speciesId: selectedSpeciesId,
+          name: species?.name.zh ?? selectedSpeciesId,
+          position: occ.position,
+          color: '#4fc3f7',
+          scientificName: species?.scientificName ?? '',
+          conservationStatus: species?.conservationStatus ?? 'DD',
+        }));
+        setDynamicMarkers(newMarkers);
+      })
+      .catch(() => {
+        if (!cancelled) setDynamicMarkers([]);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedSpeciesId, markers, speciesList]);
+
   const visibleMarkers = useCallback(() => {
     if (selectedSpeciesId) {
-      return markers.filter((m) => m.speciesId === selectedSpeciesId);
+      const local = markers.filter((m) => m.speciesId === selectedSpeciesId);
+      return local.length > 0 ? local : dynamicMarkers;
     }
 
     if (!ZOOM_VISIBILITY[zoomLevel]) return [];
@@ -124,7 +165,7 @@ export function BirdMarkersContainer() {
       });
     }
     return markers;
-  }, [markers, zoomLevel, selectedSpeciesId]);
+  }, [markers, zoomLevel, selectedSpeciesId, dynamicMarkers]);
 
   if (loading) return null;
 

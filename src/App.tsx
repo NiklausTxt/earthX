@@ -150,7 +150,7 @@ export function App() {
       loadSpeciesDetail(id);
 
       // Fly to occurrence position
-      fallbackAdapter
+      dataAdapterManager
         .getOccurrences(id)
         .then((occRes) => {
           if (occRes.data.length > 0) {
@@ -177,7 +177,7 @@ export function App() {
       selectSpecies(id);
       loadSpeciesDetail(id);
 
-      fallbackAdapter
+      dataAdapterManager
         .getOccurrences(id)
         .then((occRes) => {
           if (occRes.data.length > 0) {
