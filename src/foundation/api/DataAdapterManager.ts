@@ -23,7 +23,7 @@ export class DataAdapterManager {
 
       try {
         const fn = adapter[method] as (...a: unknown[]) => Promise<ApiResponse<T>>;
-        const result = await fn(...args);
+        const result = await fn.call(adapter, ...args);
         breaker.recordSuccess();
         return result;
       } catch (error) {
