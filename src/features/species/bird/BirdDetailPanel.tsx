@@ -38,6 +38,14 @@ function formatTime(seconds: number): string {
 
 export function BirdDetailPanel({ species, onClose }: BirdDetailPanelProps) {
   const { t } = useTranslation();
+  const [showAllAudio, setShowAllAudio] = useState(false);
+  const speciesIdRef = useRef(species?.id);
+
+  // Reset when species changes
+  if (species?.id !== speciesIdRef.current) {
+    speciesIdRef.current = species?.id;
+    setShowAllAudio(false);
+  }
 
   // Handle escape key
   useEffect(() => {
@@ -51,6 +59,10 @@ export function BirdDetailPanel({ species, onClose }: BirdDetailPanelProps) {
   }, [species, onClose]);
 
   if (!species) return null;
+
+  const displayedAudio = showAllAudio
+    ? species.audio
+    : species.audio.slice(0, 1);
 
   const statusColor = CONSERVATION_COLORS[species.conservationStatus];
   const statusLabel = CONSERVATION_LABELS[species.conservationStatus];
@@ -122,10 +134,15 @@ export function BirdDetailPanel({ species, onClose }: BirdDetailPanelProps) {
           <div className={styles.section}>
             <h3 className={styles.sectionTitle}>{t('species.audio')}</h3>
             <div className={styles.audioSlot}>
-              {species.audio.map((item, idx) => (
-                <AudioPlayer key={idx} item={item} index={idx} />
+              {displayedAudio.map((item, idx) => (
+                <AudioPlayer key={item.url} item={item} index={idx} />
               ))}
             </div>
+            {species.audio.length > 1 && !showAllAudio && (
+              <button className={styles.expandBtn} onClick={() => setShowAllAudio(true)}>
+                {t('species.showMore')} ({species.audio.length - 1})
+              </button>
+            )}
           </div>
         )}
 
