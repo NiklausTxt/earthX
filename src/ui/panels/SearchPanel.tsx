@@ -3,6 +3,7 @@ import { useTranslation } from '../../foundation/i18n/index.ts';
 import { useGlobeStore } from '../../foundation/store/index.ts';
 import { searchCities } from '../../foundation/config/cities';
 import { fallbackAdapter } from '../../features/species/adapters/fallbackAdapter.ts';
+import { gbifAdapter } from '../../features/species/adapters/gbifAdapter.ts';
 import type { City } from '../../foundation/config/cities';
 import type { Species } from '../../foundation/types/species.ts';
 import styles from './SearchPanel.module.css';
@@ -21,15 +22,35 @@ export function SearchPanel({ onSelectSpecies }: SearchPanelProps) {
   const inputRef = useRef<HTMLInputElement>(null);
 
   const cityResults = useMemo(() => searchCities(query), [query]);
-  const totalCount = cityResults.length + speciesResults.length;
+  const displaySpecies = useMemo(() => query.trim() ? speciesResults : [], [query, speciesResults]);
+  const totalCount = cityResults.length + displaySpecies.length;
 
   useEffect(() => {
     if (!query.trim()) return;
 
     let cancelled = false;
 
-    fallbackAdapter.searchSpecies(query).then((res) => {
-      if (!cancelled) setSpeciesResults(res.data.slice(0, 10));
+    // Search local data first, then merge GBIF results
+    fallbackAdapter.searchSpecies(query).then((localRes) => {
+      if (cancelled) return;
+      const localSpecies = localRes.data;
+
+      gbifAdapter.searchSpecies(query)
+        .then((gbifRes) => {
+          if (cancelled) return;
+          const seen = new Set(localSpecies.map((s) => s.scientificName));
+          const merged = [...localSpecies];
+          for (const sp of gbifRes.data) {
+            if (!seen.has(sp.scientificName)) {
+              seen.add(sp.scientificName);
+              merged.push(sp);
+            }
+          }
+          setSpeciesResults(merged.slice(0, 15));
+        })
+        .catch(() => {
+          if (!cancelled) setSpeciesResults(localSpecies.slice(0, 15));
+        });
     });
 
     return () => { cancelled = true; };
@@ -76,12 +97,12 @@ export function SearchPanel({ onSelectSpecies }: SearchPanelProps) {
           handleSelectCity(cityResults[cityIdx]);
         } else {
           const speciesIdx = focusedIndex - cityResults.length;
-          const species = speciesResults[speciesIdx];
+          const species = displaySpecies[speciesIdx];
           if (species) handleSelectSpecies(species);
         }
       }
     },
-    [cityResults, speciesResults, focusedIndex, totalCount, handleSelectCity, handleSelectSpecies],
+    [cityResults, displaySpecies, focusedIndex, totalCount, handleSelectCity, handleSelectSpecies],
   );
 
   const handleInputChange = useCallback(
@@ -134,10 +155,10 @@ export function SearchPanel({ onSelectSpecies }: SearchPanelProps) {
           </>
         )}
 
-        {speciesResults.length > 0 && (
+        {displaySpecies.length > 0 && (
           <>
             <div className={styles.groupLabel}>{t('search.species')}</div>
-            {speciesResults.map((species, idx) => {
+            {displaySpecies.map((species, idx) => {
               const globalIdx = cityResults.length + idx;
               return (
                 <button
