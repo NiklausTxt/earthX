@@ -1,8 +1,8 @@
 .panel {
-  position: fixed;
-  top: 56px;
+  position: relative;
+  top: 0;
   left: 0;
-  height: calc(100vh - 56px);
+  flex: 1;
   width: var(--panel-width, 300px);
   background: var(--color-surface, rgba(18, 18, 28, 0.92));
   backdrop-filter: blur(16px);
@@ -56,6 +56,22 @@
 .searchWrap {
   padding: 16px 16px 8px;
   flex-shrink: 0;
+  position: relative;
+}
+
+.searching {
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-primary, #64b5f6);
+  font-size: 14px;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
 }
 
 .searchInput {
