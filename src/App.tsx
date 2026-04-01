@@ -21,7 +21,7 @@ import { BirdListPanel } from './features/species/bird/BirdListPanel';
 import { BirdMarkersContainer } from './features/species/bird/BirdMarkersContainer';
 import { LoadingOverlay } from './ui/overlays/LoadingOverlay';
 import { ZoomControls } from './ui/controls/ZoomControls';
-import type { Species, SpeciesDetail } from './foundation/types/species';
+import type { SpeciesDetail } from './foundation/types/species';
 
 // Register data adapters (priority order: GBIF first, local fallback)
 dataAdapterManager.registerAdapter(gbifAdapter);
@@ -192,38 +192,6 @@ export function App() {
     [selectSpecies, toggleRightPanel, flyTo, loadSpeciesDetail, rightPanelOpen],
   );
 
-  // Search species via GBIF API, merge with local
-  const handleSearch = useCallback(
-    async (query: string): Promise<Species[]> => {
-      // Always include local filtered results
-      const localRes = await fallbackAdapter.searchSpecies(query);
-      const localSpecies = localRes.data;
-
-      if (!query.trim()) return localSpecies;
-
-      // Fetch GBIF results in parallel
-      try {
-        const gbifRes = await gbifAdapter.searchSpecies(query);
-        const gbifSpecies = gbifRes.data;
-
-        // Merge: deduplicate by scientific name
-        const seen = new Set(localSpecies.map((s) => s.scientificName));
-        const merged = [...localSpecies];
-        for (const sp of gbifSpecies) {
-          if (!seen.has(sp.scientificName)) {
-            seen.add(sp.scientificName);
-            merged.push(sp);
-          }
-        }
-        return merged.slice(0, 50); // Cap at 50 results
-      } catch {
-        // GBIF failed, return local only
-        return localSpecies;
-      }
-    },
-    [],
-  );
-
   return (
     <QueryClientProvider client={queryClient}>
       <I18nProvider>
@@ -237,7 +205,6 @@ export function App() {
                     species={speciesList}
                     selectedId={selectedSpeciesId ?? undefined}
                     onSelect={handleSelectBird}
-                    onSearch={handleSearch}
                   />
                 </>
               ) : null

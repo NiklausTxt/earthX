@@ -1,4 +1,4 @@
-import { useState, useMemo, useCallback } from 'react';
+import { useState } from 'react';
 import type { Species } from '../../../foundation/types/index.ts';
 import { useTranslation } from '../../../foundation/i18n/index.ts';
 import styles from './BirdListPanel.module.css';
@@ -7,6 +7,7 @@ interface BirdListPanelProps {
   species: Species[];
   selectedId?: string;
   onSelect: (id: string) => void;
+  onSearch?: (query: string) => Promise<Species[]>;
 }
 
 const CONSERVATION_COLORS: Record<string, string> = {
@@ -21,27 +22,8 @@ const CONSERVATION_COLORS: Record<string, string> = {
 };
 
 export function BirdListPanel({ species, selectedId, onSelect }: BirdListPanelProps) {
-  const [query, setQuery] = useState('');
   const [collapsed, setCollapsed] = useState(false);
   const { t } = useTranslation();
-
-  const filtered = useMemo(() => {
-    if (!query.trim()) return species;
-    const q = query.toLowerCase();
-    return species.filter(
-      (s) =>
-        s.name.zh.toLowerCase().includes(q) ||
-        s.name.en.toLowerCase().includes(q) ||
-        s.scientificName.toLowerCase().includes(q),
-    );
-  }, [species, query]);
-
-  const handleSelect = useCallback(
-    (id: string) => {
-      onSelect(id);
-    },
-    [onSelect],
-  );
 
   return (
     <aside
@@ -62,27 +44,16 @@ export function BirdListPanel({ species, selectedId, onSelect }: BirdListPanelPr
 
       {!collapsed && (
         <div className={styles.inner}>
-          {/* Search */}
-          <div className={styles.searchWrap}>
-            <input
-              type="text"
-              className={styles.searchInput}
-              placeholder={t('search.placeholder')}
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-          </div>
-
           {/* Title */}
           <h2 className={styles.title}>{t('species.title')}</h2>
 
           {/* List */}
           <ul className={styles.list}>
-            {filtered.map((s) => (
+            {species.map((s) => (
               <li
                 key={s.id}
                 className={`${styles.item} ${s.id === selectedId ? styles.selected : ''}`}
-                onClick={() => handleSelect(s.id)}
+                onClick={() => onSelect(s.id)}
               >
                 {s.image ? (
                   <img src={s.image} alt={s.name.zh} className={styles.thumb} />
@@ -106,7 +77,7 @@ export function BirdListPanel({ species, selectedId, onSelect }: BirdListPanelPr
                 </span>
               </li>
             ))}
-            {filtered.length === 0 && (
+            {species.length === 0 && (
               <li className={styles.empty}>{t('species.noData')}</li>
             )}
           </ul>
