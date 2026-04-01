@@ -55,7 +55,7 @@ export function CameraSystem() {
       const targetPos = latLngToVector3(
         targetPosition.lat,
         targetPosition.lng,
-        distance,
+        targetPosition.distance,
       );
       flyState.current = {
         startCameraPos: camera.position.clone(),

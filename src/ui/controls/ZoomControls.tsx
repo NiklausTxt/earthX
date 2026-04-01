@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 import { useGlobeStore } from '../../foundation/store/index.ts';
+import { ZOOM_LEVEL_RANGES } from '../../foundation/types/geo.ts';
 import type { ZoomLevel } from '../../foundation/types/index.ts';
 import styles from './ZoomControls.module.css';
 
@@ -14,13 +15,17 @@ export function ZoomControls() {
 
   const handleZoomIn = useCallback(() => {
     if (currentIndex < ZOOM_ORDER.length - 1) {
-      flyTo(cameraPosition.lat, cameraPosition.lng);
+      const nextLevel = ZOOM_ORDER[currentIndex + 1];
+      const targetDist = (ZOOM_LEVEL_RANGES[nextLevel].min + ZOOM_LEVEL_RANGES[nextLevel].max) / 2;
+      flyTo(cameraPosition.lat, cameraPosition.lng, targetDist);
     }
   }, [currentIndex, flyTo, cameraPosition]);
 
   const handleZoomOut = useCallback(() => {
     if (currentIndex > 0) {
-      flyTo(cameraPosition.lat, cameraPosition.lng);
+      const prevLevel = ZOOM_ORDER[currentIndex - 1];
+      const targetDist = (ZOOM_LEVEL_RANGES[prevLevel].min + ZOOM_LEVEL_RANGES[prevLevel].max) / 2;
+      flyTo(cameraPosition.lat, cameraPosition.lng, targetDist);
     }
   }, [currentIndex, flyTo, cameraPosition]);
 

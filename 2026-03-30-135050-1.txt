@@ -1,0 +1,1205 @@
+ ▐▛███▜▌   Claude Code v2.1.81
+▝▜█████▛▘  glm-5-turbo · API Usage Billing
+  ▘▘ ▝▝    ~/SOLO/earthX
+
+❯ 1.提炼项目主要实现的功能                                                      
+2.完全重构 重新实现这个项目                                                     
+3.使用多agent team 的模式，你作为项目PM统筹项目的各个方面                       
+
+⏺ Skill(superpowers:brainstorming)
+  ⎿  Successfully loaded skill
+
+⏺ 让我先探索一下当前项目，了解我们正在处理的内容。
+
+⏺ Explore(Explore EarthX project)
+  ⎿  Done (39 tool uses · 86.6k tokens · 1m 13s)
+  (ctrl+o to expand)
+
+⏺ Good. I now have a thorough understanding of the project. Here's my
+  distillation:
+
+  EarthX 项目主要功能提炼
+
+  核心定位: 3D 全球生物多样性可视化平台
+
+  已实现功能
+
+  1. 3D 地球 — Blue Marble纹理、大气光晕、自动旋转、缩放/拖拽/旋转交互
+  2. 相机飞行动画 — 平滑飞向任意经纬度，带缓动效果
+  3. 城市搜索导航 — 30+城市搜索、坐标输入、一键飞达
+  4. 鸟类标记系统 — 12种鸟类数据、脉冲动画、悬停卡片、缩放级别过滤
+  5. 鸟种详情面板 — 物种信息展示
+  6. 状态管理 — 4个Zustand store（地球、皮肤、标记、音频）
+
+  未实现/半成品
+
+  - 植物物种系统、音频播放、皮肤切换UI、真实API集成（eBird/GBIF/Xeno-Canto）
+  - 代码有技术债：缺少错误边界、无代码分割、部分资源缺失
+
+  ---
+  现在进入关键问题阶段。
+
+⏺ 第一个澄清问题：
+
+⏺ User answered Claude's questions:
+  ⎿  · 重构的核心目标是什么？你希望这次重构达到什么效果？ → 全面重构
+⏺ 明白了，全面重构。接下来：
+
+⏺ User answered Claude's questions:
+  ⎿  · 物种数据来源怎么处理？这决定了整个数据层的架构设计。 → 
+     真实api集成，优先使用国内可用的API
+
+⏺ 好的，真实API集成，优先国内可用。这很重要 — eBird等国外API在国内可能不稳定。
+
+⏺ User answered Claude's questions:
+  ⎿  · 你希望重构后的视觉风格是什么样的？ → 先按1实现，但需考虑风格的拓展性，方
+     便切换，不要一切换风格，代码全部得重新实现
+
+⏺ 写实科技风起步，但架构要支持风格热切换。这和现有 skinStore
+  的思路一致，但需要更完善的主题系统。
+
+⏺ User answered Claude's questions:
+  ⎿  · 目标运行平台是什么？ → Web 全平台
+
+⏺ User answered Claude's questions:
+  ⎿  · 3D 引擎的选择？这决定了整个渲染层的架构。 → Three.js + R3F (推荐)
+
+⏺ User answered Claude's questions:
+  ⎿  · 项目的语言偏好？这影响 UI 文案、代码注释和文档语言。 → 双语支持
+
+⏺ 最后一个关键问题：
+
+⏺ User answered Claude's questions:
+  ⎿  · 物种范围怎么定？这决定了数据层和 UI 的复杂度。 → 鸟类深度 + 可扩展
+
+⏺ 需求已明确。现在提出架构方案：
+
+  ---
+  方案对比
+
+  方案 A：插件化分层架构（推荐）
+
+  思路：核心层（地球渲染）+ 功能插件层（物种数据、搜索、音频）+
+  主题层（视觉风格），每层独立可插拔。
+
+  优点：
+  - 风格切换只需换主题插件，不动核心代码
+  - 新增物种类型只需写新的数据插件
+  - 各层可独立开发和测试，完美适配多agent并行开发
+  - 代码边界清晰，易于维护
+
+  缺点：
+  - 前期设计投入稍大
+  - 需要定义好层间接口
+
+  方案 B：特性模块架构
+
+  思路：按业务特性划分模块（globe模块、bird模块、search模块），每个模块自包含（U
+  I + 逻辑 + 数据）。
+
+  优点：
+  - 直观易懂
+  - 模块间低耦合
+
+  缺点：
+  - 风格切换可能需要跨多个模块修改
+  - 地球渲染和物种数据有交叉依赖，拆分不够干净
+
+  方案 C：事件驱动微内核架构
+
+  思路：极简内核 + 事件总线 + 功能扩展点。所有功能通过注册扩展点实现。
+
+  优点：
+  - 极致的可扩展性
+  - 松耦合
+
+  缺点：
+  - 过度工程，事件追踪困难
+  - 对于这个项目规模来说过于复杂
+
+  ---
+  我推荐方案 A（插件化分层架构）。原因：
+  1. 完美匹配"风格可切换"需求 — 主题作为独立层
+  2. "鸟类深度+可扩展" — 物种数据作为可插拔插件
+  3. 层间接口清晰，非常适合多agent团队并行开发
+  4. 复杂度适中，不过度工程
+
+  你觉得方案 A 可以吗？还是倾向其他方案？
+
+✻ Brewed for 6m 13s
+
+❯ A                                                                             
+
+⏺ 好，方案 A 确定。我分段呈现设计，每段确认后再继续。
+
+  ---
+  设计 Section 1：整体架构
+
+  ┌─────────────────────────────────────────────────┐
+  │                   UI Layer                       │
+  │  (React组件: GlobeView, SpeciesPanel, SearchBar) │
+  │  只管渲染和交互，不含业务逻辑                       │
+  ├─────────────────────────────────────────────────┤
+  │                 Feature Layer                     │
+  │  (功能插件: BirdPlugin, PlantPlugin, AudioPlugin) │
+  │  每个插件: DataAdapter + Renderer + UI片段        │
+  │  通过标准接口注册到核心                             │
+  ├─────────────────────────────────────────────────┤
+  │                 Theme Layer                       │
+  │  (视觉主题: ScientificTheme, MinimalTheme, ...)  │
+  │  控制: 材质、颜色、粒子效果、UI样式、字体           │
+  │  一键切换，零代码改动                               │
+  ├─────────────────────────────────────────────────┤
+  │                  Core Layer                       │
+  │  (地球引擎: 渲染、相机、坐标、光照、交互)           │
+  │  不关心上面有什么物种数据、什么视觉风格               │
+  ├─────────────────────────────────────────────────┤
+  │                Foundation Layer                   │
+  │  (基础设施: 状态管理、API客户端、i18n、事件总线)     │
+  │  所有层共享的基础能力                               │
+  └─────────────────────────────────────────────────┘
+
+  层间通信规则：
+  - 上层可依赖下层，下层不能依赖上层
+  - Feature Layer 通过注册接口接入 Core Layer
+  - Theme Layer 通过注入方式影响 Core + UI Layer
+  - 跨层通信通过 Foundation 的事件总线
+
+  目录结构：
+  src/
+  ├── foundation/          # 基础设施层
+  │   ├── api/             # API客户端、缓存、错误处理
+  │   ├── store/           # Zustand stores
+  │   ├── i18n/            # 国际化
+  │   └── events/          # 事件总线
+  ├── core/                # 地球引擎层
+  │   ├── engine/          # Globe引擎、相机、坐标系统
+  │   ├── renderer/        # 渲染管线（光照、后处理）
+  │   └── interaction/     # 交互系统（射线、手势）
+  ├── theme/               # 主题层
+  │   ├── ThemeProvider.tsx
+  │   ├── themes/
+  │   │   ├── scientific.ts    # 写实科技风
+  │   │   └── minimal.ts       # 预留：简约风
+  │   └── tokens/              # 设计令牌（颜色、间距、字体）
+  ├── features/            # 功能插件层
+  │   ├── species/         # 物种系统
+  │   │   ├── bird/        # 鸟类插件
+  │   │   ├── plant/       # 植物插件（预留）
+  │   │   └── types.ts     # 物种插件接口定义
+  │   ├── search/          # 搜索导航
+  │   └── audio/           # 音频系统
+  ├── ui/                  # UI组件层
+  │   ├── panels/          # 面板组件
+  │   ├── controls/        # 控制组件
+  │   └── overlays/        # 覆盖层组件
+  └── App.tsx
+
+  这个整体架构方向可以吗？
+
+✻ Baked for 1m 38s
+
+❯ 可以                                                                          
+
+⏺ 设计 Section 2：核心层（地球引擎）
+
+  职责：纯3D地球渲染和交互，不关心上面跑什么业务。
+
+  ┌─ Core Engine ─────────────────────────────┐
+  │                                            │
+  │  GlobeRenderer                             │
+  │  ├─ 地球球体（纹理、法线、高程）            │
+  │  ├─ 大气层（Fresnel散射效果）               │
+  │  ├─ 星空背景（粒子系统）                    │
+  │  ├─ 云层（半透明动画层）                    │
+  │  └─ 后处理（Bloom、抗锯齿）                 │
+  │                                            │
+  │  CameraSystem                              │
+  │  ├─ OrbitControls（桌面）                   │
+  │  ├─ 手势控制（移动端 pinch/rotate）         │
+  │  ├─ flyTo(lat, lng, distance, duration)    │
+  │  ├─ zoomLevel 计算                         │
+  │  └─ 自动旋转（可暂停）                      │
+  │                                            │
+  │  CoordinateSystem                          │
+  │  ├─ latLngToVector3(lat, lng, radius)      │
+  │  ├─ vector3ToLatLng(vector)                │
+  │  └─ raycast(mouseEvent) → latLng           │
+  │                                            │
+  │  PluginHost                                │
+  │  ├─ registerRenderer(plugin)               │
+  │  ├─ registerInteraction(handler)            │
+  │  └─ getScene() / getCamera()               │
+  │                                            │
+  └────────────────────────────────────────────┘
+
+  PluginHost 接口（这是核心层对上层的唯一出口）：
+
+  // 物种插件通过这个接口把自己的3D标记注入场景
+  interface SpeciesPlugin {
+    id: string;
+    renderMarkers(scene: THREE.Scene, camera: THREE.Camera): JSX.Element;
+    onZoomChange(level: ZoomLevel): void;
+    onCameraMove(position: LatLng): void;
+    onDestroy(): void;
+  }
+
+  // 主题通过这个接口控制渲染参数
+  interface ThemeDescriptor {
+    globeMaterial: THREE.MaterialParams;
+    atmosphereParams: { color: string; intensity: number };
+    starFieldParams: { count: number; color: string };
+    cloudParams: { opacity: number; speed: number };
+    postProcessing: { bloom: boolean; ssao: boolean };
+  }
+
+  关键决策：
+  - 地球纹理使用 HDR 贴图，支持多分辨率按需加载
+  - 移动端自动降级渲染质量（减少粒子数、关闭后处理）
+  - PluginHost 用 React Context 暴露，feature 层通过 hook 获取
+
+  这个核心层设计可以吗？
+
+❯ 可以                                                                          
+
+⏺ 设计 Section 3：数据层（API 集成）
+
+  设计原则：每个数据源封装为独立的 DataAdapter，通过统一接口接入系统。
+
+  ┌─ Data Layer ───────────────────────────────────┐
+  │                                                  │
+  │  DataAdapterManager (统一调度)                    │
+  │  ├─ getSpecies(query) → Species[]               │
+  │  ├─ getSpeciesDetail(id) → SpeciesDetail        │
+  │  ├─ getOccurrences(speciesId, bounds) → Point[] │
+  │  └─ getAudio(speciesId) → AudioUrl              │
+  │                                                  │
+  │  DataAdapters (可插拔数据源)                      │
+  │  ├─ GBIFAdapter     ← GBIF API (全球物种分布)    │
+  │  ├─ eBirdAdapter    ← eBird API (鸟类专项)       │
+  │  ├─ AmapAdapter     ← 高德地图API (地理编码)     │
+  │  └─ FallbackAdapter ← 本地JSON (离线兜底)        │
+  │                                                  │
+  │  Cache Layer (TanStack Query)                    │
+  │  ├─ 请求去重、stale-while-revalidate             │
+  │  ├─ 按物种缓存分布数据 (TTL: 1小时)              │
+  │  └─ 离线时自动降级到 FallbackAdapter              │
+  │                                                  │
+  └──────────────────────────────────────────────────┘
+
+  API 优先级（国内可用性优先）：
+
+  ┌──────────┬─────────────────────┬───────────┬─────────────────────────────┐
+  │ 数据类型 │      首选 API       │   备选    │            说明             │
+  ├──────────┼─────────────────────┼───────────┼─────────────────────────────┤
+  │ 物种分布 │ GBIF (api.gbif.org) │ eBird     │ GBIF 国内直连稳定，数据最全 │
+  ├──────────┼─────────────────────┼───────────┼─────────────────────────────┤
+  │ 鸟类专项 │ eBird API           │ 本地数据  │ 需要API Key，可能需代理     │
+  ├──────────┼─────────────────────┼───────────┼─────────────────────────────┤
+  │ 鸟类鸣声 │ Xeno-Canto          │ 本地音频  │ 国内有间歇性访问问题        │
+  ├──────────┼─────────────────────┼───────────┼─────────────────────────────┤
+  │ 地理编码 │ 高德地图 API        │ Nominatim │ 高德国内首选                │
+  ├──────────┼─────────────────────┼───────────┼─────────────────────────────┤
+  │ 物种图片 │ GBIF Media          │ Wikimedia │ GBIF 自带多媒体             │
+  └──────────┴─────────────────────┴───────────┴─────────────────────────────┘
+
+  DataAdapter 统一接口：
+
+  interface DataAdapter {
+    id: string;
+    priority: number;           // 数字越小优先级越高
+
+    searchSpecies(query: string, filters?: SpeciesFilter): Promise<Species[]>;
+    getSpeciesDetail(id: string): Promise<SpeciesDetail>;
+    getOccurrences(speciesId: string, bounds: GeoBounds): Promise<Occurrence[]>;
+    getMedia(speciesId: string): Promise<MediaItem[]>;
+
+    // 健康检查
+    healthCheck(): Promise<boolean>;
+  }
+
+  // DataAdapterManager 自动降级逻辑：
+  // 1. 尝试首选 Adapter
+  // 2. 失败 → 尝试备选 Adapter  
+  // 3. 全部失败 → FallbackAdapter（本地数据）
+
+  请求流程：
+  用户搜索 "白头海雕"
+    → DataAdapterManager.searchSpecies("白头海雕")
+    → GBIFAdapter.searchSpecies() ← 优先
+    → 成功 → 缓存结果 → 返回
+    → 失败 → FallbackAdapter.searchSpecies() ← 兜底
+
+  移动端优化：
+  - 视口范围内的分布数据分块加载（按瓦片）
+  - 物种详情按需加载（点击时才请求）
+  - 图片懒加载 + WebP 格式优先
+
+  这个数据层设计可以吗？
+
+✻ Sautéed for 37s
+❯ 可以                                                                          
+
+⏺ 设计 Section 4：主题层（风格切换系统）
+
+  核心思想：主题 = 3D渲染参数 + UI设计令牌，一个配置文件定义一套完整风格。
+
+  ┌─ Theme System ──────────────────────────────────┐
+  │                                                  │
+  │  ThemeProvider (React Context)                    │
+  │  ├─ currentTheme: Theme                          │
+  │  ├─ setTheme(id): void                           │
+  │  └─ useTheme() → Theme (hook)                    │
+  │                                                  │
+  │  Theme = {                                       │
+  │    id: "scientific",                             │
+  │    name: { zh: "写实科技", en: "Scientific" },    │
+  │                                                  │
+  │    // 3D 渲染参数 → 注入 Core Layer               │
+  │    globe: {                                      │
+  │      texture: "/textures/earth-hdr.jpg",         │
+  │      atmosphere: { color: "#4fc3f7", power: 3 }, │
+  │      stars: { count: 5000, size: 0.5 },          │
+  │      clouds: { opacity: 0.4, speed: 0.02 },      │
+  │      postProcessing: { bloom: 0.3, ssao: true }, │
+  │    },                                            │
+  │                                                  │
+  │    // UI 设计令牌 → 注入 UI Layer                  │
+  │    tokens: {                                     │
+  │      colors: {                                   │
+  │        background: "#0a0a1a",                    │
+  │        surface: "#1a1a2e",                       │
+  │        primary: "#4fc3f7",                       │
+  │        text: "#e0e0e0",                          │
+  │        accent: "#ff6f00",                        │
+  │      },                                          │
+  │      fonts: { heading: "Inter", body: "Inter" }, │
+  │      radius: { card: 12, button: 8 },            │
+  │      spacing: { xs: 4, sm: 8, md: 16, lg: 24 }, │
+  │    },                                            │
+  │                                                  │
+  │    // 标记样式 → 注入 Feature Layer               │
+  │    marker: {                                     │
+  │      bird: { color: "#ff6f00", glow: true },     │
+  │      plant: { color: "#4caf50", glow: false },   │
+  │      pulse: { duration: 2, scale: 1.5 },         │
+  │    },                                            │
+  │  }                                               │
+  │                                                  │
+  │  themes/                                         │
+  │  ├─ scientific.ts   ← 首期实现                    │
+  │  ├─ minimal.ts      ← 预留                       │
+  │  └─ vintage.ts      ← 预留                       │
+  │                                                  │
+  └──────────────────────────────────────────────────┘
+
+  切换机制：
+
+  // 切换主题只需一行，Core和UI自动响应
+  const { setTheme } = useTheme();
+  setTheme("minimal"); // 完成！无需改任何其他代码
+
+  // Core Layer 订阅主题变化
+  useEffect(() => {
+    updateGlobeMaterial(theme.globe);
+    updatePostProcessing(theme.globe.postProcessing);
+  }, [theme.globe]);
+
+  // UI Layer 通过 CSS Variables 自动生效
+  :root {
+    --color-primary: var(--theme-colors-primary);
+    --radius-card: var(--theme-radius-card);
+  }
+
+  实现策略：
+  - 主题令牌通过 CSS Variables 注入 UI（零运行时开销）
+  - 3D 渲染参数通过 React Context + useEffect 响应式更新
+  - 材质切换使用 THREE.Material.lerp 平滑过渡，而非硬切
+  - 移动端可定义简化版主题（减少粒子、关闭后处理）
+
+  这个主题系统设计可以吗？
+
+✻ Sautéed for 39s
+
+❯ 可以                                                                          
+
+⏺ 设计 Section 5：物种插件系统
+
+  核心思想：鸟类是一个插件，植物是另一个插件，未来新增物种类型只需实现标准接口。
+
+  ┌─ Species Plugin System ────────────────────────────────┐
+  │                                                         │
+  │  SpeciesPluginRegistry (注册中心)                        │
+  │  ├─ register(plugin: SpeciesPlugin): void               │
+  │  ├─ getPlugin(type: string): SpeciesPlugin              │
+  │  └─ getAllPlugins(): SpeciesPlugin[]                    │
+  │                                                         │
+  │  SpeciesPlugin 接口 (每种物种类型实现这个)                 │
+  │  ├─ id: "bird"                                          │
+  │  ├─ label: { zh: "鸟类", en: "Birds" }                  │
+  │  ├─ icon: "🐦"                                          │
+  │  ├─ dataAdapter: BirdDataAdapter                        │
+  │  ├─                                                    │
+  │  ├─ renderMarker(occurrence): MarkerProps               │
+  │  │   └─ 返回标记的样式/大小/动画参数                      │
+  │  ├─ renderDetailPanel(species): JSX.Element             │
+  │  │   └─ 返回物种详情面板的UI                              │
+  │  ├─ renderListItem(species): JSX.Element                │
+  │  │   └─ 返回列表项的UI                                   │
+  │  └─                                                    │
+  │  ├─ getZoomVisibility(level): boolean                   │
+  │  └─ getFilterOptions(): FilterOption[]                  │
+  │                                                         │
+  ├─────────────────────────────────────────────────────────┤
+  │                                                         │
+  │  BirdPlugin (首期实现，深度)                              │
+  │  ├─ 数据: GBIF + eBird + Xeno-Canto                     │
+  │  ├─ 标记: 脉冲动画、种群大小映射、保护状态色标             │
+  │  ├─ 详情面板:                                           │
+  │  │   ├─ 基本信息（学名、分类、分布范围）                   │
+  │  │   ├─ 保护状态（IUCN等级 + 可视化）                     │
+  │  │   ├─ 鸣声播放器（波形可视化）                          │
+  │  │   ├─ 分布地图（小型2D地图叠加）                        │
+  │  │   ├─ 照片画廊                                        │
+  │  │   └─ 迁徙路线（如果数据可用）                          │
+  │  ├─ 筛选: 保护等级、科、体型、留鸟/候鸟                   │
+  │  └─ 交互: 点击标记 → 飞入 → 打开详情面板                  │
+  │                                                         │
+  │  PlantPlugin (预留接口，暂不实现)                         │
+  │  └─ 结构与 BirdPlugin 一致，数据源换为 GBIF Plants        │
+  │                                                         │
+  └─────────────────────────────────────────────────────────┘
+
+  鸟类交互流程：
+
+  场景: 用户在地球上看到一群鸟类标记
+
+  1. 缩放到区域级别 → BirdPlugin.onZoomChange("region")
+  2. 可见标记数量增多 → 只显示区域内有观测记录的物种
+  3. 鼠标悬停标记 → 显示迷你卡片（物种名、最近观测时间）
+  4. 点击标记 →
+     a. CameraSystem.flyTo(标记位置, distance: 1.5)
+     b. BirdPlugin.getSpeciesDetail(id) → 加载详情
+     c. 详情面板从右侧滑入
+     d. 鸣声自动播放（可配置）
+  5. 点击面板"迁徙路线" → 3D地球上绘制弧线动画
+  6. 关闭面板 → 相机回到之前位置
+
+  标记渲染策略：
+
+  // 标记按聚合策略渲染，避免海量标记卡顿
+  interface MarkerStrategy {
+    // 城市级：显示每个独立观测点
+    city: "individual";
+    // 区域级：同区域聚合为热力点
+    region: "clustered";
+    // 国家级：省份级别热力图
+    country: "heatmap";
+    // 洲级：密度云
+    continent: "density";
+  }
+
+  这个物种插件系统设计可以吗？
+
+✻ Crunched for 1m 38s
+
+❯ 可以                                                                          
+
+⏺ 设计 Section 6：UI 层（界面与交互）
+
+  布局设计：
+
+  ┌──────────────────────────────────────────────────┐
+  │ [Logo] EarthX          [语言切换] [主题] [关于]    │  ← 顶栏 (半透明)
+  ├────────┬─────────────────────────────────────────┤
+  │        │                                          │
+  │  搜索  │                                          │
+  │  面板  │                                          │
+  │  ────  │            3D 地球                       │
+  │  物种  │         (全屏背景)                        │
+  │  列表  │                                          │
+  │  ────  │                                          │
+  │  筛选  │              [坐标: 39.9°N, 116.4°E]     │  ← 底部信息条
+  │  控制  │              [缩放: 区域级]               │
+  │        │                                          │
+  ├────────┤                                          │
+  │        │                              ┌──────────┐│
+  │        │                              │ 物种详情  ││  ← 右侧滑出面板
+  │        │                              │ 面板      ││
+  │        │                              │          ││
+  │        │                              └──────────┘│
+  └────────┴──────────────────────────────────────────┘
+
+  移动端布局:
+  ┌──────────────────────┐
+  │ [☰] EarthX    [切换] │  ← 紧凑顶栏
+  ├──────────────────────┤
+  │                      │
+  │     3D 地球          │  ← 全屏
+  │  (触控: 捏合/旋转)    │
+  │                      │
+  │  [🔍] [🐦] [🗺️]     │  ← 底部浮动工具栏
+  ├──────────────────────┤
+  │ 搜索/列表 (上滑抽屉)  │  ← 从底部滑出
+  └──────────────────────┘
+
+  组件清单：
+
+  ui/
+  ├── layout/
+  │   ├── AppLayout.tsx          # 响应式布局容器
+  │   ├── TopBar.tsx             # 顶栏
+  │   └── BottomBar.tsx          # 坐标/缩放信息
+  ├── panels/
+  │   ├── SpeciesListPanel.tsx   # 左侧物种列表（可折叠）
+  │   ├── SpeciesDetailPanel.tsx # 右侧详情面板（滑出）
+  │   ├── SearchPanel.tsx        # 搜索面板
+  │   └── FilterPanel.tsx        # 筛选控制
+  ├── controls/
+  │   ├── ThemeSwitcher.tsx      # 主题切换按钮
+  │   ├── LanguageToggle.tsx     # 语言切换
+  │   ├── AudioPlayer.tsx        # 鸟鸣播放器（波形可视化）
+  │   └── ZoomControls.tsx       # 缩放 +/-
+  ├── overlays/
+  │   ├── MarkerTooltip.tsx      # 标记悬浮卡片
+  │   ├── CoordDisplay.tsx       # 坐标显示
+  │   └── LoadingOverlay.tsx     # 加载状态
+  └── mobile/
+      ├── BottomSheet.tsx        # 底部抽屉
+      └── FloatingToolbar.tsx    # 浮动工具栏
+
+  关键交互规范：
+
+  ┌──────────┬─────────────────────┬──────────────────┐
+  │   操作   │       桌面端        │      移动端      │
+  ├──────────┼─────────────────────┼──────────────────┤
+  │ 旋转地球 │ 鼠标拖拽            │ 单指滑动         │
+  ├──────────┼─────────────────────┼──────────────────┤
+  │ 缩放     │ 滚轮                │ 双指捏合         │
+  ├──────────┼─────────────────────┼──────────────────┤
+  │ 标记悬停 │ 鼠标悬停显示tooltip │ 长按             │
+  ├──────────┼─────────────────────┼──────────────────┤
+  │ 标记点击 │ 左键点击 → 详情面板 │ 轻触 → 底部Sheet │
+  ├──────────┼─────────────────────┼──────────────────┤
+  │ 搜索     │ 左侧面板输入        │ 顶部弹出搜索框   │
+  ├──────────┼─────────────────────┼──────────────────┤
+  │ 面板开关 │ 点击折叠/展开       │ 滑动手势         │
+  └──────────┴─────────────────────┴──────────────────┘
+
+  动效规范：
+  - 面板展开/收起：300ms ease-out
+  - 详情面板滑入：400ms spring 动画
+  - 标记脉冲：2s 无限循环
+  - 相机飞行：1500ms cubic-bezier(0.25, 0.1, 0.25, 1)
+
+  这个 UI 层设计可以吗？
+
+✻ Baked for 41s
+
+❯ 可以                                                                          
+
+⏺ 设计 Section 7：基础层 + 国际化 + 多Agent团队
+
+  基础设施层
+
+  ┌─ Foundation ───────────────────────────────┐
+  │                                             │
+  │  Store System (Zustand)                     │
+  │  ├─ globeStore: 相机、缩放级别、飞行状态      │
+  │  ├─ themeStore: 当前主题ID、切换             │
+  │  ├─ speciesStore: 当前物种数据、选中状态      │
+  │  ├─ uiStore: 面板开关、加载状态、移动端检测   │
+  │  └─ audioStore: 播放状态、音量、当前鸣声      │
+  │                                             │
+  │  API Client                                 │
+  │  ├─ httpClient: Axios实例（超时、重试、拦截器）│
+  │  ├─ cacheManager: TanStack Query 配置       │
+  │  │   ├─ 物种搜索: staleTime 5min            │
+  │  │   ├─ 分布数据: staleTime 1h              │
+  │  │   └─ 物种详情: staleTime 30min           │
+  │  └─ fallbackStrategy: 自动降级链             │
+  │                                             │
+  │  i18n System                                │
+  │  ├─ locales/                                │
+  │  │   ├─ zh.json                             │
+  │  │   └─ en.json                             │
+  │  ├─ useTranslation() → t("key")             │
+  │  └─ 自动检测浏览器语言，手动切换              │
+  │                                             │
+  │  Event Bus (轻量)                           │
+  │  ├─ on("marker:click", handler)             │
+  │  ├─ on("camera:flyComplete", handler)       │
+  │  └─ 用于跨层松耦合通信                       │
+  │                                             │
+  └─────────────────────────────────────────────┘
+
+  多 Agent 团队结构
+
+  你作为 PM 统筹，我来协调以下并行工作流：
+
+                      ┌─────────┐
+                      │   PM    │ (我)
+                      │ 统筹协调 │
+                      └────┬────┘
+            ┌──────────┬───┴───┬──────────┐
+            ▼          ▼       ▼          ▼
+      ┌──────────┐ ┌──────┐ ┌──────┐ ┌──────┐
+      │ Agent A  │ │Agent B│ │Agent C│ │Agent D│
+      │ 地球引擎  │ │数据层  │ │UI层   │ │主题层  │
+      │          │ │       │ │      │ │      │
+      │ Core     │ │API集成│ │组件   │ │设计系统│
+      │ Engine   │ │缓存   │ │布局   │ │令牌   │
+      │ 渲染     │ │降级   │ │交互   │ │切换   │
+      │ 相机     │ │       │ │移动端  │ │      │
+      └──────────┘ └──────┘ └──────┘ └──────┘
+           │          │         │         │
+           └──────────┴────┬────┴─────────┘
+                           ▼
+                     集成 & 测试
+                     (Agent E)
+
+  各 Agent 职责：
+
+  ┌───────┬────────────┬───────────────────────────────────┬────────────────┐
+  │ Agent │  负责模块  │             产出文件              │      依赖      │
+  ├───────┼────────────┼───────────────────────────────────┼────────────────┤
+  │ A -   │ Core Layer │ src/core/**                       │ Foundation     │
+  │ 引擎  │            │                                   │ 接口定义       │
+  ├───────┼────────────┼───────────────────────────────────┼────────────────┤
+  │ B -   │ Data Layer │ src/features/species/bird/**,     │ SpeciesPlugin  │
+  │ 数据  │  +         │ src/foundation/api/**             │ 接口           │
+  │       │ 鸟类插件   │                                   │                │
+  ├───────┼────────────┼───────────────────────────────────┼────────────────┤
+  │ C -   │ UI Layer + │ src/ui/**                         │ Theme tokens   │
+  │ 界面  │  移动端    │                                   │                │
+  ├───────┼────────────┼───────────────────────────────────┼────────────────┤
+  │ D -   │ Theme      │ src/theme/**                      │ 无（独立）     │
+  │ 主题  │ System     │                                   │                │
+  ├───────┼────────────┼───────────────────────────────────┼────────────────┤
+  │ E -   │ 组装 +     │ src/App.tsx, 测试                 │ 所有 Agent     │
+  │ 集成  │ 测试       │                                   │ 完成           │
+  └───────┴────────────┴───────────────────────────────────┴────────────────┘
+
+  执行顺序：
+
+  阶段1 (并行):  D(主题) + B(数据) + A(引擎)  ← 无相互依赖
+  阶段2 (并行):  C(UI) 依赖 D的主题令牌
+  阶段3:         E(集成) — 所有模块组装、联调、测试
+
+  ---
+  这是最后一个设计段落。整体设计你确认没问题的话，我就开始写设计文档，然后进入
+  spec review 流程。可以吗？
+
+✻ Baked for 45s
+
+❯ 可以                                                                          
+
+⏺ Bash(mkdir -p /Users/hulk/SOLO/earthX/docs/superpowers/specs)
+  ⎿  Done
+
+⏺ Write(docs/superpowers/specs/2026-03-30-earthx-full-refactor-design.md)
+  ⎿  Wrote 504 lines to
+     docs/superpowers/specs/2026-03-30-earthx-full-refactor-design.md
+     # EarthX Full Refactor Design Specification
+
+     **Date**: 2026-03-30
+     **Status**: Draft
+     **Scope**: Complete refactoring of the EarthX 3D global biodiversity
+     platform
+
+     ## 1. Overview
+
+     EarthX is a 3D global biodiversity visualization platform. This spec
+     covers a complete refactoring using a **plugin-based layered 
+     architecture** that enables:
+
+     … +494 lines (ctrl+o to expand)
+
+⏺ Bash(git add docs/superpowers/specs/2026-03-30-earthx-full-refactor-design.md
+      && git commit -m "$(cat <<'EOF'
+      docs: add EarthX full refactor design specification…)
+  ⎿  [master 589cff2] docs: add EarthX full refactor design specification
+      1 file changed, 504 insertions(+)
+      create mode 100644 docs/superpowers/specs/2026-03-30-earthx-full-refa
+     ctor-design.md
+
+⏺ 设计文档已提交。现在运行 Spec Review。
+
+⏺ superpowers:code-reviewer(Review design spec document)
+  ⎿  Done (31 tool uses · 61.7k tokens · 5m 11s)
+  (ctrl+o to expand)
+
+⏺ 审查发现了问题，让我获取详细反馈并修复。
+
+⏺ Explore(Get detailed review findings)
+  ⎿  Done (1 tool use · 50.0k tokens · 51s)
+  (ctrl+o to expand)
+⏺ 审查发现了 4 个关键 + 6 个主要问题。我来修复设计文档。
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Now applying all critical and major fixes:
+
+⏺ Update(docs/superpowers/specs/2026-03-30-earthx-full-refactor-design.md)
+  ⎿  Added 4 lines, removed 3 lines
+      108  - Auto-rotation (pausable)                                    
+      109                                                                
+      110  **CoordinateSystem**                                          
+      111 -- `latLngToVector3(lat, lng, radius)` - Geo to 3D position    
+      112 -- `vector3ToLatLng(vector)` - 3D position to geo              
+      113 -- `raycast(mouseEvent)` - Mouse/touch to lat/lng              
+      111 +- `latLngToVector3(lat, lng, altitude?)` - Geo to 3D position 
+          + with optional altitude                                       
+      112 +- `vector3ToLatLng(vector)` - 3D position to geo              
+          + (returns lat, lng, alt)                                      
+      113 +- `raycast(mouseEvent)` - Mouse/touch to lat/lng              
+          + (accounts for globe rotation via inverse quaternion)         
+      114 +- `projectToScreen(vector3)` - 3D position to screen          
+          +coordinates                                                   
+      115                                                                
+      116  **PluginHost**                                                
+      117  - `registerRenderer(plugin)` - Register species rendering     
+           plugins                                                       
+
+⏺ Update(docs/superpowers/specs/2026-03-30-earthx-full-refactor-design.md)
+  ⎿  Added 14 lines, removed 4 lines
+      121  ### 3.3 Plugin Interfaces                                     
+      122                                                                
+      123  ```typescript                                                 
+      124 -// Species plugin interface                                   
+      124 +// Species plugin interface with full lifecycle               
+      125  interface SpeciesPlugin {                                     
+      126    id: string;                                                 
+      127    renderMarkers(scene: THREE.Scene, camera: THREE.Camera):    
+           JSX.Element;                                                  
+      128    onZoomChange(level: ZoomLevel): void;                       
+      129    onCameraMove(position: LatLng): void;                       
+      130 -  onDestroy(): void;                                          
+      130 +                                                              
+      131 +  // Lifecycle management                                     
+      132 +  onRegister(): Promise<void>;    // Initialize resources,    
+          +prefetch data                                                 
+      133 +  onActivate(): void;             // Plugin becomes           
+          +active/visible                                                
+      134 +  onDeactivate(): void;           // Plugin becomes inactive  
+          +(keep resources)                                              
+      135 +  onUnregister(): void;           // Release all resources,   
+          +cleanup listeners                                             
+      136  }                                                             
+      137                                                                
+      138 -// Theme descriptor interface                                 
+      138 +// Theme descriptor interface (complete 3D parameters)        
+      139  interface ThemeDescriptor {                                   
+      140    globeMaterial: THREE.MaterialParams;                        
+      141    atmosphereParams: { color: string; intensity: number };     
+      142    starFieldParams: { count: number; size: number };           
+      143    cloudParams: { opacity: number; speed: number };            
+      144 -  postProcessing: { bloom: boolean; ssao: boolean };          
+      144 +  postProcessing: { bloom: number; ssao: boolean };           
+      145 +  lighting: {                                                 
+      146 +    ambient: { intensity: number; color: string };            
+      147 +    directional: { intensity: number; position: [number,      
+          +number, number]; color: string };                             
+      148 +  };                                                          
+      149 +  fog: { near: number; far: number; color: string };          
+      150  }                                                             
+      151  ```                                                           
+      152                                                                
+
+⏺ Update(docs/superpowers/specs/2026-03-30-earthx-full-refactor-design.md)
+  ⎿  Added 23 lines, removed 1 line
+      203                                                                
+      204    healthCheck(): Promise<boolean>;                            
+      205  }                                                             
+      206 +                                                              
+      207 +// API response validation                                    
+      208 +interface ApiResponse<T> {                                    
+      209 +  data: T;                                                    
+      210 +  source: string;             // Which adapter provided the   
+          +data                                                          
+      211 +  cached: boolean;            // Whether result came from     
+          +cache                                                         
+      212 +  timestamp: number;          // When data was fetched        
+      213 +}                                                             
+      214  ```                                                           
+      215                                                                
+      216 -### 4.4 Fallback Chain                                        
+      216 +### 4.4 Error Handling Strategy                               
+      217                                                                
+      218 +**Circuit Breaker Pattern**: Each adapter tracks consecutive  
+          +failures. After 3 failures within 60s, the adapter enters     
+          +"open" state and is skipped for 30s before retry.             
+      219 +                                                              
+      220 +**Retry Policy**: Exponential backoff (1s, 2s, 4s) for        
+          +transient errors (network timeout, 5xx). No retry for 4xx     
+          +client errors.                                                
+      221 +                                                              
+      222 +**Error Categories**:                                         
+      223 +- `NETWORK_ERROR`: No connectivity → immediate fallback to    
+          +local data                                                    
+      224 +- `RATE_LIMITED` (429): Wait and retry with backoff           
+      225 +- `INVALID_DATA`: Log warning, return cached data if          
+          +available                                                     
+      226 +- `NOT_FOUND` (404): Return empty result, no fallback needed  
+      227 +                                                              
+      228 +**User-Facing Errors**: All errors surface through            
+          +`uiStore.error` with localized messages. No raw API errors    
+          +shown to users.                                               
+      229 +                                                              
+      230 +### 4.5 Fallback Chain                                        
+      231 +                                                              
+      232  1. Try primary Adapter                                        
+      233  2. On failure → try fallback Adapter                          
+      234  3. All failed → FallbackAdapter (local JSON data)             
+
+⏺ Update(docs/superpowers/specs/2026-03-30-earthx-full-refactor-design.md)
+  ⎿  Added 9 lines, removed 1 line
+      233  2. On failure → try fallback Adapter                          
+      234  3. All failed → FallbackAdapter (local JSON data)             
+      235                                                                
+      236 -### 4.5 Mobile Optimization                                   
+      236 +### 4.6 API Key Security                                      
+      237                                                                
+      238 +- All API keys stored in environment variables (`VITE_*`      
+          +prefix for Vite)                                              
+      239 +- `.env.example` documents required keys without actual       
+          +values                                                        
+      240 +- `.env` file in `.gitignore` — never committed               
+      241 +- Build-time injection via Vite's `define` config             
+      242 +- No API keys in client-side code outside of environment      
+          +variables                                                     
+      243 +                                                              
+      244 +### 4.7 Mobile Optimization                                   
+      245 +                                                              
+      246  - Viewport-based chunked loading for distribution data        
+      247  - On-demand species detail loading (fetch on click)           
+      248  - Lazy image loading + WebP format preference                 
+
+⏺ Update(docs/superpowers/specs/2026-03-30-earthx-full-refactor-design.md)
+  ⎿  Added 5 lines
+      267      stars: { count: number; size: number };                   
+      268      clouds: { opacity: number; speed: number };               
+      269      postProcessing: { bloom: number; ssao: boolean };         
+      270 +    lighting: {                                               
+      271 +      ambient: { intensity: number; color: string };          
+      272 +      directional: { intensity: number; position: [number,    
+          +number, number]; color: string };                             
+      273 +    };                                                        
+      274 +    fog: { near: number; far: number; color: string };        
+      275    };                                                          
+      276                                                                
+      277    // UI design tokens → injected into UI Layer via CSS        
+           Variables                                                     
+
+⏺ Update(docs/superpowers/specs/2026-03-30-earthx-full-refactor-design.md)
+  ⎿  Added 4 lines, removed 1 line
+      301                                                                
+      302  - UI tokens via CSS Variables (zero runtime cost)             
+      303  - 3D params via React Context + useEffect reactive updates    
+      304 -- Material transitions use `THREE.Material.lerp` for smooth   
+          -morphing                                                      
+      304 +- Material transitions use `THREE.Material.lerp` for smooth   
+          +morphing over 500ms                                           
+      305 +- Theme transition budget: < 100ms for UI switch, < 1s for 3D 
+          + material transition                                          
+      306 +- Textures pre-warmed (loaded in background) when theme is    
+          +previewed/hovered                                             
+      307  - Mobile can define simplified themes (fewer particles, no    
+           post-processing)                                              
+      308 +- Theme validation: switch is atomic — all tokens apply       
+          +together or none do                                           
+      309                                                                
+      310  ### 5.4 Available Themes                                      
+      311                                                                
+
+⏺ Update(docs/superpowers/specs/2026-03-30-earthx-full-refactor-design.md)
+  ⎿  Added 6 lines
+      332                                                                
+      333    getZoomVisibility(level: ZoomLevel): boolean;               
+      334    getFilterOptions(): FilterOption[];                         
+      335 +                                                              
+      336 +  // Lifecycle management                                     
+      337 +  onRegister(): Promise<void>;                                
+      338 +  onActivate(): void;                                         
+      339 +  onDeactivate(): void;                                       
+      340 +  onUnregister(): void;                                       
+      341  }                                                             
+      342  ```                                                           
+      343                                                                
+
+⏺ Update(docs/superpowers/specs/2026-03-30-earthx-full-refactor-design.md)
+  ⎿  Added 8 lines
+      378  }                                                             
+      379  ```                                                           
+      380                                                                
+      381 +**Large Dataset Handling**:                                   
+      382 +- **Viewport culling**: Only render markers within the camera 
+          + frustum                                                      
+      383 +- **Level-of-detail (LOD)**: Simplified marker geometry at    
+          +zoom-out levels                                               
+      384 +- **Instanced rendering**: Use `THREE.InstancedMesh` for      
+          +markers of the same type (single draw call for 1000+          
+          +identical markers)                                            
+      385 +- **Spatial partitioning**: Quadtree index for efficient      
+          +viewport queries                                              
+      386 +- **Performance targets**: < 50ms for clustering 10,000       
+          +points, maintain 60fps with 1000+ visible markers             
+      387 +- **Memory budget**: < 100MB for 10,000 markers               
+      388 +                                                              
+      389  ### 6.4 Plant Plugin (Reserved)                               
+      390                                                                
+      391  Same interface as BirdPlugin, different data source (GBIF     
+           Plants). Not implemented in first phase.                      
+
+⏺ Update(docs/superpowers/specs/2026-03-30-earthx-full-refactor-design.md)
+  ⎿  Added 7 lines, removed 3 lines
+      463  | Action | Desktop | Mobile |                                 
+      464  |--------|---------|--------|                                 
+      465  | Rotate globe | Mouse drag | Single finger swipe |           
+      466 -| Zoom | Scroll wheel | Pinch |                               
+      467 -| Marker hover | Mouse hover shows tooltip | Long press |     
+      466 +| Zoom | Scroll wheel | Pinch                                 
+          +(simultaneous rotate+zoom supported) |                        
+      467 +| Marker hover | Mouse hover shows tooltip | Long press       
+          +(300ms threshold) |                                           
+      468  | Marker click | Left click → detail panel | Tap → bottom     
+           sheet |                                                       
+      469  | Search | Left panel input | Top popup search |              
+      470 -| Panel toggle | Click collapse/expand | Swipe gesture |      
+      470 +| Panel toggle | Click collapse/expand | Swipe gesture        
+          +with velocity tracking |                                      
+      471 +| Quick zoom | Double-click | Double-tap with scaling         
+          +animation |                                                   
+      472 +| Context | Right-click menu | Long-hold (500ms) context menu 
+          + |                                                            
+      473                                                                
+      474 +**Touch Debouncing**: All touch interactions debounced at     
+          +16ms to prevent double-fire. Gesture recognizer resolves      
+          +conflicts between pinch/rotate/pan before dispatching.        
+      475 +                                                              
+      476  ### 7.5 Animation Specifications                              
+      477                                                                
+      478  - Panel expand/collapse: 300ms ease-out                       
+
+⏺ Update(docs/superpowers/specs/2026-03-30-earthx-full-refactor-design.md)
+  ⎿  Added 6 lines
+      480  - Marker pulse: 2s infinite loop                              
+      481  - Camera flight: 1500ms cubic-bezier(0.25, 0.1, 0.25, 1)      
+      482                                                                
+      483 +**Animation Performance**:                                    
+      484 +- All UI animations use CSS transforms (GPU-accelerated,      
+          +compositor thread)                                            
+      485 +- All 3D animations use requestAnimationFrame                 
+      486 +- Animations cancel on component unmount (no stale callbacks) 
+      487 +- FPS monitor auto-disables animations if frame rate drops    
+          +below 30fps                                                   
+      488 +                                                              
+      489  ## 8. Foundation Layer                                        
+      490                                                                
+      491  ### 8.1 State Management (Zustand)                            
+
+⏺ 现在让我补充缺失的部分 — 音频系统、错误边界、测试策略、代码拆分和加载状态：
+
+⏺ Update(docs/superpowers/specs/2026-03-30-earthx-full-refactor-design.md)
+  ⎿  Added 19 lines, removed 2 lines
+      500                                                                
+      501  ### 8.2 API Client                                            
+      502                                                                
+      503 -- **httpClient**: Axios instance (timeout, retry              
+          -, interceptors)                                               
+      503 +- **httpClient**: Axios instance (timeout: 10s, retry         
+          +: exponential backoff, interceptors)                          
+      504  - **cacheManager**: TanStack Query configuration              
+      505    - Species search: staleTime 5min                            
+      506    - Distribution data: staleTime 1h                           
+      507    - Species detail: staleTime 30min                           
+      508 -- **fallbackStrategy**: Automatic downgrade chain             
+      508 +- **fallbackStrategy**: Automatic downgrade chain             
+          + with circuit breaker                                         
+      509                                                                
+      510 +### 8.3 Audio System                                          
+      511 +                                                              
+      512 +```typescript                                                 
+      513 +interface AudioConfig {                                       
+      514 +  volume: number;           // 0-1                            
+      515 +  fadeInDuration: number;   // ms                             
+      516 +  spatialAudio: boolean;    // 3D positioned audio            
+      517 +  autoPlay: boolean;        // Auto-play on species select    
+      518 +}                                                             
+      519 +                                                              
+      520 +// Audio playback through Howler.js                           
+      521 +// - Spatial audio: bird sounds positioned at marker          
+          +coordinates                                                   
+      522 +// - Fade in/out for smooth transitions                       
+      523 +// - Single playback: new sound stops previous                
+      524 +// - Waveform visualization via Web Audio API analyser node   
+      525 +```                                                           
+      526 +                                                              
+      527  ### 8.3 i18n System                                           
+      528                                                                
+      529  - Locale files: `zh.json`, `en.json`                          
+
+⏺ Update(docs/superpowers/specs/2026-03-30-earthx-full-refactor-design.md)
+  ⎿  Added 16 lines, removed 1 line
+      524  // - Waveform visualization via Web Audio API analyser node   
+      525  ```                                                           
+      526                                                                
+      527 -### 8.3 i18n System                                           
+      527 +### 8.4 Error Boundaries                                      
+      528                                                                
+      529 +- **GlobeErrorBoundary**: Catches Three.js/WebGL errors,      
+          +shows "restart globe" fallback                                
+      530 +- **DataErrorBoundary**: Catches API/data errors, shows       
+          +cached data or error message with retry                       
+      531 +- **UIErrorBoundary**: Catches UI component errors,           
+          +gracefully degrades affected panel                            
+      532 +- **GlobalErrorHandler**: Window-level error/ rejection       
+          +handler, logs to console, shows toast notification            
+      533 +                                                              
+      534 +### 8.5 Loading States                                        
+      535 +                                                              
+      536 +- **Global**: Full-screen skeleton on initial load            
+      537 +- **Per-panel**: Inline skeleton within each panel while data 
+          + loads                                                        
+      538 +- **Markers**: Fade-in animation when markers appear after    
+          +data fetch                                                    
+      539 +- **Progressive**: Show partial data immediately, fill in     
+          +details as they arrive                                        
+      540 +- **Error states**: Inline error message with retry button    
+          +within the affected component                                 
+      541 +                                                              
+      542 +### 8.6 i18n System                                           
+      543 +                                                              
+      544  - Locale files: `zh.json`, `en.json`                          
+      545  - Hook: `useTranslation()` → `t("key")`                       
+      546  - Auto-detect browser language, manual switch available       
+
+⏺ Update(docs/superpowers/specs/2026-03-30-earthx-full-refactor-design.md)
+  ⎿  Added 1 line, removed 1 line
+      545  - Hook: `useTranslation()` → `t("key")`                       
+      546  - Auto-detect browser language, manual switch available       
+      547                                                                
+      548 -### 8.4 Event Bus (Lightweight)                               
+      548 +### 8.7 Event Bus (Lightweight)                               
+      549                                                                
+      550  - `on("marker:click", handler)`                               
+      551  - `on("camera:flyComplete", handler)`                         
+
+⏺ 现在在末尾添加测试策略和代码分割：
+
+⏺ Update(docs/superpowers/specs/2026-03-30-earthx-full-refactor-design.md)
+  ⎿  Added 23 lines, removed 1 line
+      592                                                                
+      593  - **Performance**: 60fps on desktop, 30fps minimum on mobile  
+      594  - **Bundle size**: < 300KB initial load (code splitting       
+           required)                                                     
+      595 -- **Accessibility**: Keyboard navigation, screen reader       
+          -support for key UI                                            
+      595 +- **Accessibility**: ARIA labels on all interactive elements, 
+          + keyboard shortcuts, focus management on panel transitions,   
+          +screen reader announcements for marker selections             
+      596  - **Browser support**: Chrome 90+, Safari 15+, Firefox 90+    
+      597  - **Mobile**: iOS Safari 15+, Chrome Android 90+              
+      598                                                                
+      599 +### 11.1 Code Splitting Strategy                              
+      600 +                                                              
+      601 +| Chunk | Contents | Size Target | Loading |                  
+      602 +|-------|----------|-------------|---------|                  
+      603 +| Core | Globe engine, camera, coordinates | < 100KB |        
+          +Initial |                                                     
+      604 +| Foundation | Stores, API client, i18n, events | < 50KB |    
+          +Initial |                                                     
+      605 +| Theme-Scientific | Default theme textures + config | < 50KB 
+          + | Initial |                                                  
+      606 +| Species-Bird | Bird plugin + data adapter | < 80KB | Lazy   
+          +(React.lazy) |                                                
+      607 +| UI-Panels | Detail panel, search, filters | < 60KB | Lazy | 
+      608 +| Audio | AudioPlayer + Howler.js | < 40KB | On-demand |      
+      609 +| Theme-Other | Additional themes | < 50KB each | Lazy on     
+          +switch |                                                      
+      610 +                                                              
+      611 +### 11.2 Testing Strategy                                     
+      612 +                                                              
+      613 +| Level | Scope | Tool | Coverage Target |                    
+      614 +|-------|-------|------|----------------|                     
+      615 +| Unit | Coordinate transforms, data adapters, stores |       
+          +Vitest | 80% |                                                
+      616 +| Integration | Plugin lifecycle, data fallback chain, theme  
+          +switching | Vitest + Testing Library | Key paths covered |    
+      617 +| Visual | Theme rendering, layout responsiveness |           
+          +Playwright screenshots | Per-theme |                          
+      618 +| E2E | User flows: search → fly → view detail → play audio | 
+          + Playwright | Core flows |                                    
+      619 +| Performance | Marker rendering at scale, animation fps |    
+          +Custom benchmarks | Pass budgets |                            
+      620 +                                                              
+      621  ## 12. Migration Strategy                                     
+      622                                                                
+      623  1. Create new branch `refactor/v2`                            
+
+⏺ Update(docs/superpowers/specs/2026-03-30-earthx-full-refactor-design.md)
+  ⎿  Added 1 line, removed 1 line
+      1  # EarthX Full Refactor Design Specification                     
+      2                                                                  
+      3  **Date**: 2026-03-30                                            
+      4 -**Status**: Draft                                               
+      4 +**Status**: Reviewed                                            
+      5  **Scope**: Complete refactoring of the EarthX 3D global         
+         biodiversity platform                                           
+      6                                                                  
+      7  ## 1. Overview                                                  
+
+⏺ 提交更新后的规格说明书：
+
+⏺ Bash(git add docs/superpowers/specs/2026-03-30-earthx-full-refactor-design.md
+      && git commit -m "$(cat <<'EOF'
+      docs: address spec review findings - add error handling…)
+  ⎿  [master cf3020f] docs: address spec review findings - add error handli
+     ng, plugin lifecycle, testing strategy
+      1 file changed, 146 insertions(+), 19 deletions(-)
+⏺ 规范已编写并提交到
+  docs/superpowers/specs/2026-03-30-earthx-full-refactor-design.md。
+
+  请审阅这个设计文档，确认没有需要修改的地方后，我们进入实施计划阶段。
+
+✻ Baked for 18m 47s
+
+❯ 开始吧，随便把原先的文档和代码都放到备份文件夹中吧                            
+
+⏺ Bash(mkdir -p /Users/hulk/SOLO/earthX/_backup)
+  ⎿  Done
+
+⏺ Bash(cp -r src/ _backup/src_v1 && cp -r public/ _backup/public_v1 && cp
+      package.json tsconfig*.json vite.config.ts index.html _backup/
+      2>/dev/null; cp PROJECT_PROGRE…)
+  ⎿  Backup done
+     total 80
+     drwxr-xr-x@ 12 hulk  staff   384  3月 30 11:47 .
+     … +11 lines (ctrl+o to expand)
+
+⏺ 备份完成。现在进入实施计划阶段。
+
+⏺ Skill(superpowers:writing-plans)
+  ⎿  Successfully loaded skill
+
+⏺ I'm using the writing-plans skill to create the implementation plan.
+
+  Let me first read the spec and understand the codebase state.
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Now let me check the existing codebase structure and the current package.json.
+
+  Read 6 files (ctrl+o to expand)
+
+⏺ Now I have full context. Let me create the comprehensive implementation plan.
+  This is a large project so I'll break it into chunks by phase.
+
+⏺ Bash(mkdir -p /Users/hulk/SOLO/earthX/docs/superpowers/plans)
+  ⎿  Done
+  ⎿  Request timed out (API_TIMEOUT_MS=3000000ms, try increasing it)
+
+✻ Cooked for 31m 34s
+
+❯  继续                                                                         
+  ⎿  Interrupted · What should Claude do instead?

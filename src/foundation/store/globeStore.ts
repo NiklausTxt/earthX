@@ -6,7 +6,7 @@ const DEFAULT_LNG = 116.4074;
 
 interface GlobeState {
   cameraPosition: { lat: number; lng: number };
-  targetPosition: { lat: number; lng: number } | null;
+  targetPosition: { lat: number; lng: number; distance: number } | null;
   zoomLevel: ZoomLevel;
   isAnimating: boolean;
   autoRotateEnabled: boolean;
@@ -26,10 +26,9 @@ export const useGlobeStore = create<GlobeState>()((set) => ({
   isAnimating: false,
   autoRotateEnabled: true,
 
-  flyTo: (lat, lng) =>
+  flyTo: (lat, lng, distance) =>
     set({
-      targetPosition: { lat, lng },
-      isAnimating: true,
+      targetPosition: { lat, lng, distance: distance ?? 5 },
       autoRotateEnabled: false,
     }),
 
