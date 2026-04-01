@@ -144,25 +144,39 @@ export function App() {
     return () => eventBus.off('marker:click', handler);
   }, [selectSpecies, toggleRightPanel, flyTo, rightPanelOpen, loadSpeciesDetail]);
 
+  // Fly to first occurrence: try local first, then GBIF
+  const flyToSpecies = useCallback(
+    (id: string) => {
+      fallbackAdapter
+        .getOccurrences(id)
+        .then((res) => res.data)
+        .catch(() => [])
+        .then((local) => {
+          if (local.length > 0) {
+            flyTo(local[0].position.lat, local[0].position.lng, 2.5);
+            return;
+          }
+          dataAdapterManager
+            .getOccurrences(id)
+            .then((res) => {
+              if (res.data.length > 0) {
+                flyTo(res.data[0].position.lat, res.data[0].position.lng, 2.5);
+              }
+            })
+            .catch(() => {});
+        });
+    },
+    [flyTo],
+  );
+
   const handleSelectBird = useCallback(
     (id: string) => {
       selectSpecies(id);
       loadSpeciesDetail(id);
-
-      // Fly to occurrence position
-      dataAdapterManager
-        .getOccurrences(id)
-        .then((occRes) => {
-          if (occRes.data.length > 0) {
-            const pos = occRes.data[0].position;
-            flyTo(pos.lat, pos.lng, 2.5);
-          }
-        })
-        .catch(() => {});
-
+      flyToSpecies(id);
       if (!rightPanelOpen) toggleRightPanel();
     },
-    [selectSpecies, toggleRightPanel, flyTo, loadSpeciesDetail, rightPanelOpen],
+    [selectSpecies, toggleRightPanel, flyToSpecies, loadSpeciesDetail, rightPanelOpen],
   );
 
   const handleCloseDetail = useCallback(() => {
@@ -176,20 +190,10 @@ export function App() {
     (id: string) => {
       selectSpecies(id);
       loadSpeciesDetail(id);
-
-      dataAdapterManager
-        .getOccurrences(id)
-        .then((occRes) => {
-          if (occRes.data.length > 0) {
-            const pos = occRes.data[0].position;
-            flyTo(pos.lat, pos.lng, 2.5);
-          }
-        })
-        .catch(() => {});
-
+      flyToSpecies(id);
       if (!rightPanelOpen) toggleRightPanel();
     },
-    [selectSpecies, toggleRightPanel, flyTo, loadSpeciesDetail, rightPanelOpen],
+    [selectSpecies, toggleRightPanel, flyToSpecies, loadSpeciesDetail, rightPanelOpen],
   );
 
   return (
