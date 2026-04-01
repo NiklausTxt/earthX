@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import type { SpeciesDetail, ConservationStatus } from '../../../foundation/types/index.ts';
 import { useTranslation } from '../../../foundation/i18n/index.ts';
 import styles from './BirdDetailPanel.module.css';
@@ -102,34 +102,35 @@ export function BirdDetailPanel({ species, onClose }: BirdDetailPanelProps) {
         </div>
 
         {/* Description */}
-        <div className={styles.section}>
-          <h3 className={styles.sectionTitle}>{t('species.detail')}</h3>
-          <p className={styles.description}>{species.description.zh}</p>
-        </div>
+        {species.description.zh ? (
+          <div className={styles.section}>
+            <h3 className={styles.sectionTitle}>{t('species.detail')}</h3>
+            <p className={styles.description}>{species.description.zh}</p>
+          </div>
+        ) : species.taxonomy ? (
+          <div className={styles.section}>
+            <h3 className={styles.sectionTitle}>{t('species.detail')}</h3>
+            <p className={styles.description}>
+              {species.taxonomy.order && `${species.taxonomy.order} · `}
+              {species.taxonomy.family}
+            </p>
+          </div>
+        ) : null}
 
         {/* Audio section */}
         {species.audio.length > 0 && (
           <div className={styles.section}>
             <h3 className={styles.sectionTitle}>{t('species.audio')}</h3>
-            <div id="audio-player-slot" className={styles.audioSlot}>
+            <div className={styles.audioSlot}>
               {species.audio.map((item, idx) => (
-                <div key={idx} className={styles.audioItem}>
-                  <span className={styles.audioTitle}>
-                    {item.title ?? `Audio ${idx + 1}`}
-                  </span>
-                  {item.duration != null && (
-                    <span className={styles.audioDuration}>
-                      {formatTime(item.duration)}
-                    </span>
-                  )}
-                </div>
+                <AudioPlayer key={idx} item={item} index={idx} />
               ))}
             </div>
           </div>
         )}
 
         {/* Gallery */}
-        {species.media.length > 0 && (
+        {species.media.some((m) => m.type === 'image') ? (
           <div className={styles.section}>
             <h3 className={styles.sectionTitle}>{t('species.gallery')}</h3>
             <div className={styles.gallery}>
@@ -142,8 +143,89 @@ export function BirdDetailPanel({ species, onClose }: BirdDetailPanelProps) {
                 ))}
             </div>
           </div>
-        )}
+        ) : null}
       </div>
     </aside>
+  );
+}
+
+// --- Audio Player Component ---
+
+interface AudioPlayerProps {
+  item: { url: string; title?: string; duration?: number };
+  index: number;
+}
+
+function AudioPlayer({ item, index }: AudioPlayerProps) {
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(item.duration ?? 0);
+
+  const togglePlay = useCallback(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (playing) {
+      audio.pause();
+    } else {
+      audio.play().catch(() => {});
+    }
+  }, [playing]);
+
+  const handleTimeUpdate = useCallback(() => {
+    if (audioRef.current) {
+      setCurrentTime(audioRef.current.currentTime);
+    }
+  }, []);
+
+  const handleLoadedMetadata = useCallback(() => {
+    if (audioRef.current) {
+      setDuration(audioRef.current.duration || item.duration || 0);
+    }
+  }, [item.duration]);
+
+  const handleEnded = useCallback(() => {
+    setPlaying(false);
+    setCurrentTime(0);
+  }, []);
+
+  const progress = duration > 0 ? (currentTime / duration) * 100 : 0;
+
+  return (
+    <div className={styles.audioItem}>
+      <button className={styles.playBtn} onClick={togglePlay} aria-label={playing ? 'Pause' : 'Play'}>
+        {playing ? '\u275A\u275A' : '\u25B6'}
+      </button>
+      <div className={styles.audioInfo}>
+        <div className={styles.audioTitle}>
+          {item.title ?? `Audio ${index + 1}`}
+        </div>
+        <div
+          className={styles.progressBar}
+          onClick={(e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            const ratio = (e.clientX - rect.left) / rect.width;
+            if (audioRef.current && duration > 0) {
+              audioRef.current.currentTime = ratio * duration;
+            }
+          }}
+        >
+          <div className={styles.progressFill} style={{ width: `${progress}%` }} />
+        </div>
+      </div>
+      <span className={styles.audioDuration}>
+        {formatTime(currentTime)} / {formatTime(duration)}
+      </span>
+      <audio
+        ref={audioRef}
+        src={item.url}
+        preload="metadata"
+        onTimeUpdate={handleTimeUpdate}
+        onLoadedMetadata={handleLoadedMetadata}
+        onEnded={handleEnded}
+        onPause={() => setPlaying(false)}
+        onPlay={() => setPlaying(true)}
+      />
+    </div>
   );
 }

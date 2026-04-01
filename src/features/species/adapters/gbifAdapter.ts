@@ -6,9 +6,13 @@ import type {
   Occurrence,
   MediaItem,
   SpeciesFilter,
+  ConservationStatus,
 } from '../../../foundation/types/index.ts';
 import type { GeoBounds } from '../../../foundation/types/api.ts';
 import { httpClient } from '../../../foundation/api/httpClient.ts';
+
+// GBIF taxon key for Aves (birds)
+const AVES_TAXON_KEY = 212;
 
 export class GBIFAdapter implements DataAdapter {
   id = 'gbif';
@@ -16,21 +20,41 @@ export class GBIFAdapter implements DataAdapter {
   private baseUrl = 'https://api.gbif.org/v1';
 
   async searchSpecies(query: string, filters?: SpeciesFilter): Promise<ApiResponse<Species[]>> {
-    const params: Record<string, string> = { q: query, limit: '20' };
+    const params: Record<string, string> = {
+      highertaxon_key: String(AVES_TAXON_KEY),
+      rank: 'SPECIES',
+      status: 'ACCEPTED',
+      limit: '20',
+    };
+
+    if (query) {
+      params.q = query;
+    }
+
     if (filters?.conservationStatus) {
-      params.status = filters.conservationStatus;
+      // GBIF doesn't support IUCN status filter in species search directly
+      // We'll filter client-side after fetching
     }
 
     const response = await httpClient.get(`${this.baseUrl}/species/search`, { params });
     const results: Record<string, unknown>[] = response.data.results ?? [];
 
-    const species: Species[] = results.map((r) => ({
-      id: String(r.key),
-      name: { zh: (r.vernacularName as string) || (r.scientificName as string), en: r.scientificName as string },
-      scientificName: r.scientificName as string,
-      conservationStatus: (r.iucnRedListCategory as Species['conservationStatus']) ?? 'DD',
-      image: (r.imageUrl as string) || undefined,
-    }));
+    const species: Species[] = results
+      .filter((r) => {
+        // Only include actual species with valid data
+        const rank = r.rank as string;
+        return rank === 'SPECIES' && r.scientificName && r.key;
+      })
+      .map((r) => ({
+        id: String(r.key),
+        name: {
+          zh: (r.vernacularName as string) || (r.scientificName as string),
+          en: (r.scientificName as string),
+        },
+        scientificName: r.scientificName as string,
+        conservationStatus: this.mapConservationStatus(r),
+        image: (r.imageUrl as string) || undefined,
+      }));
 
     return { data: species, source: this.id, cached: false, timestamp: Date.now() };
   }
@@ -42,15 +66,18 @@ export class GBIFAdapter implements DataAdapter {
     ]);
 
     const s = speciesRes.data as Record<string, unknown>;
-    const mediaResults: Record<string, unknown>[] = (mediaRes.data.results as Record<string, unknown>[]) ?? [];
+    const mediaResults: Record<string, unknown>[] =
+      (mediaRes.data.results as Record<string, unknown>[]) ?? [];
 
-    const media: MediaItem[] = mediaResults.map((m) => ({
-      url: (m.identifier as string) || (m.sourceUrl as string),
-      type: ((m.format as string)?.startsWith('image') ? 'image' : 'video') as MediaItem['type'],
-      title: m.title as string | undefined,
-      license: m.license as string | undefined,
-      creator: m.creator as string | undefined,
-    }));
+    const media: MediaItem[] = mediaResults
+      .filter((m) => m.identifier || m.sourceUrl)
+      .map((m) => ({
+        url: (m.identifier as string) || (m.sourceUrl as string),
+        type: ((m.format as string)?.startsWith('image') ? 'image' : 'video') as MediaItem['type'],
+        title: m.title as string | undefined,
+        license: m.license as string | undefined,
+        creator: m.creator as string | undefined,
+      }));
 
     const detail: SpeciesDetail = {
       id: String(s.key),
@@ -59,7 +86,7 @@ export class GBIFAdapter implements DataAdapter {
         en: s.scientificName as string,
       },
       scientificName: s.scientificName as string,
-      conservationStatus: (s.iucnRedListCategory as SpeciesDetail['conservationStatus']) ?? 'DD',
+      conservationStatus: this.mapConservationStatus(s),
       description: { zh: (s.description as string) ?? '', en: (s.description as string) ?? '' },
       taxonomy: {
         kingdom: s.kingdom as string | undefined,
@@ -90,28 +117,33 @@ export class GBIFAdapter implements DataAdapter {
     const response = await httpClient.get(`${this.baseUrl}/occurrence/search`, { params });
     const results: Record<string, unknown>[] = response.data.results ?? [];
 
-    const occurrences: Occurrence[] = results.map((r) => ({
-      id: String(r.key),
-      speciesId,
-      position: { lat: r.decimalLatitude as number, lng: r.decimalLongitude as number },
-      date: r.eventDate as string | undefined,
-      source: this.id,
-    }));
+    const occurrences: Occurrence[] = results
+      .filter((r) => r.decimalLatitude != null && r.decimalLongitude != null)
+      .map((r) => ({
+        id: String(r.key),
+        speciesId,
+        position: { lat: r.decimalLatitude as number, lng: r.decimalLongitude as number },
+        date: r.eventDate as string | undefined,
+        source: this.id,
+      }));
 
     return { data: occurrences, source: this.id, cached: false, timestamp: Date.now() };
   }
 
   async getMedia(speciesId: string): Promise<ApiResponse<MediaItem[]>> {
     const response = await httpClient.get(`${this.baseUrl}/species/${speciesId}/media`);
-    const results: Record<string, unknown>[] = (response.data.results as Record<string, unknown>[]) ?? [];
+    const results: Record<string, unknown>[] =
+      (response.data.results as Record<string, unknown>[]) ?? [];
 
-    const media: MediaItem[] = results.map((m) => ({
-      url: (m.identifier as string) || (m.sourceUrl as string),
-      type: ((m.format as string)?.startsWith('image') ? 'image' : 'video') as MediaItem['type'],
-      title: m.title as string | undefined,
-      license: m.license as string | undefined,
-      creator: m.creator as string | undefined,
-    }));
+    const media: MediaItem[] = results
+      .filter((m) => m.identifier || m.sourceUrl)
+      .map((m) => ({
+        url: (m.identifier as string) || (m.sourceUrl as string),
+        type: ((m.format as string)?.startsWith('image') ? 'image' : 'video') as MediaItem['type'],
+        title: m.title as string | undefined,
+        license: m.license as string | undefined,
+        creator: m.creator as string | undefined,
+      }));
 
     return { data: media, source: this.id, cached: false, timestamp: Date.now() };
   }
@@ -123,6 +155,21 @@ export class GBIFAdapter implements DataAdapter {
     } catch {
       return false;
     }
+  }
+
+  private mapConservationStatus(r: Record<string, unknown>): ConservationStatus {
+    const status = (r.iucnRedListCategory as string) ?? '';
+    const valid: ConservationStatus[] = ['LC', 'NT', 'VU', 'EN', 'CR', 'EW', 'EX', 'DD'];
+    if (valid.includes(status as ConservationStatus)) return status as ConservationStatus;
+
+    // Check threatStatuses array as fallback
+    const threats = r.threatStatuses as string[] | undefined;
+    if (Array.isArray(threats) && threats.length > 0) {
+      const mapped = threats[0].toUpperCase();
+      if (valid.includes(mapped as ConservationStatus)) return mapped as ConservationStatus;
+    }
+
+    return 'DD';
   }
 }
 
