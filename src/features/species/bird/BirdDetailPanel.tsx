@@ -5,6 +5,7 @@ import styles from './BirdDetailPanel.module.css';
 
 interface BirdDetailPanelProps {
   species: SpeciesDetail | null;
+  loading?: boolean;
   onClose: () => void;
 }
 
@@ -36,7 +37,7 @@ function formatTime(seconds: number): string {
   return `${m}:${s.toString().padStart(2, '0')}`;
 }
 
-export function BirdDetailPanel({ species, onClose }: BirdDetailPanelProps) {
+export function BirdDetailPanel({ species, loading, onClose }: BirdDetailPanelProps) {
   const { t } = useTranslation();
   const [showAllAudio, setShowAllAudio] = useState(false);
   const speciesIdRef = useRef(species?.id);
@@ -161,6 +162,16 @@ export function BirdDetailPanel({ species, onClose }: BirdDetailPanelProps) {
             </div>
           </div>
         ) : null}
+
+        {/* Loading indicator */}
+        {loading && (
+          <div className={styles.section}>
+            <div className={styles.loading}>
+              <span className={styles.spinner} />
+              {t('common.loading')}
+            </div>
+          </div>
+        )}
       </div>
     </aside>
   );

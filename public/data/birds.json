@@ -24,6 +24,10 @@
       {
         "lat": 30.6,
         "lng": 104.1
+      },
+      {
+        "lat": 22.5,
+        "lng": 114.1
       }
     ],
     "minZoomLevel": "city"
@@ -39,7 +43,7 @@
     "conservationStatus": "LC",
     "positions": [
       {
-        "lat": 40.0,
+        "lat": 40,
         "lng": 116.4
       },
       {
@@ -49,6 +53,38 @@
       {
         "lat": 34.8,
         "lng": 113.7
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 52.5,
+        "lng": 13.4
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      },
+      {
+        "lat": 37.6,
+        "lng": 127
+      },
+      {
+        "lat": -33.9,
+        "lng": 18.4
+      },
+      {
+        "lat": 19.4,
+        "lng": -99.1
       }
     ],
     "minZoomLevel": "country"
@@ -60,7 +96,7 @@
     "scientificName": "Pica serica",
     "image": "/images/birds/magpie.jpg",
     "audioUrlLocal": "",
-    "description": "黑白相间的羽毛，长尾。在中国传统文化中象征好运和幸福，常栖息于村庄和城市边缘。",
+    "description": "黑白相间的羽毛，长尾。在中国传统文化中象征好运和幸福。",
     "conservationStatus": "LC",
     "positions": [
       {
@@ -85,7 +121,7 @@
     "scientificName": "Alcedo atthis",
     "image": "/images/birds/kingfisher.jpg",
     "audioUrlLocal": "",
-    "description": "体型小巧，羽毛鲜艳的蓝绿色。栖息于清澈溪流和湖泊附近，以鱼类和水生昆虫为食。",
+    "description": "体型小巧，羽毛鲜艳的蓝绿色。栖息于清澈溪流和湖泊附近。",
     "conservationStatus": "LC",
     "positions": [
       {
@@ -99,6 +135,26 @@
       {
         "lat": 28.2,
         "lng": 112.9
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 52.5,
+        "lng": 13.4
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      },
+      {
+        "lat": 37.6,
+        "lng": 127
       }
     ],
     "minZoomLevel": "region"
@@ -110,7 +166,7 @@
     "scientificName": "Egretta garzetta",
     "image": "/images/birds/egret.jpg",
     "audioUrlLocal": "",
-    "description": "纯白色羽毛，细长的黑喙和黑腿，黄色脚趾。常见于水田、沼泽和湖泊边缘。",
+    "description": "纯白色羽毛，细长的黑喙和黑腿。常见于水田、沼泽和湖泊边缘。",
     "conservationStatus": "LC",
     "positions": [
       {
@@ -124,6 +180,26 @@
       {
         "lat": 26.1,
         "lng": 119.3
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 30,
+        "lng": 31.2
+      },
+      {
+        "lat": -33.9,
+        "lng": 18.4
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
       }
     ],
     "minZoomLevel": "region"
@@ -135,7 +211,7 @@
     "scientificName": "Grus japonensis",
     "image": "/images/birds/crane.jpg",
     "audioUrlLocal": "",
-    "description": "中国一级保护动物，象征长寿和吉祥。头顶红色，身体洁白，主要栖息于沼泽湿地。全球仅存约1500-2000只。",
+    "description": "中国一级保护动物，象征长寿和吉祥。全球仅存约1500-2000只。",
     "conservationStatus": "EN",
     "positions": [
       {
@@ -156,7 +232,7 @@
     "scientificName": "Chrysolophus pictus",
     "image": "/images/birds/pheasant.jpg",
     "audioUrlLocal": "",
-    "description": "雄鸟羽色绚丽，金红色羽毛。中国特有鸟类，栖息于中低山区的针阔混交林中。",
+    "description": "雄鸟羽色绚丽，金红色羽毛。中国特有鸟类。",
     "conservationStatus": "LC",
     "positions": [
       {
@@ -181,12 +257,12 @@
     "scientificName": "Nipponia nippon",
     "image": "/images/birds/ibis.jpg",
     "audioUrlLocal": "",
-    "description": "中国国宝级鸟类，曾濒临灭绝。白色羽毛，红色面部，繁殖期背部呈灰黑色。经过保护，数量已从7只恢复到数千只。",
+    "description": "中国国宝级鸟类，曾濒临灭绝。经过保护，数量已从7只恢复到数千只。",
     "conservationStatus": "EN",
     "positions": [
       {
         "lat": 33.1,
-        "lng": 107.0
+        "lng": 107
       },
       {
         "lat": 34.3,
@@ -202,7 +278,7 @@
     "scientificName": "Aix galericulata",
     "image": "/images/birds/duck.jpg",
     "audioUrlLocal": "",
-    "description": "雄鸟羽色艳丽，是中国传统文化中爱情的象征。栖息于山间溪流和湖泊，常成对出现。",
+    "description": "雄鸟羽色艳丽，是中国传统文化中爱情的象征。",
     "conservationStatus": "LC",
     "positions": [
       {
@@ -227,7 +303,7 @@
     "scientificName": "Pycnonotus sinensis",
     "image": "/images/birds/bulbul.jpg",
     "audioUrlLocal": "",
-    "description": "头部黑色，后脑勺白色。中国南方常见鸟类，喜欢在灌木和树木间活动，鸣声清脆。",
+    "description": "头部黑色，后脑勺白色。中国南方常见鸟类，鸣声清脆。",
     "conservationStatus": "LC",
     "positions": [
       {
@@ -241,6 +317,14 @@
       {
         "lat": 30.3,
         "lng": 120.2
+      },
+      {
+        "lat": 31.2,
+        "lng": 121.5
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
       }
     ],
     "minZoomLevel": "city"
@@ -252,11 +336,11 @@
     "scientificName": "Heterophasia desgodinsi",
     "image": "/images/birds/sibia.jpg",
     "audioUrlLocal": "",
-    "description": "灰褐色羽毛，黑色头部。栖息于中国西南部山区森林中，善于鸣叫。",
+    "description": "灰褐色羽毛，黑色头部。栖息于中国西南部山区森林中。",
     "conservationStatus": "LC",
     "positions": [
       {
-        "lat": 25.0,
+        "lat": 25,
         "lng": 102.7
       },
       {
@@ -273,11 +357,11 @@
     "scientificName": "Leiothrix argentauris",
     "image": "/images/birds/mesia.jpg",
     "audioUrlLocal": "",
-    "description": "小型鸣禽，色彩鲜艳，耳羽银白色。栖息于中国南方山地森林中，常成小群活动。",
+    "description": "小型鸣禽，色彩鲜艳，耳羽银白色。栖息于中国南方山地森林中。",
     "conservationStatus": "LC",
     "positions": [
       {
-        "lat": 25.0,
+        "lat": 25,
         "lng": 102.7
       },
       {
@@ -290,5 +374,3478 @@
       }
     ],
     "minZoomLevel": "region"
+  },
+  {
+    "id": "carrion-crow",
+    "name": "小嘴乌鸦",
+    "englishName": "Carrion Crow",
+    "scientificName": "Corvus corone",
+    "description": "全身黑色，智商很高。适应力强，城市和乡村均有分布。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 36.1,
+        "lng": 120.4
+      },
+      {
+        "lat": 34.3,
+        "lng": 108.9
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 52.5,
+        "lng": 13.4
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      },
+      {
+        "lat": 47.4,
+        "lng": 19.1
+      }
+    ],
+    "minZoomLevel": "country",
+    "image": "https://live.staticflickr.com/65535/55021071398_f03642497e_b.jpg"
+  },
+  {
+    "id": "large-cuckoo",
+    "name": "大杜鹃",
+    "englishName": "Common Cuckoo",
+    "scientificName": "Cuculus canorus",
+    "description": "著名巢寄生鸟类，叫声为标志性的'布谷布谷'。春夏季节从南方迁徙至北方。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 26.1,
+        "lng": 119.3
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 52.5,
+        "lng": 13.4
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      },
+      {
+        "lat": 37.6,
+        "lng": 127
+      },
+      {
+        "lat": 60.2,
+        "lng": 24.9
+      },
+      {
+        "lat": 59.3,
+        "lng": 18.1
+      }
+    ],
+    "minZoomLevel": "country",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/610332875/original.jpg"
+  },
+  {
+    "id": "eurasian-collared-dove",
+    "name": "珠颈斑鸠",
+    "englishName": "Spotted Dove",
+    "scientificName": "Spilopelia chinensis",
+    "description": "颈后有黑色斑点构成的领斑。中国城乡最常见的鸠鸽类之一。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 31.2,
+        "lng": 121.5
+      },
+      {
+        "lat": 23.1,
+        "lng": 113.3
+      },
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 22.3,
+        "lng": 114.2
+      },
+      {
+        "lat": 13.8,
+        "lng": 100.5
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      }
+    ],
+    "minZoomLevel": "city"
+  },
+  {
+    "id": "rock-pigeon",
+    "name": "家鸽",
+    "englishName": "Rock Dove",
+    "scientificName": "Columba livia",
+    "description": "城市中常见的灰色鸽子，由野生岩鸽驯化而来。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 31.2,
+        "lng": 121.5
+      },
+      {
+        "lat": 22.3,
+        "lng": 114.2
+      },
+      {
+        "lat": 40.7,
+        "lng": -74
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      },
+      {
+        "lat": -33.9,
+        "lng": 151.2
+      },
+      {
+        "lat": 28.6,
+        "lng": 77.2
+      },
+      {
+        "lat": -22.9,
+        "lng": -43.2
+      }
+    ],
+    "minZoomLevel": "city",
+    "image": "https://live.staticflickr.com/65535/55022475813_e8c1d077f7_b.jpg"
+  },
+  {
+    "id": "great-tit",
+    "name": "大山雀",
+    "englishName": "Great Tit",
+    "scientificName": "Parus major",
+    "description": "黄黑相间的小型鸣禽，腹部中央有黑色纵纹。中国最常见的山雀之一。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 34.3,
+        "lng": 108.9
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 52.5,
+        "lng": 13.4
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      },
+      {
+        "lat": 37.6,
+        "lng": 127
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://www.miljolare.no/innsendt/bilder/39550/97360/6957f2dbd07b7/videocapture_20260102-165954.jpg"
+  },
+  {
+    "id": "light-vented-bulbul",
+    "name": "白颊鹎",
+    "englishName": "Light-vented Bulbul",
+    "scientificName": "Pycnonotus sinensis",
+    "description": "又名白头鹎，是中国东部和南部最常见的鸟类之一。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 31.2,
+        "lng": 121.5
+      },
+      {
+        "lat": 23.1,
+        "lng": 113.3
+      },
+      {
+        "lat": 26.1,
+        "lng": 119.3
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      }
+    ],
+    "minZoomLevel": "city",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/605302453/original.jpg"
+  },
+  {
+    "id": "red-billed-blue-magpie",
+    "name": "红嘴蓝鹊",
+    "englishName": "Red-billed Blue Magpie",
+    "scientificName": "Urocissa erythroryncha",
+    "description": "长尾巴，红色喙和脚，蓝色和白色羽毛。中国中南部山地常见。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 25,
+        "lng": 102.7
+      },
+      {
+        "lat": 34.3,
+        "lng": 108.9
+      },
+      {
+        "lat": 23.1,
+        "lng": 113.3
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/605033468/original.jpg"
+  },
+  {
+    "id": "azure-winged-magpie",
+    "name": "红嘴山鸦",
+    "englishName": "Red-billed Chough",
+    "scientificName": "Pyrrhocorax pyrrhocorax",
+    "description": "全身黑色，红色弯曲的喙。常在高海拔山地活动，善于飞行。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 34.3,
+        "lng": 108.9
+      },
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/605436013/original.jpg"
+  },
+  {
+    "id": "eurasian-skylark",
+    "name": "云雀",
+    "englishName": "Eurasian Skylark",
+    "scientificName": "Alauda arvensis",
+    "description": "在空中盘旋鸣唱的小型鸟类，歌声悦耳动听。栖息于开阔草地和农田。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 36.1,
+        "lng": 120.4
+      },
+      {
+        "lat": 34.8,
+        "lng": 113.7
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 52.5,
+        "lng": 13.4
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      },
+      {
+        "lat": 60.2,
+        "lng": 24.9
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/605191131/original.jpg"
+  },
+  {
+    "id": "oriental-turtle-dove",
+    "name": "山斑鸠",
+    "englishName": "Oriental Turtle Dove",
+    "scientificName": "Streptopelia orientalis",
+    "description": "颈部有黑白相间的环状斑纹，是中国最常见的野鸽之一。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 34.3,
+        "lng": 108.9
+      },
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      },
+      {
+        "lat": 37.6,
+        "lng": 127
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      }
+    ],
+    "minZoomLevel": "country",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/605222584/original.jpg"
+  },
+  {
+    "id": "chinese-grosbeak",
+    "name": "黑尾蜡嘴雀",
+    "englishName": "Chinese Grosbeak",
+    "scientificName": "Eophona migratoria",
+    "description": "大型蜡嘴雀，喙粗壮呈蜡黄色。常在阔叶林中活动，以种子和果实为食。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 31.2,
+        "lng": 121.5
+      },
+      {
+        "lat": 26.1,
+        "lng": 119.3
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      },
+      {
+        "lat": 23.1,
+        "lng": 113.3
+      }
+    ],
+    "minZoomLevel": "region"
+  },
+  {
+    "id": "daurian-redstart",
+    "name": "北红尾鸲",
+    "englishName": "Daurian Redstart",
+    "scientificName": "Phoenicurus auroreus",
+    "description": "雄鸟头部和背部灰蓝色，腹部栗红色。常见于城市公园和山地灌丛。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 34.3,
+        "lng": 108.9
+      },
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      },
+      {
+        "lat": 37.6,
+        "lng": 127
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      }
+    ],
+    "minZoomLevel": "city",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/605043874/original.jpg"
+  },
+  {
+    "id": "naumanns-thrush",
+    "name": "赤颈鸫",
+    "englishName": "Naumann's Thrush",
+    "scientificName": "Turdus naumanni",
+    "description": "冬季常见候鸟，喉部和胸部有赤褐色斑纹。以浆果和昆虫为食。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 36.1,
+        "lng": 120.4
+      },
+      {
+        "lat": 31.2,
+        "lng": 121.5
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      },
+      {
+        "lat": 37.6,
+        "lng": 127
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/605059390/original.jpg"
+  },
+  {
+    "id": "chinese-blackbird",
+    "name": "乌鸫",
+    "englishName": "Chinese Blackbird",
+    "scientificName": "Turdus mandarinus",
+    "description": "全身黑色，喙橙黄色。鸣声婉转，是优秀的鸣禽。城市公园常见。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 31.2,
+        "lng": 121.5
+      },
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 23.1,
+        "lng": 113.3
+      }
+    ],
+    "minZoomLevel": "city",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/605018544/original.jpg"
+  },
+  {
+    "id": "masked-laughingthrush",
+    "name": "黑脸噪鹛",
+    "englishName": "Masked Laughingthrush",
+    "scientificName": "Garrulax perspicillatus",
+    "description": "面部黑色，棕灰色身体。常成群在灌丛中活动，叫声嘈杂热闹。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 26.1,
+        "lng": 119.3
+      },
+      {
+        "lat": 23.1,
+        "lng": 113.3
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/604623991/original.jpg"
+  },
+  {
+    "id": "grey-headed-woodpecker",
+    "name": "灰头绿啄木鸟",
+    "englishName": "Grey-headed Woodpecker",
+    "scientificName": "Picus canus",
+    "description": "灰色头部，绿色背部。中国最常见的啄木鸟之一，以昆虫为食。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 34.3,
+        "lng": 108.9
+      },
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 52.5,
+        "lng": 13.4
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      },
+      {
+        "lat": 60.2,
+        "lng": 24.9
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/604782234/original.jpg"
+  },
+  {
+    "id": "great-spotted-woodpecker",
+    "name": "大斑啄木鸟",
+    "englishName": "Great Spotted Woodpecker",
+    "scientificName": "Dendrocopos major",
+    "description": "黑白相间，翅膀有白色斑块，雄鸟后头有红斑。森林和公园中常见。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 36.1,
+        "lng": 120.4
+      },
+      {
+        "lat": 45.8,
+        "lng": 126.5
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 52.5,
+        "lng": 13.4
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      },
+      {
+        "lat": 60.2,
+        "lng": 24.9
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://www.miljolare.no/innsendt/bilder/aktivitet/1323740/6957a4fe58e0a/20260102_113606.jpg"
+  },
+  {
+    "id": "common-moorhen",
+    "name": "黑水鸡",
+    "englishName": "Common Moorhen",
+    "scientificName": "Gallinula chloropus",
+    "description": "身体黑色，喙红色，额部有红色额甲。常见于池塘、湖泊和湿地。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 31.2,
+        "lng": 121.5
+      },
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 40.7,
+        "lng": -74
+      },
+      {
+        "lat": -33.9,
+        "lng": 18.4
+      },
+      {
+        "lat": -22.9,
+        "lng": -43.2
+      },
+      {
+        "lat": 37.6,
+        "lng": 127
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://live.staticflickr.com/65535/55020650299_0ce87f820b_b.jpg"
+  },
+  {
+    "id": "little-grebe",
+    "name": "小鸊鷉",
+    "englishName": "Little Grebe",
+    "scientificName": "Tachybaptus ruficollis",
+    "description": "小型水鸟，夏季喉部红褐色。善于潜水捕鱼，常见于淡水湖泊。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 31.2,
+        "lng": 121.5
+      },
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 52.5,
+        "lng": 13.4
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      },
+      {
+        "lat": -33.9,
+        "lng": 18.4
+      },
+      {
+        "lat": 37.6,
+        "lng": 127
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://live.staticflickr.com/65535/55022589695_4bc3da57e8_b.jpg"
+  },
+  {
+    "id": "common-kingfisher",
+    "name": "白胸翡翠",
+    "englishName": "White-throated Kingfisher",
+    "scientificName": "Halcyon smyrnensis",
+    "description": "蓝色背部，白色胸部，红色大喙。比普通翠鸟体型更大。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 23.1,
+        "lng": 113.3
+      },
+      {
+        "lat": 22.3,
+        "lng": 114.2
+      },
+      {
+        "lat": 26.1,
+        "lng": 119.3
+      },
+      {
+        "lat": 30,
+        "lng": 31.2
+      },
+      {
+        "lat": 28.6,
+        "lng": 77.2
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/604966460/original.jpg"
+  },
+  {
+    "id": "black-crowned-night-heron",
+    "name": "夜鹭",
+    "englishName": "Black-crowned Night Heron",
+    "scientificName": "Nycticorax nycticorax",
+    "description": "成鸟背部深蓝灰色，头顶有两条白色冠羽。夜行性，黄昏时活动。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 31.2,
+        "lng": 121.5
+      },
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 23.1,
+        "lng": 113.3
+      },
+      {
+        "lat": 40.7,
+        "lng": -74
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      },
+      {
+        "lat": -33.9,
+        "lng": 18.4
+      },
+      {
+        "lat": -22.9,
+        "lng": -43.2
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/605245709/original.jpg"
+  },
+  {
+    "id": "grey-heron",
+    "name": "苍鹭",
+    "englishName": "Grey Heron",
+    "scientificName": "Ardea cinerea",
+    "description": "大型涉禽，灰色身体，黑色冠羽。常在水边静立等待猎物。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 34.3,
+        "lng": 108.9
+      },
+      {
+        "lat": 31.2,
+        "lng": 121.5
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 52.5,
+        "lng": 13.4
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      },
+      {
+        "lat": 19.1,
+        "lng": 72.9
+      },
+      {
+        "lat": -33.9,
+        "lng": 18.4
+      }
+    ],
+    "minZoomLevel": "country",
+    "image": "https://live.staticflickr.com/65535/55020838326_85f5890bf5_b.jpg"
+  },
+  {
+    "id": "great-egret",
+    "name": "大白鹭",
+    "englishName": "Great Egret",
+    "scientificName": "Ardea alba",
+    "description": "大型白色鹭鸟，脚黑色，喙黄色。繁殖期背部有装饰性羽毛。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 23.1,
+        "lng": 113.3
+      },
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 31.2,
+        "lng": 121.5
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": -33.9,
+        "lng": 18.4
+      },
+      {
+        "lat": 37.6,
+        "lng": 127
+      }
+    ],
+    "minZoomLevel": "country"
+  },
+  {
+    "id": "cattle-egret",
+    "name": "牛背鹭",
+    "englishName": "Cattle Egret",
+    "scientificName": "Bubulcus ibis",
+    "description": "常跟随牛群活动，捕食被惊起的昆虫。繁殖期头部和背部变为橙色。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 23.1,
+        "lng": 113.3
+      },
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 22.3,
+        "lng": 114.2
+      },
+      {
+        "lat": 40.7,
+        "lng": -74
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": -33.9,
+        "lng": 18.4
+      },
+      {
+        "lat": -22.9,
+        "lng": -43.2
+      },
+      {
+        "lat": 19.1,
+        "lng": 72.9
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/605123344/original.jpg"
+  },
+  {
+    "id": "spot-billed-duck",
+    "name": "斑嘴鸭",
+    "englishName": "Indian Spot-billed Duck",
+    "scientificName": "Anas poecilorhyncha",
+    "description": "喙端有黄色斑点，是中国最常见的野鸭之一。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 31.2,
+        "lng": 121.5
+      },
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 23.1,
+        "lng": 113.3
+      },
+      {
+        "lat": 13.8,
+        "lng": 100.5
+      },
+      {
+        "lat": 28.6,
+        "lng": 77.2
+      }
+    ],
+    "minZoomLevel": "region"
+  },
+  {
+    "id": "mallard",
+    "name": "绿头鸭",
+    "englishName": "Mallard",
+    "scientificName": "Anas platyrhynchos",
+    "description": "雄鸟头部绿色，是最常见的鸭类。家鸭的野生祖先。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 45.8,
+        "lng": 126.5
+      },
+      {
+        "lat": 47.4,
+        "lng": 133.9
+      },
+      {
+        "lat": 40.7,
+        "lng": -74
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      },
+      {
+        "lat": 60.2,
+        "lng": 24.9
+      },
+      {
+        "lat": 37.6,
+        "lng": 127
+      }
+    ],
+    "minZoomLevel": "country",
+    "image": "https://live.staticflickr.com/65535/55019502282_9133a5b2ef_b.jpg"
+  },
+  {
+    "id": "eurasian-teal",
+    "name": "绿翅鸭",
+    "englishName": "Eurasian Teal",
+    "scientificName": "Anas crecca",
+    "description": "体型最小的鸭类之一，翅膀上有绿色翼镜。冬季大量迁徙至中国南方。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 31.2,
+        "lng": 121.5
+      },
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 23.1,
+        "lng": 113.3
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 52.5,
+        "lng": 13.4
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      },
+      {
+        "lat": 37.4,
+        "lng": -122.1
+      },
+      {
+        "lat": 40.7,
+        "lng": -74
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://live.staticflickr.com/65535/55019385066_fa47a025f7_b.jpg"
+  },
+  {
+    "id": "falcated-duck",
+    "name": "罗纹鸭",
+    "englishName": "Falcated Duck",
+    "scientificName": "Mareca falcata",
+    "description": "雄鸟头部深绿色，身体灰色有细密波纹状斑纹。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 31.2,
+        "lng": 121.5
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      }
+    ],
+    "minZoomLevel": "region"
+  },
+  {
+    "id": "common-kestrel",
+    "name": "红隼",
+    "englishName": "Common Kestrel",
+    "scientificName": "Falco tinnunculus",
+    "description": "小型猛禽，常在空中悬停寻找猎物。适应力强，城市中也常见。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 34.3,
+        "lng": 108.9
+      },
+      {
+        "lat": 36.1,
+        "lng": 120.4
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 52.5,
+        "lng": 13.4
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      },
+      {
+        "lat": 40.7,
+        "lng": -74
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://live.staticflickr.com/65535/55023915963_110a0ba308_b.jpg"
+  },
+  {
+    "id": "eurasian-sparrowhawk",
+    "name": "雀鹰",
+    "englishName": "Eurasian Sparrowhawk",
+    "scientificName": "Accipiter nisus",
+    "description": "小型鹰类，雄鸟蓝灰色，雌鸟褐色。善于在林间穿行捕食小鸟。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 34.3,
+        "lng": 108.9
+      },
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 52.5,
+        "lng": 13.4
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      },
+      {
+        "lat": 60.2,
+        "lng": 24.9
+      },
+      {
+        "lat": 59.3,
+        "lng": 18.1
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://live.staticflickr.com/65535/55019523160_ac10c7e910_b.jpg"
+  },
+  {
+    "id": "northern-goshawk",
+    "name": "苍鹰",
+    "englishName": "Northern Goshawk",
+    "scientificName": "Accipiter gentilis",
+    "description": "中型猛禽，灰色背部，胸部有细密横纹。森林中的顶级捕食者之一。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 45.8,
+        "lng": 126.5
+      },
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 34.3,
+        "lng": 108.9
+      },
+      {
+        "lat": 40.7,
+        "lng": -74
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://live.staticflickr.com/65535/55035155211_d6b33f0ebc_b.jpg"
+  },
+  {
+    "id": "eastern-buzzard",
+    "name": "普通鵟",
+    "englishName": "Eastern Buzzard",
+    "scientificName": "Buteo japonicus",
+    "description": "中型猛禽，翼展宽阔，常在高空盘旋。以小型哺乳动物为食。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 36.1,
+        "lng": 120.4
+      },
+      {
+        "lat": 45.8,
+        "lng": 126.5
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      },
+      {
+        "lat": 37.6,
+        "lng": 127
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      }
+    ],
+    "minZoomLevel": "country",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/604920963/original.jpg"
+  },
+  {
+    "id": "peregrine-falcon",
+    "name": "游隼",
+    "englishName": "Peregrine Falcon",
+    "scientificName": "Falco peregrinus",
+    "description": "世界上飞行速度最快的鸟类，俯冲时速可超过300公里。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 31.2,
+        "lng": 121.5
+      },
+      {
+        "lat": 45.8,
+        "lng": 126.5
+      },
+      {
+        "lat": 40.7,
+        "lng": -74
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      },
+      {
+        "lat": -33.9,
+        "lng": 151.2
+      },
+      {
+        "lat": -22.9,
+        "lng": -43.2
+      }
+    ],
+    "minZoomLevel": "country",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/605076621/original.jpg"
+  },
+  {
+    "id": "black-eared-kite",
+    "name": "黑耳鸢",
+    "englishName": "Black-eared Kite",
+    "scientificName": "Milvus lineatus",
+    "description": "大型猛禽，叉形尾是显著特征。常见于城市上空和农田，以腐肉和小动物为食。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 23.1,
+        "lng": 113.3
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      },
+      {
+        "lat": 30,
+        "lng": 31.2
+      }
+    ],
+    "minZoomLevel": "country"
+  },
+  {
+    "id": "cinnamon-bittern",
+    "name": "栗苇鳽",
+    "englishName": "Cinnamon Bittern",
+    "scientificName": "Ixobrychus cinnamomeus",
+    "description": "小型鹭类，全身栗棕色。常隐藏在芦苇丛中，不易被发现。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 31.2,
+        "lng": 121.5
+      },
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 23.1,
+        "lng": 113.3
+      },
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      },
+      {
+        "lat": 13.8,
+        "lng": 100.5
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://xeno-canto.org/sounds/uploaded/WNXJEKEXCU/ffts/XC959213-large.png"
+  },
+  {
+    "id": "eurasian-coot",
+    "name": "骨顶鸡",
+    "englishName": "Eurasian Coot",
+    "scientificName": "Fulica atra",
+    "description": "全身黑色，额部有白色额甲。善于游泳和潜水，常见于湖泊和水库。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 31.2,
+        "lng": 121.5
+      },
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 52.5,
+        "lng": 13.4
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      },
+      {
+        "lat": -33.9,
+        "lng": 18.4
+      },
+      {
+        "lat": 37.6,
+        "lng": 127
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://live.staticflickr.com/65535/55018510606_13f6c2420f_b.jpg"
+  },
+  {
+    "id": "black-winged-stilt",
+    "name": "黑翅长脚鹬",
+    "englishName": "Black-winged Stilt",
+    "scientificName": "Himantopus himantopus",
+    "description": "黑白相间，拥有极长的粉红色腿。在浅水中行走觅食。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 31.2,
+        "lng": 121.5
+      },
+      {
+        "lat": 23.1,
+        "lng": 113.3
+      },
+      {
+        "lat": 37.4,
+        "lng": -122.1
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": -33.9,
+        "lng": 18.4
+      },
+      {
+        "lat": -22.9,
+        "lng": -43.2
+      },
+      {
+        "lat": 19.1,
+        "lng": 72.9
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/605311192/original.jpg"
+  },
+  {
+    "id": "common-sandpiper",
+    "name": "矶鹬",
+    "englishName": "Common Sandpiper",
+    "scientificName": "Actitis hypoleucos",
+    "description": "小型鸻鹬类，在溪流和湖岸快速奔跑觅食，尾部上下摆动。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 31.2,
+        "lng": 121.5
+      },
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 52.5,
+        "lng": 13.4
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      },
+      {
+        "lat": -33.9,
+        "lng": 151.2
+      },
+      {
+        "lat": -33.9,
+        "lng": 18.4
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/605100900/original.jpg"
+  },
+  {
+    "id": "black-headed-gull",
+    "name": "红嘴鸥",
+    "englishName": "Black-headed Gull",
+    "scientificName": "Chroicocephalus ridibundus",
+    "description": "冬季常见于城市湖泊和河流，头部深褐色，喙红色。昆明翠湖著名越冬鸟类。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 25,
+        "lng": 102.7
+      },
+      {
+        "lat": 31.2,
+        "lng": 121.5
+      },
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      },
+      {
+        "lat": 60.2,
+        "lng": 24.9
+      }
+    ],
+    "minZoomLevel": "region"
+  },
+  {
+    "id": " Saunderss-gull",
+    "name": "黑嘴鸥",
+    "englishName": "Saunders's Gull",
+    "scientificName": "Saundersilarus saundersi",
+    "description": "珍稀海鸟，全球仅存约14000只。中国东部沿海湿地繁殖。",
+    "conservationStatus": "VU",
+    "positions": [
+      {
+        "lat": 40.7,
+        "lng": 121.2
+      },
+      {
+        "lat": 34.3,
+        "lng": 119.5
+      },
+      {
+        "lat": 36.9,
+        "lng": 121.4
+      },
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      }
+    ],
+    "minZoomLevel": "country",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/604749534/original.jpg"
+  },
+  {
+    "id": "eurasian-hoopoe",
+    "name": "戴胜",
+    "englishName": "Eurasian Hoopoe",
+    "scientificName": "Upupa epops",
+    "description": "拥有独特的扇形冠羽，黑白相间的翅膀。叫声柔和，以昆虫为食。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 34.3,
+        "lng": 108.9
+      },
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 52.5,
+        "lng": 13.4
+      },
+      {
+        "lat": 30,
+        "lng": 31.2
+      },
+      {
+        "lat": 19.1,
+        "lng": 72.9
+      }
+    ],
+    "minZoomLevel": "city",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/605116652/original.jpg"
+  },
+  {
+    "id": "eurasian-roller",
+    "name": "三宝鸟",
+    "englishName": "European Roller",
+    "scientificName": "Coracias garrulus",
+    "description": "蓝色和棕色相间，飞行时色彩鲜艳。在中国为夏季候鸟。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 34.3,
+        "lng": 108.9
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 30,
+        "lng": 31.2
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/605412546/original.jpg"
+  },
+  {
+    "id": "common-myna",
+    "name": "家八哥",
+    "englishName": "Common Myna",
+    "scientificName": "Acridotheres tristis",
+    "description": "褐色身体，黄色眼周裸皮。善于模仿声音，适应力极强的城市鸟类。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 23.1,
+        "lng": 113.3
+      },
+      {
+        "lat": 22.3,
+        "lng": 114.2
+      },
+      {
+        "lat": 26.1,
+        "lng": 119.3
+      },
+      {
+        "lat": 19.1,
+        "lng": 72.9
+      },
+      {
+        "lat": 28.6,
+        "lng": 77.2
+      },
+      {
+        "lat": 37.6,
+        "lng": 127
+      },
+      {
+        "lat": 13.8,
+        "lng": 100.5
+      }
+    ],
+    "minZoomLevel": "city",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/604553950/original.jpg"
+  },
+  {
+    "id": "crested-myna",
+    "name": "八哥",
+    "englishName": "Crested Myna",
+    "scientificName": "Acridotheres cristatellus",
+    "description": "全身黑色，额部有冠羽。善于模仿人类语言，是中国传统的笼养鸟。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 31.2,
+        "lng": 121.5
+      },
+      {
+        "lat": 23.1,
+        "lng": 113.3
+      },
+      {
+        "lat": 26.1,
+        "lng": 119.3
+      },
+      {
+        "lat": 22.3,
+        "lng": 114.2
+      }
+    ],
+    "minZoomLevel": "city",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/605617545/original.jpg"
+  },
+  {
+    "id": "eurasian-tree-creeper",
+    "name": "旋木雀",
+    "englishName": "Eurasian Treecreeper",
+    "scientificName": "Certhia familiaris",
+    "description": "小型攀禽，沿树干螺旋向上攀爬寻找昆虫。尾羽坚硬用于支撑。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 34.3,
+        "lng": 108.9
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 52.5,
+        "lng": 13.4
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      },
+      {
+        "lat": 60.2,
+        "lng": 24.9
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://www.miljolare.no/innsendt/bilder/aktivitet/1323698/69569c07285bb/20260101_152233.jpg"
+  },
+  {
+    "id": "winter-wren",
+    "name": "鹪鹩",
+    "englishName": "Eurasian Wren",
+    "scientificName": "Troglodytes troglodytes",
+    "description": "体型极小的褐色鸟类，尾巴常竖起。叫声响亮悦耳。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 34.3,
+        "lng": 108.9
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 52.5,
+        "lng": 13.4
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      },
+      {
+        "lat": 40.7,
+        "lng": -74
+      },
+      {
+        "lat": 37.6,
+        "lng": 127
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://live.staticflickr.com/65535/55019075496_122877b56c_b.jpg"
+  },
+  {
+    "id": "long-tailed-tit",
+    "name": "北长尾山雀",
+    "englishName": "Long-tailed Tit",
+    "scientificName": "Aegithalos caudatus",
+    "description": "圆球形身体，极长的尾巴。粉白色羽毛，常成群活动于林间。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 45.8,
+        "lng": 126.5
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 52.5,
+        "lng": 13.4
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://live.staticflickr.com/65535/55019433740_b6862de8eb_b.jpg"
+  },
+  {
+    "id": "coal-tit",
+    "name": "煤山雀",
+    "englishName": "Coal Tit",
+    "scientificName": "Periparus ater",
+    "description": "体型小巧的灰黑色山雀，颈后有白色斑纹。常与其它山雀混群。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 34.3,
+        "lng": 108.9
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://live.staticflickr.com/65535/55021796699_17de52d027_b.jpg"
+  },
+  {
+    "id": "willow-tit",
+    "name": "沼泽山雀",
+    "englishName": "Willow Tit",
+    "scientificName": "Poecile palustris",
+    "description": "褐色头顶，黑色颏部。比大山雀体型略小，栖息于林地和灌丛。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 34.3,
+        "lng": 108.9
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://live.staticflickr.com/65535/55017300336_9799ab29d3_b.jpg"
+  },
+  {
+    "id": "yellow-bellied-tit",
+    "name": "黄腹山雀",
+    "englishName": "Yellow-bellied Tit",
+    "scientificName": "Pardaliparus venustulus",
+    "description": "中国特有鸟类，腹部鲜黄色。栖息于山地森林中。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 34.3,
+        "lng": 108.9
+      },
+      {
+        "lat": 26.1,
+        "lng": 119.3
+      },
+      {
+        "lat": 23.1,
+        "lng": 113.3
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://xeno-canto.org/sounds/uploaded/FROVFAFTMA/wave/XC972309-large.png"
+  },
+  {
+    "id": "vinous-throated-parrotbill",
+    "name": "棕头鸦雀",
+    "englishName": "Vinous-throated Parrotbill",
+    "scientificName": "Sinosuthora webbiana",
+    "description": "小型褐色鸟类，尾巴较长。常成群在芦苇和灌丛中活动。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 31.2,
+        "lng": 121.5
+      },
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 23.1,
+        "lng": 113.3
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/605644960/original.jpg"
+  },
+  {
+    "id": "reed-parrotbill",
+    "name": "震旦鸦雀",
+    "englishName": "Reed Parrotbill",
+    "scientificName": "Calamornis heudei",
+    "description": "中国特有鸟类，栖息于芦苇湿地。因上海浦东的发现地而得名'震旦'。",
+    "conservationStatus": "NT",
+    "positions": [
+      {
+        "lat": 31.2,
+        "lng": 121.5
+      },
+      {
+        "lat": 34.3,
+        "lng": 119.5
+      },
+      {
+        "lat": 39.9,
+        "lng": 117.7
+      }
+    ],
+    "minZoomLevel": "region"
+  },
+  {
+    "id": "white-eye",
+    "name": "暗绿绣眼鸟",
+    "englishName": "Japanese White-eye",
+    "scientificName": "Zosterops japonicus",
+    "description": "小型绿色鸟类，眼周有白色羽环。常成群在花丛中活动，以花蜜和昆虫为食。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 31.2,
+        "lng": 121.5
+      },
+      {
+        "lat": 26.1,
+        "lng": 119.3
+      },
+      {
+        "lat": 23.1,
+        "lng": 113.3
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      },
+      {
+        "lat": 37.6,
+        "lng": 127
+      }
+    ],
+    "minZoomLevel": "city",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/604690745/original.jpg"
+  },
+  {
+    "id": "meadow-bunting",
+    "name": "鹀",
+    "englishName": "Meadow Bunting",
+    "scientificName": "Emberiza cioides",
+    "description": "雄鸟头部和胸部栗红色。常见于农田和草地边缘。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 34.3,
+        "lng": 108.9
+      },
+      {
+        "lat": 36.1,
+        "lng": 120.4
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      },
+      {
+        "lat": 37.6,
+        "lng": 127
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/605521872/original.jpg"
+  },
+  {
+    "id": "little-bunting",
+    "name": "小鹀",
+    "englishName": "Little Bunting",
+    "scientificName": "Emberiza pusilla",
+    "description": "小型鹀类，冬季迁徙至中国南方。胸腹部有细密纵纹。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 31.2,
+        "lng": 121.5
+      },
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 23.1,
+        "lng": 113.3
+      },
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      },
+      {
+        "lat": 60.2,
+        "lng": 24.9
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/605025116/original.jpg"
+  },
+  {
+    "id": "black-faced-bunting",
+    "name": "黑脸鹀",
+    "englishName": "Black-faced Bunting",
+    "scientificName": "Emberiza spodocephala",
+    "description": "雄鸟头部黑色，喉部灰色。夏季在北方繁殖，冬季南迁。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 31.2,
+        "lng": 121.5
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://live.staticflickr.com/65535/55085328315_c995135289_b.jpg"
+  },
+  {
+    "id": "eurasian-nuthatch",
+    "name": "普通鳾",
+    "englishName": "Eurasian Nuthatch",
+    "scientificName": "Sitta europaea",
+    "description": "蓝灰色上体，腹部浅色。能头朝下沿树干下行，独特的攀爬方式。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 34.3,
+        "lng": 108.9
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 52.5,
+        "lng": 13.4
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      },
+      {
+        "lat": 60.2,
+        "lng": 24.9
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://www.miljolare.no/innsendt/bilder/39550/97360/6957f337eddad/videocapture_20260102-170256.jpg"
+  },
+  {
+    "id": "oriental-scops-owl",
+    "name": "领角鸮",
+    "englishName": "Oriental Scops Owl",
+    "scientificName": "Otus sunia",
+    "description": "小型猫头鹰，耳羽明显。夜行性，以昆虫和小型脊椎动物为食。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 23.1,
+        "lng": 113.3
+      },
+      {
+        "lat": 34.3,
+        "lng": 108.9
+      },
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      },
+      {
+        "lat": 37.6,
+        "lng": 127
+      },
+      {
+        "lat": 13.8,
+        "lng": 100.5
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/606866813/original.jpg"
+  },
+  {
+    "id": "collared-owlet",
+    "name": "领鸺鹠",
+    "englishName": "Collared Owlet",
+    "scientificName": "Glaucidium brodiei",
+    "description": "体型极小的猫头鹰，后颈有明显的浅色领斑。白天也会活动。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 25,
+        "lng": 102.7
+      },
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 34.3,
+        "lng": 108.9
+      },
+      {
+        "lat": 23.1,
+        "lng": 113.3
+      },
+      {
+        "lat": 13.8,
+        "lng": 100.5
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/608647966/original.jpg"
+  },
+  {
+    "id": "tawny-owl",
+    "name": "雕鸮",
+    "englishName": "Eurasian Eagle-owl",
+    "scientificName": "Bubo bubo",
+    "description": "中国最大的猫头鹰，耳羽明显，橙色眼睛。夜行性猛禽。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 34.3,
+        "lng": 108.9
+      },
+      {
+        "lat": 45.8,
+        "lng": 126.5
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 52.5,
+        "lng": 13.4
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      },
+      {
+        "lat": 60.2,
+        "lng": 24.9
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://i.vimeocdn.com/video/2102547520-79596b64b73028117e6bc0409b4852377acad181d7be67a44238cb2248be44e7-d_240"
+  },
+  {
+    "id": "oriental-scops-owl-2",
+    "name": "纵纹腹小鸮",
+    "englishName": "Little Owl",
+    "scientificName": "Athene noctua",
+    "description": "小型猫头鹰，腹部有纵纹。适应力强，常在建筑物附近栖息。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 34.3,
+        "lng": 108.9
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 52.5,
+        "lng": 13.4
+      },
+      {
+        "lat": 30,
+        "lng": 31.2
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://live.staticflickr.com/65535/55018049238_384b992f42_b.jpg"
+  },
+  {
+    "id": "asian-paradise-flycatcher",
+    "name": "寿带鸟",
+    "englishName": "Asian Paradise Flycatcher",
+    "scientificName": "Terpsiphone paradisi",
+    "description": "雄鸟有极长的尾羽，白色或栗红色型。优雅的森林鸟类。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 26.1,
+        "lng": 119.3
+      },
+      {
+        "lat": 23.1,
+        "lng": 113.3
+      },
+      {
+        "lat": 13.8,
+        "lng": 100.5
+      },
+      {
+        "lat": 28.6,
+        "lng": 77.2
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/605042122/original.jpg"
+  },
+  {
+    "id": "verditer-flycatcher",
+    "name": "铜蓝鹟",
+    "englishName": "Verditer Flycatcher",
+    "scientificName": "Eumyias thalassinus",
+    "description": "全身亮蓝色，体型小巧。常在林间飞捕昆虫。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 25,
+        "lng": 102.7
+      },
+      {
+        "lat": 26.1,
+        "lng": 119.3
+      },
+      {
+        "lat": 23.1,
+        "lng": 113.3
+      },
+      {
+        "lat": 13.8,
+        "lng": 100.5
+      }
+    ],
+    "minZoomLevel": "region"
+  },
+  {
+    "id": "yellow-rumped-flycatcher",
+    "name": "白眉姬鹟",
+    "englishName": "Yellow-rumped Flycatcher",
+    "scientificName": "Ficedula zanthopygia",
+    "description": "雄鸟上体黑色，有白色眉纹，腰部黄色。夏季候鸟。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 34.3,
+        "lng": 108.9
+      },
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/607794227/original.jpg"
+  },
+  {
+    "id": "siberian-rubythroat",
+    "name": "红喉歌鸲",
+    "englishName": "Siberian Rubythroat",
+    "scientificName": "Calliope calliope",
+    "description": "雄鸟喉部红色，鸣声悦耳动听。在中国为过境候鸟。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 31.2,
+        "lng": 121.5
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/605482656/original.jpg"
+  },
+  {
+    "id": "white-crowned-forktail",
+    "name": "白冠燕尾",
+    "englishName": "White-crowned Forktail",
+    "scientificName": "Enicurus leschenaulti",
+    "description": "黑白相间，有长而分叉的尾巴。栖息于山区溪流旁。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 25,
+        "lng": 102.7
+      },
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 26.1,
+        "lng": 119.3
+      },
+      {
+        "lat": 13.8,
+        "lng": 100.5
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/604380456/original.jpg"
+  },
+  {
+    "id": "plumbeous-water-redstart",
+    "name": "红尾水鸲",
+    "englishName": "Plumbeous Water Redstart",
+    "scientificName": "Phoenicurus fuliginosus",
+    "description": "雄鸟全身铅灰色，尾巴栗红色。栖息于山间溪流旁。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 25,
+        "lng": 102.7
+      },
+      {
+        "lat": 34.3,
+        "lng": 108.9
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/604792475/original.jpg"
+  },
+  {
+    "id": "brown-dipper",
+    "name": "褐河乌",
+    "englishName": "Brown Dipper",
+    "scientificName": "Cinclus pallasii",
+    "description": "能在急流中行走和潜水的水鸟。全身深褐色，常在山区溪流中活动。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 25,
+        "lng": 102.7
+      },
+      {
+        "lat": 34.3,
+        "lng": 108.9
+      },
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/605251638/original.jpg"
+  },
+  {
+    "id": "oriental-white-eye-2",
+    "name": "红胁绣眼鸟",
+    "englishName": "Chestnut-flanked White-eye",
+    "scientificName": "Zosterops erythropleurus",
+    "description": "与暗绿绣眼鸟相似，但胁部栗红色。夏季在中国北方繁殖。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 34.3,
+        "lng": 108.9
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/605562313/original.jpg"
+  },
+  {
+    "id": "great-crestED-tern",
+    "name": "凤头燕鸥",
+    "englishName": "Chinese Crested Tern",
+    "scientificName": "Thalasseus bernsteini",
+    "description": "极珍稀海鸟，被称为'神话之鸟'。全球仅存约100只。",
+    "conservationStatus": "CR",
+    "positions": [
+      {
+        "lat": 26.9,
+        "lng": 120.2
+      },
+      {
+        "lat": 25.4,
+        "lng": 119.7
+      }
+    ],
+    "minZoomLevel": "country"
+  },
+  {
+    "id": "religt-gull",
+    "name": "遗鸥",
+    "englishName": "Relict Gull",
+    "scientificName": "Ichthyaetus relictus",
+    "description": "珍稀鸥类，头黑色。主要在中国内蒙古和陕西的湖泊繁殖。",
+    "conservationStatus": "VU",
+    "positions": [
+      {
+        "lat": 40.7,
+        "lng": 109.9
+      },
+      {
+        "lat": 39.1,
+        "lng": 109.9
+      },
+      {
+        "lat": 34.3,
+        "lng": 108.9
+      },
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      }
+    ],
+    "minZoomLevel": "country"
+  },
+  {
+    "id": "swan-goose",
+    "name": "鸿雁",
+    "englishName": "Swan Goose",
+    "scientificName": "Anser cygnoides",
+    "description": "大型雁类，颈部较长。中国家鹅的野生祖先。冬季南迁越冬。",
+    "conservationStatus": "VU",
+    "positions": [
+      {
+        "lat": 47.4,
+        "lng": 133.9
+      },
+      {
+        "lat": 34.3,
+        "lng": 119.5
+      },
+      {
+        "lat": 29.1,
+        "lng": 116.4
+      },
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      }
+    ],
+    "minZoomLevel": "country",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/605422304/original.jpg"
+  },
+  {
+    "id": "white-naped-crane",
+    "name": "白枕鹤",
+    "englishName": "White-naped Crane",
+    "scientificName": "Antigone vipio",
+    "description": "大型鹤类，颈后部白色。在东北繁殖，长江中下游越冬。",
+    "conservationStatus": "VU",
+    "positions": [
+      {
+        "lat": 45.8,
+        "lng": 126.5
+      },
+      {
+        "lat": 29.9,
+        "lng": 112.2
+      },
+      {
+        "lat": 47.4,
+        "lng": 133.9
+      },
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      }
+    ],
+    "minZoomLevel": "country",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/605025999/original.jpg"
+  },
+  {
+    "id": "siberian-crane",
+    "name": "白鹤",
+    "englishName": "Siberian Crane",
+    "scientificName": "Leucogeranus leucogeranus",
+    "description": "极危物种，全身白色，面部红色。全球约95%在江西鄱阳湖越冬。",
+    "conservationStatus": "CR",
+    "positions": [
+      {
+        "lat": 29.1,
+        "lng": 116.4
+      },
+      {
+        "lat": 45.8,
+        "lng": 126.5
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      }
+    ],
+    "minZoomLevel": "country"
+  },
+  {
+    "id": "oriental-stork",
+    "name": "东方白鹳",
+    "englishName": "Oriental Stork",
+    "scientificName": "Ciconia boyciana",
+    "description": "大型涉禽，全身白色，翅黑色。中国一级保护动物，全球仅存约3000只。",
+    "conservationStatus": "EN",
+    "positions": [
+      {
+        "lat": 45.8,
+        "lng": 126.5
+      },
+      {
+        "lat": 34.3,
+        "lng": 119.5
+      },
+      {
+        "lat": 32.5,
+        "lng": 121
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      },
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      }
+    ],
+    "minZoomLevel": "country",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/604986000/original.jpg"
+  },
+  {
+    "id": "black-stork",
+    "name": "黑鹳",
+    "englishName": "Black Stork",
+    "scientificName": "Ciconia nigra",
+    "description": "大型涉禽，全身黑色有紫色光泽。中国一级保护动物。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 34.3,
+        "lng": 108.9
+      },
+      {
+        "lat": 45.8,
+        "lng": 126.5
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 52.5,
+        "lng": 13.4
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      },
+      {
+        "lat": 60.2,
+        "lng": 24.9
+      },
+      {
+        "lat": -33.9,
+        "lng": 18.4
+      }
+    ],
+    "minZoomLevel": "country",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/605335855/original.jpg"
+  },
+  {
+    "id": "chinese-egret",
+    "name": "黄嘴白鹭",
+    "englishName": "Chinese Egret",
+    "scientificName": "Egretta eulophotes",
+    "description": "珍稀鹭类，喙黄色，脚黄色。繁殖期头部有装饰性羽冠。",
+    "conservationStatus": "VU",
+    "positions": [
+      {
+        "lat": 39.1,
+        "lng": 121.2
+      },
+      {
+        "lat": 23.1,
+        "lng": 113.3
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      }
+    ],
+    "minZoomLevel": "country"
+  },
+  {
+    "id": "scaly-sided-merganser",
+    "name": "中华秋沙鸭",
+    "englishName": "Scaly-sided Merganser",
+    "scientificName": "Mergus squamatus",
+    "description": "中国特有珍稀鸭类，体侧鳞片状斑纹是其特征。全球仅存约3000只。",
+    "conservationStatus": "EN",
+    "positions": [
+      {
+        "lat": 45.8,
+        "lng": 126.5
+      },
+      {
+        "lat": 34.3,
+        "lng": 108.9
+      },
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      }
+    ],
+    "minZoomLevel": "country",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/605044207/original.jpg"
+  },
+  {
+    "id": "baers-pochard",
+    "name": "青头潜鸭",
+    "englishName": "Baer's Pochard",
+    "scientificName": "Aythya baeri",
+    "description": "极危物种，雄鸟头部深绿色。全球仅存约1000只，中国是主要越冬地。",
+    "conservationStatus": "CR",
+    "positions": [
+      {
+        "lat": 31.2,
+        "lng": 121.5
+      },
+      {
+        "lat": 30.6,
+        "lng": 114.4
+      },
+      {
+        "lat": 34.3,
+        "lng": 119.5
+      },
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      },
+      {
+        "lat": 23.1,
+        "lng": 113.3
+      }
+    ],
+    "minZoomLevel": "country",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/605044092/original.jpg"
+  },
+  {
+    "id": "gya-falcon",
+    "name": "猎隼",
+    "englishName": "Saker Falcon",
+    "scientificName": "Falco cherrug",
+    "description": "大型猛禽，飞行速度快。在中国北方草原和荒漠栖息。",
+    "conservationStatus": "EN",
+    "positions": [
+      {
+        "lat": 43.8,
+        "lng": 87.6
+      },
+      {
+        "lat": 41.8,
+        "lng": 111.7
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      },
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      }
+    ],
+    "minZoomLevel": "country"
+  },
+  {
+    "id": "golden-eagle",
+    "name": "金雕",
+    "englishName": "Golden Eagle",
+    "scientificName": "Aquila chrysaetos",
+    "description": "大型猛禽，翼展可达2米。中国一级保护动物，栖息于山地和草原。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 34.3,
+        "lng": 108.9
+      },
+      {
+        "lat": 43.8,
+        "lng": 87.6
+      },
+      {
+        "lat": 37.4,
+        "lng": -122.1
+      },
+      {
+        "lat": 40.7,
+        "lng": -74
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      },
+      {
+        "lat": -33.9,
+        "lng": 151.2
+      }
+    ],
+    "minZoomLevel": "country",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/605226116/original.jpg"
+  },
+  {
+    "id": "cinereous-vulture",
+    "name": "秃鹫",
+    "englishName": "Cinereous Vulture",
+    "scientificName": "Aegypius monachus",
+    "description": "大型猛禽，翼展可达3米。以腐肉为食，在生态系统中起清洁作用。",
+    "conservationStatus": "NT",
+    "positions": [
+      {
+        "lat": 34.3,
+        "lng": 108.9
+      },
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 43.8,
+        "lng": 87.6
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 52.5,
+        "lng": 13.4
+      },
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      },
+      {
+        "lat": 30,
+        "lng": 31.2
+      }
+    ],
+    "minZoomLevel": "country",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/605698033/original.jpg"
+  },
+  {
+    "id": "pallid-harrier",
+    "name": "白头鹞",
+    "englishName": "Pallid Harrier",
+    "scientificName": "Circus macrourus",
+    "description": "雄鸟灰色，雌鸟褐色。低空掠过草地捕食小型动物。",
+    "conservationStatus": "NT",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 34.8,
+        "lng": 113.7
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 30,
+        "lng": 31.2
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/604733611/original.jpg"
+  },
+  {
+    "id": "japanese-pygmy-woodpecker",
+    "name": "小星头啄木鸟",
+    "englishName": "Japanese Pygmy Woodpecker",
+    "scientificName": "Yungipicus kizuki",
+    "description": "体型最小的啄木鸟之一，背部有白色横纹。常见于阔叶林和混交林。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 31.2,
+        "lng": 121.5
+      },
+      {
+        "lat": 45.8,
+        "lng": 126.5
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      },
+      {
+        "lat": 37.6,
+        "lng": 127
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/604907888/original.jpg"
+  },
+  {
+    "id": "common-starling",
+    "name": "紫翅椋鸟",
+    "englishName": "Common Starling",
+    "scientificName": "Sturnus vulgaris",
+    "description": "羽毛有金属光泽，冬季有白色斑点。善于模仿各种声音。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 34.3,
+        "lng": 108.9
+      },
+      {
+        "lat": 40.7,
+        "lng": -74
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 52.5,
+        "lng": 13.4
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      },
+      {
+        "lat": 60.2,
+        "lng": 24.9
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://live.staticflickr.com/65535/55083569145_f5d777f5c7_b.jpg"
+  },
+  {
+    "id": "red-flanked-bluetail",
+    "name": "红胁蓝尾鸲",
+    "englishName": "Red-flanked Bluetail",
+    "scientificName": "Tarsiger cyanurus",
+    "description": "雄鸟上体蓝色，胁部橙色。冬季在南方山地和灌丛常见。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 25,
+        "lng": 102.7
+      },
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      },
+      {
+        "lat": 60.2,
+        "lng": 24.9
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/605344750/original.jpg"
+  },
+  {
+    "id": "chinese-beautiful-rosefinch",
+    "name": "酒红朱雀",
+    "englishName": "Chinese Beautiful Rosefinch",
+    "scientificName": "Carpodacus davidi",
+    "description": "雄鸟全身酒红色。中国特有鸟类，栖息于高海拔山地。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 34.3,
+        "lng": 108.9
+      },
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/605033879/original.jpg"
+  },
+  {
+    "id": "black-stiated-breasted-partridge",
+    "name": "鹧鸪",
+    "englishName": "Chinese Francolin",
+    "scientificName": "Francolinus pintadeanus",
+    "description": "小型雉类，全身褐色有黑色斑纹。'行不得也哥哥'是古人对它叫声的形容。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 23.1,
+        "lng": 113.3
+      },
+      {
+        "lat": 26.1,
+        "lng": 119.3
+      },
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 22.3,
+        "lng": 114.2
+      },
+      {
+        "lat": 13.8,
+        "lng": 100.5
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/621655120/original.jpg"
+  },
+  {
+    "id": "reed-warbler",
+    "name": "东方大苇莺",
+    "englishName": "Oriental Reed Warbler",
+    "scientificName": "Acrocephalus orientalis",
+    "description": "夏季在芦苇丛中繁殖的鸣禽。常被大杜鹃寄生繁殖。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 31.2,
+        "lng": 121.5
+      },
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      },
+      {
+        "lat": 37.6,
+        "lng": 127
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/604724070/original.jpg"
+  },
+  {
+    "id": "black-browed-reed-warbler",
+    "name": "黑眉苇莺",
+    "englishName": "Black-browed Reed Warbler",
+    "scientificName": "Acrocephalus bistrigiceps",
+    "description": "夏季候鸟，有明显的黑色眉纹。栖息于芦苇和湿地灌丛。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 31.2,
+        "lng": 121.5
+      },
+      {
+        "lat": 35.7,
+        "lng": 139.7
+      }
+    ],
+    "minZoomLevel": "region"
+  },
+  {
+    "id": "thick-billed-flowerpecker",
+    "name": "暗色朱雀",
+    "englishName": "Plain Mountain Finch",
+    "scientificName": "Leucosticte nemoricola",
+    "description": "高海拔山地鸟类，褐色身体。栖息于青藏高原和喜马拉雅山区。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 30.6,
+        "lng": 104.1
+      },
+      {
+        "lat": 34.3,
+        "lng": 108.9
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/608878088/original.jpg"
+  },
+  {
+    "id": "firethroat",
+    "name": "蓝喉歌鸲",
+    "englishName": "Blue-throated Robin",
+    "scientificName": "Luscinia svecica",
+    "description": "雄鸟喉部蓝色，两侧有红色和白色色块。冬季在南方越冬。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 31.2,
+        "lng": 121.5
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      },
+      {
+        "lat": 60.2,
+        "lng": 24.9
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/605461359/original.jpg"
+  },
+  {
+    "id": "pied-avocet",
+    "name": "反嘴鹬",
+    "englishName": "Pied Avocet",
+    "scientificName": "Recurvirostra avosetta",
+    "description": "黑白相间，喙向上弯曲。在浅水中左右扫动喙部觅食。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 39.9,
+        "lng": 116.4
+      },
+      {
+        "lat": 34.3,
+        "lng": 119.5
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 52.5,
+        "lng": 13.4
+      },
+      {
+        "lat": -33.9,
+        "lng": 18.4
+      },
+      {
+        "lat": -33.9,
+        "lng": 151.2
+      },
+      {
+        "lat": 37.4,
+        "lng": -122.1
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/604758665/original.jpg"
+  },
+  {
+    "id": "eurasian-curlew",
+    "name": "白腰杓鹬",
+    "englishName": "Eurasian Curlew",
+    "scientificName": "Numenius arquata",
+    "description": "大型鸻鹬类，喙极长且下弯。叫声悠远，冬季在沿海湿地越冬。",
+    "conservationStatus": "NT",
+    "positions": [
+      {
+        "lat": 34.3,
+        "lng": 119.5
+      },
+      {
+        "lat": 31.2,
+        "lng": 121.5
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      },
+      {
+        "lat": 48.9,
+        "lng": 2.3
+      },
+      {
+        "lat": 52.5,
+        "lng": 13.4
+      },
+      {
+        "lat": -33.9,
+        "lng": 151.2
+      },
+      {
+        "lat": -33.9,
+        "lng": 18.4
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/604749913/original.jpg"
+  },
+  {
+    "id": "spotted-redshank",
+    "name": "鹤鹬",
+    "englishName": "Spotted Redshank",
+    "scientificName": "Tringa erythropus",
+    "description": "繁殖期全身黑色，喙红色。冬季变为灰白色。沿海湿地常见。",
+    "conservationStatus": "LC",
+    "positions": [
+      {
+        "lat": 31.2,
+        "lng": 121.5
+      },
+      {
+        "lat": 34.3,
+        "lng": 119.5
+      },
+      {
+        "lat": 55.8,
+        "lng": 37.6
+      },
+      {
+        "lat": 60.2,
+        "lng": 24.9
+      },
+      {
+        "lat": 51.5,
+        "lng": -0.1
+      }
+    ],
+    "minZoomLevel": "region",
+    "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/605436514/original.jpg"
   }
 ]

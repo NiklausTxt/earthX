@@ -1,6 +1,45 @@
 import { create } from 'zustand';
 import type { Species, SpeciesFilter } from '../types';
 
+const DISCOVERED_KEY = 'earthx_discovered_species';
+
+function loadDiscoveredSpecies(): Species[] {
+  try {
+    const raw = localStorage.getItem(DISCOVERED_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveDiscoveredSpecies(species: Species): void {
+  try {
+    const list = loadDiscoveredSpecies();
+    const idx = list.findIndex((s) => s.scientificName === species.scientificName);
+    if (idx >= 0) {
+      list[idx] = { ...list[idx], ...species };
+    } else {
+      list.push(species);
+    }
+    localStorage.setItem(DISCOVERED_KEY, JSON.stringify(list));
+  } catch {
+    // localStorage unavailable
+  }
+}
+
+export function mergeDiscoveredSpecies(local: Species[]): Species[] {
+  const discovered = loadDiscoveredSpecies();
+  const seen = new Set(local.map((s) => s.scientificName));
+  const merged = [...local];
+  for (const sp of discovered) {
+    if (!seen.has(sp.scientificName)) {
+      seen.add(sp.scientificName);
+      merged.push(sp);
+    }
+  }
+  return merged;
+}
+
 interface SpeciesState {
   selectedSpeciesId: string | null;
   selectedMarkerId: string | null;

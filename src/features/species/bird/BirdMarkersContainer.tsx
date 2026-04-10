@@ -40,7 +40,7 @@ export function BirdMarkersContainer() {
   const [markers, setMarkers] = useState<MarkerEntry[]>([]);
   const [dynamicMarkers, setDynamicMarkers] = useState<MarkerEntry[]>([]);
   const [loading, setLoading] = useState(true);
-  const setSpeciesList = useSpeciesStore((s) => s.setSpeciesList);
+  const [localIds, setLocalIds] = useState<Set<string>>(new Set());
   const speciesList = useSpeciesStore((s) => s.speciesList);
   const zoomLevel = useGlobeStore((s) => s.zoomLevel);
   const selectedSpeciesId = useSpeciesStore((s) => s.selectedSpeciesId);
@@ -56,7 +56,7 @@ export function BirdMarkersContainer() {
         if (cancelled) return;
 
         const localSpecies = response.data;
-        setSpeciesList(localSpecies);
+        setLocalIds(new Set(localSpecies.map((s) => s.id)));
 
         const allMarkers: MarkerEntry[] = [];
 
@@ -107,47 +107,54 @@ export function BirdMarkersContainer() {
     return () => {
       cancelled = true;
     };
-  }, [setSpeciesList]);
+  }, []);
 
-  // Fetch occurrences for non-local (GBIF) species
+  // Fetch occurrences for newly discovered non-local species
   useEffect(() => {
-    if (!selectedSpeciesId) {
-      setDynamicMarkers([]);
-      return;
-    }
+    if (localIds.size === 0 || loading) return;
 
-    const hasLocalMarkers = markers.some((m) => m.speciesId === selectedSpeciesId);
-    if (hasLocalMarkers) {
-      setDynamicMarkers([]);
-      return;
-    }
+    const newSpecies = speciesList.filter(
+      (s) => !localIds.has(s.id) && !markers.some((m) => m.speciesId === s.id),
+    );
+    if (newSpecies.length === 0) return;
 
     let cancelled = false;
 
-    dataAdapterManager
-      .getOccurrences(selectedSpeciesId)
-      .then((res) => {
-        if (cancelled) return;
-        const species = speciesList.find((s) => s.id === selectedSpeciesId);
-        const newMarkers: MarkerEntry[] = res.data.slice(0, 20).map((occ, i) => ({
-          key: `${selectedSpeciesId}-dyn-${i}`,
-          speciesId: selectedSpeciesId,
-          name: species?.name.zh ?? selectedSpeciesId,
-          position: occ.position,
-          color: '#4fc3f7',
-          scientificName: species?.scientificName ?? '',
-          conservationStatus: species?.conservationStatus ?? 'DD',
-        }));
-        setDynamicMarkers(newMarkers);
-      })
-      .catch(() => {
-        if (!cancelled) setDynamicMarkers([]);
+    Promise.allSettled(
+      newSpecies.map(async (species) => {
+        const res = await dataAdapterManager.getOccurrences(species.id);
+        return { species, occurrences: res.data };
+      }),
+    ).then((results) => {
+      if (cancelled) return;
+      const newMarkers: MarkerEntry[] = [];
+      results.forEach((r, idx) => {
+        if (r.status !== 'fulfilled') return;
+        const { species, occurrences } = r.value;
+        if (occurrences.length === 0) return;
+        const color = MARKER_COLORS[(markers.length + idx) % MARKER_COLORS.length];
+        occurrences.slice(0, 10).forEach((occ, posIdx) => {
+          newMarkers.push({
+            key: `${species.id}-${posIdx}`,
+            speciesId: species.id,
+            name: species.name.zh,
+            position: occ.position,
+            color,
+            scientificName: species.scientificName,
+            image: species.image,
+            conservationStatus: species.conservationStatus,
+          });
+        });
       });
+      if (newMarkers.length > 0) {
+        setMarkers((prev) => [...prev, ...newMarkers]);
+      }
+    });
 
     return () => {
       cancelled = true;
     };
-  }, [selectedSpeciesId, markers, speciesList]);
+  }, [speciesList, localIds, markers, loading]);
 
   const visibleMarkers = useCallback(() => {
     if (selectedSpeciesId) {

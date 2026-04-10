@@ -1,6 +1,6 @@
 import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from '../../foundation/i18n/index.ts';
-import { useGlobeStore } from '../../foundation/store/index.ts';
+import { useGlobeStore, useUiStore } from '../../foundation/store/index.ts';
 import { searchCities } from '../../foundation/config/cities';
 import { fallbackAdapter } from '../../features/species/adapters/fallbackAdapter.ts';
 import { gbifAdapter } from '../../features/species/adapters/gbifAdapter.ts';
@@ -8,66 +8,79 @@ import type { City } from '../../foundation/config/cities';
 import type { Species } from '../../foundation/types/species.ts';
 import styles from './SearchPanel.module.css';
 
+const DEBOUNCE_MS = 300;
+
 export interface SearchPanelProps {
-  onSelectSpecies?: (speciesId: string) => void;
+  onSelectSpecies?: (species: Species) => void;
 }
 
 export function SearchPanel({ onSelectSpecies }: SearchPanelProps) {
   const { t, locale } = useTranslation();
   const flyTo = useGlobeStore((s) => s.flyTo);
+  const setCityPin = useUiStore((s) => s.setCityPin);
 
   const [query, setQuery] = useState('');
   const [speciesResults, setSpeciesResults] = useState<Species[]>([]);
   const [focusedIndex, setFocusedIndex] = useState(-1);
   const inputRef = useRef<HTMLInputElement>(null);
+  const debounceRef = useRef<ReturnType<typeof setTimeout>>();
 
   const cityResults = useMemo(() => searchCities(query), [query]);
   const displaySpecies = useMemo(() => query.trim() ? speciesResults : [], [query, speciesResults]);
   const totalCount = cityResults.length + displaySpecies.length;
 
   useEffect(() => {
-    if (!query.trim()) return;
+    if (!query.trim()) {
+      setSpeciesResults([]);
+      return;
+    }
 
-    let cancelled = false;
+    clearTimeout(debounceRef.current);
+    debounceRef.current = setTimeout(() => {
+      let cancelled = false;
 
-    // Search local data first, then merge GBIF results
-    fallbackAdapter.searchSpecies(query).then((localRes) => {
-      if (cancelled) return;
-      const localSpecies = localRes.data;
+      // Search local data first, then merge GBIF results
+      fallbackAdapter.searchSpecies(query).then((localRes) => {
+        if (cancelled) return;
+        const localSpecies = localRes.data;
 
-      gbifAdapter.searchSpecies(query)
-        .then((gbifRes) => {
-          if (cancelled) return;
-          const seen = new Set(localSpecies.map((s) => s.scientificName));
-          const merged = [...localSpecies];
-          for (const sp of gbifRes.data) {
-            if (!seen.has(sp.scientificName)) {
-              seen.add(sp.scientificName);
-              merged.push(sp);
+        gbifAdapter.searchSpecies(query)
+          .then((gbifRes) => {
+            if (cancelled) return;
+            const seen = new Set(localSpecies.map((s) => s.scientificName));
+            const merged = [...localSpecies];
+            for (const sp of gbifRes.data) {
+              if (!seen.has(sp.scientificName)) {
+                seen.add(sp.scientificName);
+                merged.push(sp);
+              }
             }
-          }
-          setSpeciesResults(merged.slice(0, 15));
-        })
-        .catch(() => {
-          if (!cancelled) setSpeciesResults(localSpecies.slice(0, 15));
-        });
-    });
+            setSpeciesResults(merged.slice(0, 15));
+          })
+          .catch(() => {
+            if (!cancelled) setSpeciesResults(localSpecies.slice(0, 15));
+          });
+      });
 
-    return () => { cancelled = true; };
+      return () => { cancelled = true; };
+    }, DEBOUNCE_MS);
+
+    return () => clearTimeout(debounceRef.current);
   }, [query]);
 
   const handleSelectCity = useCallback(
     (city: City) => {
       flyTo(city.lat, city.lng, 3);
+      setCityPin({ name: locale === 'zh' ? city.name : city.nameEn, lat: city.lat, lng: city.lng });
       setQuery('');
       setFocusedIndex(-1);
     },
-    [flyTo],
+    [flyTo, setCityPin, locale],
   );
 
   const handleSelectSpecies = useCallback(
     (species: Species) => {
-      onSelectSpecies?.(species.id);
+      onSelectSpecies?.(species);
       setQuery('');
       setFocusedIndex(-1);
     },
@@ -168,8 +181,19 @@ export function SearchPanel({ onSelectSpecies }: SearchPanelProps) {
                   }`}
                   onClick={() => handleSelectSpecies(species)}
                 >
-                  <div>{locale === 'zh' ? species.name.zh : species.name.en}</div>
-                  <div className={styles.resultSub}>{species.scientificName}</div>
+                  <div className={styles.resultRow}>
+                    {species.image ? (
+                      <img src={species.image} alt="" className={styles.resultThumb} />
+                    ) : (
+                      <span className={styles.resultThumbPlaceholder}>
+                        {(locale === 'zh' ? species.name.zh : species.name.en)[0] ?? '?'}
+                      </span>
+                    )}
+                    <div className={styles.resultText}>
+                      <div>{locale === 'zh' ? species.name.zh : species.name.en}</div>
+                      <div className={styles.resultSub}>{species.scientificName}</div>
+                    </div>
+                  </div>
                 </button>
               );
             })}

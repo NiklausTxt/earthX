@@ -8,7 +8,7 @@ import { gbifAdapter } from './features/species/adapters/gbifAdapter';
 import { fallbackAdapter } from './features/species/adapters/fallbackAdapter';
 import { searchXenoCantoRecordings } from './features/species/adapters/xenoCantoAdapter';
 import { eventBus } from './foundation/events/EventBus';
-import { useSpeciesStore } from './foundation/store/speciesStore';
+import { useSpeciesStore, saveDiscoveredSpecies, mergeDiscoveredSpecies } from './foundation/store/speciesStore';
 import { useUiStore } from './foundation/store/uiStore';
 import { useGlobeStore } from './foundation/store/globeStore';
 import { GlobeScene } from './core/GlobeScene';
@@ -19,9 +19,10 @@ import { SearchPanel } from './ui/panels/SearchPanel';
 import { BirdDetailPanel } from './features/species/bird/BirdDetailPanel';
 import { BirdListPanel } from './features/species/bird/BirdListPanel';
 import { BirdMarkersContainer } from './features/species/bird/BirdMarkersContainer';
+import { CityPin } from './ui/controls/CityPin';
 import { LoadingOverlay } from './ui/overlays/LoadingOverlay';
 import { ZoomControls } from './ui/controls/ZoomControls';
-import type { SpeciesDetail } from './foundation/types/species';
+import type { Species, SpeciesDetail } from './foundation/types/species';
 
 // Register data adapters (priority order: GBIF first, local fallback)
 dataAdapterManager.registerAdapter(gbifAdapter);
@@ -41,9 +42,10 @@ const XENO_CANTO_KEY = import.meta.env.VITE_XENO_CANTO_API_KEY ?? '';
 
 export function App() {
   const [selectedSpecies, setSelectedSpecies] = useState<SpeciesDetail | null>(null);
+  const [detailLoading, setDetailLoading] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const { selectedSpeciesId, speciesList, selectSpecies, setSpeciesList } = useSpeciesStore();
-  const { rightPanelOpen, toggleRightPanel, leftPanelOpen } = useUiStore();
+  const { rightPanelOpen, toggleRightPanel, leftPanelOpen, setCityPin } = useUiStore();
   const flyTo = useGlobeStore((s) => s.flyTo);
 
   // Load initial species data from local fallback (fast, no network)
@@ -51,7 +53,7 @@ export function App() {
     fallbackAdapter
       .searchSpecies('')
       .then((res) => {
-        setSpeciesList(res.data);
+        setSpeciesList(mergeDiscoveredSpecies(res.data));
       })
       .catch(console.error)
       .finally(() => setIsLoading(false));
@@ -74,6 +76,18 @@ export function App() {
                   }
                 : prev,
             );
+
+            // Backfill image to species list + localStorage
+            const firstImage = mediaRes.data.find((m) => m.type === 'image');
+            if (firstImage && !baseDetail.image) {
+              saveDiscoveredSpecies({ ...baseDetail, image: firstImage.url });
+              const current = useSpeciesStore.getState().speciesList;
+              useSpeciesStore.getState().setSpeciesList(
+                current.map((s) =>
+                  s.id === baseDetail.id ? { ...s, image: firstImage.url } : s,
+                ),
+              );
+            }
           }
         })
         .catch(() => {});
@@ -102,12 +116,22 @@ export function App() {
   // Load species detail (from local first, then enrich)
   const loadSpeciesDetail = useCallback(
     (id: string) => {
+      setDetailLoading(true);
+
+      // Preserve existing Chinese name so GBIF doesn't overwrite it
+      const current = selectedSpecies;
+
       // Try DataAdapterManager (GBIF → local fallback)
       dataAdapterManager
         .getSpeciesDetail(id)
         .then((res) => {
-          setSelectedSpecies(res.data);
-          enrichDetail(res.data);
+          const detail = res.data;
+          // Keep original Chinese name if GBIF doesn't have one
+          if (current && detail.name.zh === detail.scientificName && current.name.zh !== current.scientificName) {
+            detail.name.zh = current.name.zh;
+          }
+          setSelectedSpecies(detail);
+          enrichDetail(detail);
         })
         .catch(() => {
           // If both adapters fail, try local directly
@@ -118,9 +142,10 @@ export function App() {
               enrichDetail(res.data);
             })
             .catch(console.error);
-        });
+        })
+        .finally(() => setDetailLoading(false));
     },
-    [enrichDetail],
+    [enrichDetail, selectedSpecies],
   );
 
   // Handle marker clicks on the globe
@@ -172,28 +197,57 @@ export function App() {
   const handleSelectBird = useCallback(
     (id: string) => {
       selectSpecies(id);
-      loadSpeciesDetail(id);
       flyToSpecies(id);
       if (!rightPanelOpen) toggleRightPanel();
+
+      // Show panel immediately with basic info from the list
+      const base = speciesList.find((s) => s.id === id);
+      if (base) {
+        setSelectedSpecies({
+          ...base,
+          description: { zh: '', en: '' },
+          media: base.image ? [{ url: base.image, type: 'image' }] : [],
+          audio: [],
+        });
+      }
+      loadSpeciesDetail(id);
     },
-    [selectSpecies, toggleRightPanel, flyToSpecies, loadSpeciesDetail, rightPanelOpen],
+    [selectSpecies, toggleRightPanel, flyToSpecies, loadSpeciesDetail, rightPanelOpen, speciesList, setCityPin],
   );
 
   const handleCloseDetail = useCallback(() => {
     toggleRightPanel();
     setSelectedSpecies(null);
     selectSpecies(undefined);
+    setCityPin(null);
     useGlobeStore.getState().resetToDefault();
-  }, [toggleRightPanel, selectSpecies]);
+  }, [toggleRightPanel, selectSpecies, setCityPin]);
 
   const handleSearchSelectSpecies = useCallback(
-    (id: string) => {
+    (species: Species) => {
+      const { id } = species;
       selectSpecies(id);
-      loadSpeciesDetail(id);
       flyToSpecies(id);
       if (!rightPanelOpen) toggleRightPanel();
+
+      // Show panel immediately with basic info from search result
+      setSelectedSpecies({
+        ...species,
+        description: { zh: '', en: '' },
+        media: species.image ? [{ url: species.image, type: 'image' }] : [],
+        audio: [],
+      });
+
+      loadSpeciesDetail(id);
+
+      // Persist discovered species to localStorage
+      saveDiscoveredSpecies(species);
+      const current = useSpeciesStore.getState().speciesList;
+      if (!current.some((s) => s.scientificName === species.scientificName)) {
+        setSpeciesList([...current, species]);
+      }
     },
-    [selectSpecies, toggleRightPanel, flyToSpecies, loadSpeciesDetail, rightPanelOpen],
+    [selectSpecies, toggleRightPanel, flyToSpecies, loadSpeciesDetail, rightPanelOpen, setSpeciesList],
   );
 
   return (
@@ -216,6 +270,7 @@ export function App() {
           >
             <GlobeScene>
               <BirdMarkersContainer />
+              <CityPin />
             </GlobeScene>
             <LoadingOverlay visible={isLoading} />
             <TopBar />
@@ -224,7 +279,7 @@ export function App() {
           </AppLayout>
 
           {rightPanelOpen && selectedSpecies && (
-            <BirdDetailPanel species={selectedSpecies} onClose={handleCloseDetail} />
+            <BirdDetailPanel species={selectedSpecies} loading={detailLoading} onClose={handleCloseDetail} />
           )}
         </ThemeProvider>
       </I18nProvider>

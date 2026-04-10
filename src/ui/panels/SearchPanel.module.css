@@ -103,6 +103,39 @@
   margin-top: 2px;
 }
 
+.resultRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.resultText {
+  flex: 1;
+  min-width: 0;
+}
+
+.resultThumb {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.resultThumbPlaceholder {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.35);
+}
+
 .noResults {
   padding: 24px 16px;
   text-align: center;

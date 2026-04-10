@@ -41,20 +41,41 @@ export class GBIFAdapter implements DataAdapter {
 
     const species: Species[] = results
       .filter((r) => {
-        // Only include actual species with valid data
         const rank = r.rank as string;
         return rank === 'SPECIES' && r.scientificName && r.key;
       })
-      .map((r) => ({
-        id: String(r.key),
-        name: {
-          zh: (r.vernacularName as string) || (r.scientificName as string),
-          en: (r.scientificName as string),
-        },
-        scientificName: r.scientificName as string,
-        conservationStatus: this.mapConservationStatus(r),
-        image: (r.imageUrl as string) || undefined,
-      }));
+      .map((r) => {
+        const vernacularNames = (r.vernacularNames as Array<{ vernacularName: string; language: string }>) ?? [];
+        const zhName = vernacularNames.find((v) => v.language === 'zho')?.vernacularName;
+        const enName = vernacularNames.find((v) => v.language === 'eng')?.vernacularName;
+
+        return {
+          id: String(r.key),
+          name: {
+            zh: zhName || (r.scientificName as string),
+            en: enName || (r.scientificName as string),
+          },
+          scientificName: r.scientificName as string,
+          conservationStatus: this.mapConservationStatus(r),
+        };
+      });
+
+    // Fetch first image for each species: GBIF species media → GBIF occurrence media
+    const imageResults = await Promise.allSettled(
+      species.map(async (s) => {
+        let image = await this.fetchGBIFImage(s.id);
+        if (!image) {
+          image = await this.fetchGBIFOccurrenceImage(s.id);
+        }
+        return { id: s.id, image };
+      }),
+    );
+    for (const r of imageResults) {
+      if (r.status === 'fulfilled' && r.value.image) {
+        const sp = species.find((s) => s.id === r.value.id);
+        if (sp) sp.image = r.value.image;
+      }
+    }
 
     return { data: species, source: this.id, cached: false, timestamp: Date.now() };
   }
@@ -79,11 +100,24 @@ export class GBIFAdapter implements DataAdapter {
         creator: m.creator as string | undefined,
       }));
 
+    // GBIF occurrence media fallback when species media is empty
+    const hasImage = media.some((m) => m.type === 'image');
+    if (!hasImage) {
+      const occImage = await this.fetchGBIFOccurrenceImage(id);
+      if (occImage) {
+        media.unshift({ url: occImage, type: 'image', title: 'GBIF Occurrence' });
+      }
+    }
+
+    const vernacularNames = (s.vernacularNames as Array<{ vernacularName: string; language: string }>) ?? [];
+    const zhName = vernacularNames.find((v) => v.language === 'zho')?.vernacularName
+      || (s.vernacularName as string); // fallback to top-level (usually English)
+
     const detail: SpeciesDetail = {
       id: String(s.key),
       name: {
-        zh: (s.vernacularName as string) || (s.scientificName as string),
-        en: s.scientificName as string,
+        zh: zhName || (s.scientificName as string),
+        en: (s.vernacularName as string) || (s.scientificName as string),
       },
       scientificName: s.scientificName as string,
       conservationStatus: this.mapConservationStatus(s),
@@ -146,6 +180,49 @@ export class GBIFAdapter implements DataAdapter {
       }));
 
     return { data: media, source: this.id, cached: false, timestamp: Date.now() };
+  }
+
+  private async fetchGBIFImage(speciesKey: string): Promise<string | undefined> {
+    try {
+      const res = await httpClient.get(`${this.baseUrl}/species/${speciesKey}/media`, {
+        timeout: 3000,
+      });
+      const mediaItems: Record<string, unknown>[] = res.data.results ?? [];
+      const firstImage = mediaItems.find(
+        (m) => ((m.format as string) ?? '').startsWith('image'),
+      );
+      return (firstImage?.identifier as string) || (firstImage?.sourceUrl as string) || undefined;
+    } catch {
+      return undefined;
+    }
+  }
+
+  private async fetchGBIFOccurrenceImage(speciesKey: string): Promise<string | undefined> {
+    try {
+      // Resolve nubKey (accepted species key) which is needed for occurrence search
+      const speciesRes = await httpClient.get(`${this.baseUrl}/species/${speciesKey}`, {
+        timeout: 3000,
+      });
+      const nubKey = (speciesRes.data as Record<string, unknown>).nubKey as number
+        ?? (speciesRes.data as Record<string, unknown>).speciesKey as number
+        ?? Number(speciesKey);
+
+      const res = await httpClient.get(`${this.baseUrl}/occurrence/search`, {
+        params: {
+          speciesKey: String(nubKey),
+          hasMedia: 'true',
+          mediaType: 'StillImage',
+          limit: '1',
+        },
+        timeout: 5000,
+      });
+      const results: Record<string, unknown>[] = res.data.results ?? [];
+      const mediaList = results[0]?.media as Array<{ identifier?: string; type?: string }> | undefined;
+      const img = mediaList?.find((m) => m.type === 'StillImage');
+      return img?.identifier || undefined;
+    } catch {
+      return undefined;
+    }
   }
 
   async healthCheck(): Promise<boolean> {

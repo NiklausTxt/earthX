@@ -3,16 +3,27 @@ import { useAudioStore } from '../../foundation/store/index.ts';
 
 class AudioServiceClass {
   private currentHowl: Howl | null = null;
+  private howlCache = new Map<string, Howl>();
 
   play(url: string, onEnd?: () => void, onPlay?: () => void): void {
     this.stop();
-    this.currentHowl = new Howl({
-      src: [url],
-      volume: useAudioStore.getState().volume,
-      onplay: onPlay,
-      onend: onEnd,
-      onstop: () => useAudioStore.getState().setPlaying(false),
-    });
+
+    let howl = this.howlCache.get(url);
+    if (!howl) {
+      howl = new Howl({
+        src: [url],
+        volume: useAudioStore.getState().volume,
+        onplay: onPlay,
+        onend: onEnd,
+        onstop: () => useAudioStore.getState().setPlaying(false),
+      });
+      this.howlCache.set(url, howl);
+    } else {
+      howl.seek(0);
+      howl.volume(useAudioStore.getState().volume);
+    }
+
+    this.currentHowl = howl;
     this.currentHowl.play();
     useAudioStore.getState().setCurrentAudio(url);
     useAudioStore.getState().setPlaying(true);

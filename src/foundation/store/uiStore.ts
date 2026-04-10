@@ -5,12 +5,19 @@ interface ErrorState {
   retryFn?: () => void;
 }
 
+export interface CityPin {
+  name: string;
+  lat: number;
+  lng: number;
+}
+
 interface UiState {
   isMobile: boolean;
   leftPanelOpen: boolean;
   rightPanelOpen: boolean;
   searchOpen: boolean;
   error: ErrorState | null;
+  cityPin: CityPin | null;
 
   detectMobile: () => void;
   toggleLeftPanel: () => void;
@@ -18,6 +25,7 @@ interface UiState {
   toggleSearch: () => void;
   setError: (message?: string, retryFn?: () => void) => void;
   clearError: () => void;
+  setCityPin: (pin: CityPin | null) => void;
 }
 
 export const useUiStore = create<UiState>()((set) => {
@@ -37,6 +45,7 @@ export const useUiStore = create<UiState>()((set) => {
     rightPanelOpen: false,
     searchOpen: false,
     error: null,
+    cityPin: null,
 
     detectMobile,
 
@@ -53,5 +62,7 @@ export const useUiStore = create<UiState>()((set) => {
       set({ error: message ? { message, retryFn } : null }),
 
     clearError: () => set({ error: null }),
+
+    setCityPin: (pin) => set({ cityPin: pin }),
   };
 });
